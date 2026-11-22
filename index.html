@@ -4,45 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>文法ラボ · Laboratório de Gramática — Rikai N5</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzEiIGZpbGw9IiNDMzNDMkEiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGQkY3RUUiIHN0cm9rZS13aWR0aD0iMS41IiBvcGFjaXR5PSIwLjU1Ii8+PHRleHQgeD0iMzIiIHk9IjM0LjUiIGZvbnQtZmFtaWx5PSInWmVuIEtha3UgR290aGljIE5ldycsJ0hpcmFnaW5vIFNhbnMnLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjRkJGN0VFIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+5paHPC90ZXh0Pjwvc3ZnPg==">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='#2D4A70'/%3E%3Ccircle cx='32' cy='32' r='27.5' fill='none' stroke='#FFFFFF' stroke-width='1.5' opacity='0.45'/%3E%3Ctext x='32' y='33' font-family='Shippori Mincho,Hiragino Mincho ProN,Yu Mincho,serif' font-size='33' font-weight='700' fill='#FFFFFF' text-anchor='middle' dominant-baseline='central'%3E%E6%96%87%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* ===================================================================
-   文法ラボ — paleta washi preservada do projeto original
+   文法ラボ — sistema visual “Sakura” (v3, nov/2026)
+
+   Tokens COMPARTILHADOS com o Katsuyou Lab (mesmos nomes e valores; ver
+   docs/design-system.md). Papel e marfim no claro, grafite com um toque de
+   ameixa no escuro; o rosa sakura é DETALHE (selo, filetes, marcadores),
+   nunca fundo de leitura. A identidade própria do Bunpou é o 藍 (índigo)
+   das ações e o selo 文.
    =================================================================== */
 :root{
-  --paper:#F4EFE4; --card:#FBF7EE; --card-2:#F7F1E4;
-  --ink:#1C1B18; --ink-soft:#514D45; --ink-faint:#8A8478;
-  --ai:#20395B; --ai-2:#2F5488; --ai-wash:#E7EAF1;
-  --shu:#C33C2A; --shu-wash:#F6E3DD;
-  --midori:#33795B; --midori-wash:#E1EDE5;
-  --line:#DDD5C3; --line-strong:#C7BDA6;
-  --gold:#A8843F; --gold-wash:#F3EBD9;
-  --murasaki:#6A4A7C; --murasaki-wash:#EDE5F2;   /* 5ª fonte: Provas antigas */
-  --asagi:#2C6E77; --asagi-wash:#DDECEE;         /* 6ª fonte: referência Bunpro */
+  --paper:#F7F3ED; --paper-2:#F1EBE2; --card:#FFFDFA; --card-2:#F7F2EB;
+  --ink:#26221E; --ink-soft:#544D46; --ink-faint:#776E65;
+  --ai:#2D4A70; --ai-2:#3B5F90; --ai-wash:#E9EEF5;
+  --sakura:#D9798D; --sakura-deep:#A9445E; --sakura-wash:#FBEEF1; --sakura-soft:#F1CBD4;
+  --shu:#BF4A33; --shu-wash:#F8E7E1;
+  --midori:#2F7656; --midori-wash:#E3EFE7;
+  --line:#E6DDD1; --line-strong:#D2C5B4;
+  --gold:#94732F; --gold-wash:#F4ECDA;
+  --murasaki:#6A4A7C; --murasaki-wash:#EFE7F3;
+  --asagi:#2C6E77; --asagi-wash:#DFEDEF;
   --on-accent:#fff;
-  --glass:rgba(244,239,228,.93);
-  --g1:rgba(32,57,91,.05); --g2:rgba(195,60,42,.04);
-  --shadow:0 1px 0 rgba(28,27,24,.04), 0 10px 30px -18px rgba(28,27,24,.45);
-  --shadow-lg:0 2px 0 rgba(28,27,24,.03), 0 22px 50px -26px rgba(28,27,24,.5);
+  --glass:rgba(247,243,237,.88);
+  --g1:rgba(45,74,112,.045); --g2:rgba(217,121,141,.07);
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-xl:22px;
+  --shadow-sm:0 1px 2px rgba(38,34,30,.05);
+  --shadow:0 1px 0 rgba(38,34,30,.035), 0 8px 24px -16px rgba(38,34,30,.30);
+  --shadow-lg:0 1px 0 rgba(38,34,30,.03), 0 18px 44px -26px rgba(38,34,30,.40);
+  --focus-ring:0 0 0 3px color-mix(in srgb,var(--ai-2) 28%,transparent);
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 html[data-theme="dark"]{
-  --paper:#15181E; --card:#1E232B; --card-2:#232932;
-  --ink:#ECE6DA; --ink-soft:#B3ADA1; --ink-faint:#807B71;
-  --ai:#6E93CE; --ai-2:#89A9DE; --ai-wash:rgba(110,147,206,.16);
-  --shu:#E5715B; --shu-wash:rgba(229,113,91,.16);
-  --midori:#5BAF88; --midori-wash:rgba(91,175,136,.15);
-  --line:#2C3038; --line-strong:#434A55;
-  --gold:#C6A968; --gold-wash:rgba(198,169,104,.14);
-  --murasaki:#B18FC9; --murasaki-wash:rgba(177,143,201,.16);
-  --asagi:#69B4BE; --asagi-wash:rgba(105,180,190,.15);
-  --on-accent:#12161F;
-  --glass:rgba(21,24,30,.90);
-  --g1:rgba(110,147,206,.10); --g2:rgba(229,113,91,.07);
-  --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 34px -18px rgba(0,0,0,.75);
-  --shadow-lg:0 2px 0 rgba(0,0,0,.35), 0 24px 56px -28px rgba(0,0,0,.9);
+  --paper:#131419; --paper-2:#18191F; --card:#1C1D24; --card-2:#23242C;
+  --ink:#EEE9E3; --ink-soft:#BEB6AD; --ink-faint:#938B82;
+  --ai:#8FA9D8; --ai-2:#A9BEE4; --ai-wash:rgba(143,169,216,.14);
+  --sakura:#EA97A9; --sakura-deep:#F2B6C3; --sakura-wash:rgba(234,151,169,.12); --sakura-soft:rgba(234,151,169,.30);
+  --shu:#EC7E67; --shu-wash:rgba(236,126,103,.14);
+  --midori:#66BC95; --midori-wash:rgba(102,188,149,.13);
+  --line:#2B2C35; --line-strong:#3C3E4A;
+  --gold:#D2B475; --gold-wash:rgba(210,180,117,.13);
+  --murasaki:#B795CE; --murasaki-wash:rgba(183,149,206,.14);
+  --asagi:#6FB8C2; --asagi-wash:rgba(111,184,194,.13);
+  --on-accent:#121319;
+  --glass:rgba(19,20,25,.86);
+  --g1:rgba(143,169,216,.07); --g2:rgba(234,151,169,.06);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 1px 0 rgba(0,0,0,.28), 0 10px 28px -16px rgba(0,0,0,.7);
+  --shadow-lg:0 1px 0 rgba(0,0,0,.32), 0 22px 52px -26px rgba(0,0,0,.85);
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
@@ -211,6 +224,7 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
   .track{gap:12px;padding:15px 16px;}
   .trk-d{flex-basis:100%;}
   .trk-btn{width:100%;}
+  .trk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1 1 100%;}
 }
 /* seletor de duração da Prática rápida: fundo claro e alvo de toque grande */
 .qpick{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 4px;}
@@ -265,7 +279,8 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
 }
 @media (max-width:430px){
   .topbar-in{padding:10px 12px;gap:8px;}
-  .brand>span:last-child{display:none;}   /* fica o selo 文; a marca não cabe ao lado do relógio */
+  /* durante a sessão o relógio precisa do espaço: fica o selo 文 */
+  .topbar.has-clock .brand-txt{display:none;}
 }
 
 /* ---------- buttons ---------- */
@@ -320,7 +335,15 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
 .gp{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:13px;overflow:hidden;box-shadow:var(--shadow);}
 .gp-head{padding:15px 18px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;background:none;border:0;width:100%;text-align:left;color:var(--ink);}
 .gp-head:hover{background:var(--card-2);}
-.gp-head .tt{flex:1;}
+.gp-head .tt{flex:1;min-width:0;}
+.weak-li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.weak-txt{flex:1 1 260px;min-width:0;}
+.gp-meta{flex:0 1 auto;text-align:right;max-width:45%;}
+@media (max-width:560px){
+  .gp-head{flex-wrap:wrap;}
+  .gp-head .tt{flex:1 1 100%;}
+  .gp-meta{max-width:none;text-align:left;}
+}
 .gp-head .tt b{font-size:16px;font-weight:800;display:block;}
 .gp-head .tt .jpbit{font-size:13px;color:var(--ink-faint);}
 .gp-body{padding:0 18px 18px;border-top:1px solid var(--line);}
@@ -357,6 +380,11 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
 .qtop{display:flex;align-items:flex-start;gap:9px;}
 .qprompt{font-size:17px;line-height:1.65;margin-bottom:6px;}
 .qprompt .muted{display:block;}   /* nota em português sempre em linha própria, nunca grudada na frase japonesa */
+/* Contexto da situação (não é fala de ninguém nem parte da frase a completar):
+   linha própria, menor, cor secundária e rótulo discreto. */
+.qprompt .qctx{display:block;font-size:.88em;line-height:1.75;color:var(--ink-soft);margin:0 0 10px;padding:1px 0 1px 11px;border-left:2px solid var(--line-strong);}
+.qprompt .qctx::before{content:'Contexto';display:block;font-family:var(--font-ui,inherit);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);line-height:1.6;}
+.qprompt .qctx-pt{display:block;font-size:.92em;color:var(--ink-faint);}
 .qprompt .blank{
   display:inline-block;min-width:56px;border-bottom:2.5px solid var(--shu);
   text-align:center;font-weight:800;color:var(--shu);
@@ -672,14 +700,279 @@ html[data-theme="dark"] .modal .btn-shu.msel{background:var(--shu);filter:bright
   .qcard{padding:18px 16px;}
   .pad{padding:16px 16px;}
 }
-@media print{.topbar,.acts,.modes,.track{display:none;}}
+@media print{.topbar,.acts,.modes,.track,.hero-art{display:none;}}
+
+/* ===================================================================
+   CAMADA VISUAL “SAKURA” (v3) — componentes
+   Ver docs/design-system.md. Esta camada só muda APARÊNCIA: nenhuma regra
+   de layout funcional anterior (relógio de largura fixa, scrollbar-gutter,
+   geometria do Takoboto, cabeçalho da etapa) é removida.
+   =================================================================== */
+body{
+  background:var(--paper);
+  background-image:
+    radial-gradient(1200px 520px at 100% -8%, var(--g2), transparent 60%),
+    radial-gradient(900px 480px at -10% -12%, var(--g1), transparent 60%);
+  background-attachment:fixed;
+}
+::selection{background:var(--sakura-soft);color:var(--ink);}
+:focus-visible{outline:2px solid var(--ai-2);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;}
+}
+
+/* ---------- barra superior ---------- */
+.topbar{background:var(--glass);border-bottom:1px solid var(--line);box-shadow:0 1px 0 color-mix(in srgb,var(--card) 60%,transparent) inset;}
+.brand{gap:11px;}
+/* Logotipo: só o ideograma no círculo, centralizado, sem ornamento. A cor é
+   FIXA nos dois temas (a mesma do favicon), para o símbolo não mudar. */
+.brand .seal{position:relative;width:34px;height:34px;background:#2D4A70;color:#fff;font-size:17px;font-weight:700;
+  line-height:1;display:grid;place-items:center;padding:0 0 1px;
+  box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line);}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;font-size:15px;letter-spacing:.02em;}
+.brand small{margin-top:2px;font-size:10.5px;letter-spacing:.08em;color:var(--ink-faint);}
+.iconbtn{border-radius:999px;padding:6px 13px;background:var(--card);border-color:var(--line-strong);}
+.iconbtn:hover{border-color:var(--ai-2);color:var(--ai);}
+
+/* ---------- tipografia ---------- */
+.h-page{font-size:clamp(25px,4.2vw,34px);font-weight:700;letter-spacing:-.01em;line-height:1.2;}
+.lead{font-size:15px;line-height:1.7;color:var(--ink-soft);max-width:60ch;}
+.eyebrow{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sakura-deep);}
+.h-sec{display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.16em;color:var(--ink-faint);margin:38px 0 14px;}
+.h-sec::before{content:'';width:9px;height:9px;flex:none;border-radius:60% 0 60% 0;background:var(--sakura);transform:rotate(45deg);opacity:.85;}
+.h-sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+
+/* ---------- abertura (home) ---------- */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:center;gap:12px;padding:30px 0 4px;}
+.hero .lead{margin-top:10px;}
+.hero-art{--branch:color-mix(in srgb,var(--ink-faint) 55%,transparent);--petal:var(--sakura-wash);--petal-line:var(--sakura);
+  align-self:stretch;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;}
+.hero-art .branch{width:100%;max-width:300px;height:auto;opacity:.95;}
+html[data-theme="dark"] .hero-art{--petal:rgba(234,151,169,.16);}
+/* No celular o ramo não cabe sem disputar espaço com o título: sai, e uma
+   flor pequena acompanha o sobretítulo. */
+.eyebrow{display:flex;align-items:center;gap:7px;}
+.eyebrow .eyebrow-flower{display:none;width:16px;height:16px;flex:none;}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:22px;}
+  .hero-art{display:none;}
+  .eyebrow .eyebrow-flower{display:block;}
+}
+
+/* ---------- sessão + modos ---------- */
+.study{display:grid;gap:12px;}
+.session-card{position:relative;overflow:hidden;border-radius:var(--radius-xl);padding:22px 24px 20px;color:#fff;
+  background:linear-gradient(135deg,var(--ai) 0%,color-mix(in srgb,var(--ai) 78%,var(--sakura-deep)) 100%);box-shadow:var(--shadow-lg);}
+html[data-theme="dark"] .session-card{background:linear-gradient(135deg,#22324d 0%,#33294a 100%);border:1px solid var(--line-strong);}
+.session-card::after{content:'';position:absolute;right:-40px;top:-46px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%);pointer-events:none;}
+.session-head{display:flex;gap:14px;align-items:flex-start;}
+.session-k{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.14);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);}
+.session-t{font-size:18px;font-weight:700;margin:2px 0 2px;color:#fff;}
+.session-d{margin:0;font-size:13px;color:rgba(255,255,255,.82);}
+.session-card .seg{margin:16px 0 12px;max-width:440px;border-radius:12px;border-color:rgba(255,255,255,.32);}
+.session-card .seg button.on{background:#fff;color:var(--ai);}
+html[data-theme="dark"] .session-card .seg button.on{color:#22324d;}
+.session-card .seg button:focus-visible{outline:2px solid #fff;outline-offset:-3px;}
+.startbtn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-size:15px;
+  box-shadow:0 6px 18px -10px rgba(0,0,0,.5);transition:transform .15s var(--ease),filter .15s;}
+.startbtn:hover{transform:translateY(-1px);}
+.startbtn:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+html[data-theme="dark"] .startbtn{color:#22324d;}
+.mode{border-radius:var(--radius-lg);border-color:var(--line);background:var(--card);padding:17px 18px 14px;}
+.mode:hover{border-color:var(--m);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.mode-k{border-radius:10px;}
+.mode-t{font-size:15.5px;}
+
+/* ---------- acompanhamento · ferramentas ---------- */
+.track{border-radius:var(--radius-lg);background:var(--card);box-shadow:var(--shadow-sm);}
+.trk-stat b{font-family:"Shippori Mincho",Georgia,serif;font-weight:700;font-size:25px;}
+.tool-card{display:flex;align-items:center;gap:15px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s var(--ease);}
+.tool-card:hover{border-color:var(--sakura);transform:translateY(-1px);}
+.tool-card:focus-visible{outline:2px solid var(--ai-2);outline-offset:3px;}
+.tool-seal{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#2C6E77;color:#fff;line-height:1;font-size:18px;
+  box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line);}
+.tool-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
+.tool-txt b{font-size:15px;}
+.tool-txt span{font-size:13px;color:var(--ink-soft);line-height:1.5;}
+.tool-card .ext{width:16px;height:16px;flex:none;color:var(--ink-faint);}
+
+/* ---------- cartões e botões ---------- */
+.card{border-radius:var(--radius-lg);}
+.srccard{border-radius:var(--radius-lg);padding:20px 20px 18px;}
+.srccard .rail{width:3px;}
+.srccard .kanji{font-weight:600;}
+.btn{border-radius:10px;transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),box-shadow .15s;}
+.btn:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--ai-2);}
+.btn-primary{box-shadow:0 4px 12px -8px color-mix(in srgb,var(--ai) 80%,transparent);}
+html[data-theme="dark"] .btn-primary{color:#121319;}
+html[data-theme="dark"] .btn-primary:hover{color:#121319;}
+.chip{border-radius:999px;}
+
+/* ---------- área de estudo ---------- */
+.qcard{border-radius:var(--radius-xl);border-color:var(--line);box-shadow:var(--shadow-lg);position:relative;}
+.qcard::before{content:'';position:absolute;left:24px;right:24px;top:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--sakura),color-mix(in srgb,var(--sakura) 20%,transparent) 55%,transparent);opacity:.75;}
+.qprompt{font-size:17.5px;}
+.opt{border-radius:12px;background:var(--card);border-color:var(--line);min-height:52px;}
+.opt:hover{border-color:var(--ai-2);background:color-mix(in srgb,var(--ai-wash) 55%,var(--card));}
+.opt:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--ai-2);}
+.opt .k{border-radius:7px;}
+.opt.sel{box-shadow:inset 3px 0 0 var(--ai);}
+.opt.right{box-shadow:inset 3px 0 0 var(--midori);}
+.opt.wrong{box-shadow:inset 3px 0 0 var(--shu);}
+.opt .jp{line-height:2;padding:2px 0;}      /* furigana cabe sem cortar; a altura cresce */
+.stagehead .sh-txt b{font-size:15px;}
+.sessbar .pbar{height:6px;background:color-mix(in srgb,var(--line) 85%,transparent);}
+.sessbar .pbar i{background:linear-gradient(90deg,var(--ai),var(--ai-2));}
+.clock{border-radius:999px;}
+.tako-btn{box-shadow:var(--shadow-sm);}
+
+/* ---------- feedback: texto em tinta, cor só no veredito e nos marcadores ---------- */
+.fb{border-radius:var(--radius-lg);padding:16px 18px 14px;border-width:1px;border-left-width:4px;color:var(--ink);}
+.fb.good{background:color-mix(in srgb,var(--midori-wash) 70%,var(--card));}
+.fb.bad{background:color-mix(in srgb,var(--shu-wash) 65%,var(--card));color:var(--ink);}
+.fb.idk{background:var(--card-2);border-left-color:var(--gold);}
+.fb.good .verdict{color:var(--midori);} .fb.bad .verdict{color:var(--shu);} .fb.idk .verdict{color:var(--ink);}
+.fb .fline{padding-top:9px;margin-top:9px;border-top:1px dashed color-mix(in srgb,var(--line-strong) 70%,transparent);}
+.fb .verdict + .fline{border-top:0;padding-top:0;}
+.fb .fline .fl-t{margin-bottom:2px;color:var(--ink-faint);}
+.qprompt .qctx{border-left-color:var(--sakura-soft);}
+
+/* ---------- diálogos ---------- */
+.overlay{background:rgba(18,17,22,.48);backdrop-filter:blur(3px);}
+.modal{border-radius:var(--radius-xl);border-color:var(--line);padding:26px 26px 22px;position:relative;overflow:hidden;}
+.modal::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--sakura),transparent 70%);}
+.modal h3{font-family:"Shippori Mincho",Georgia,serif;font-size:20px;}
+
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  .session-card{padding:18px 16px 16px;border-radius:18px;}
+  .session-head{gap:11px;}
+  .session-k{width:36px;height:36px;font-size:18px;}
+  .qcard::before{left:16px;right:16px;}
+}
+
+/* ---- Progresso: cobertura ---- */
+.cov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.cov-i{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.cov-i b{font-family:"Shippori Mincho",Georgia,serif;font-size:26px;line-height:1.1;color:var(--ink);}
+.cov-i b small{font-size:14px;color:var(--ink-faint);font-weight:500;}
+.cov-i span{font-size:13px;color:var(--ink-soft);}
+.covbar{height:6px;border-radius:99px;background:var(--sakura-wash);overflow:hidden;margin-top:4px;}
+.covbar i{display:block;height:100%;background:var(--sakura-deep);border-radius:inherit;}
+.cov-more{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;}
+.cov-more summary{cursor:pointer;font-weight:600;color:var(--ink-soft);}
+@media (max-width:640px){.cov-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* ---- sessão interrompida (cartão da tela inicial) ---- */
+.resume-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 12px;padding:16px 18px;
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sakura);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
+.resume-main{display:flex;gap:13px;align-items:flex-start;flex:1 1 300px;min-width:0;}
+.resume-k{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;line-height:1;
+  color:var(--sakura-deep);background:var(--sakura-wash);}
+.resume-txt{min-width:0;}
+.resume-txt h3{font-size:15.5px;margin:1px 0 2px;}
+.resume-txt p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+.resume-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px!important;font-size:12.5px!important;color:var(--ink-faint)!important;}
+.resume-act{display:flex;gap:8px;flex:none;flex-wrap:wrap;}
+@media (max-width:560px){ .resume-act{flex:1 1 100%;} .resume-act .btn-primary{flex:1;} }
+
+/* ===================================================================
+   COMPONENTES COMPARTILHADOS — bloco IDÊNTICO no Bunpou Lab
+   (index.html) e no Katsuyou Lab (src/styles.css). Ver
+   docs/design-system.md. Quem muda aqui muda nos dois.
+   =================================================================== */
+/* botões: mesma altura, peso e raio nos dois apps */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 18px;
+  font-size:14.5px;font-weight:700;line-height:1.3;text-align:center;border-radius:10px;}
+.btn-sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:8px;}
+.btn-lg{min-height:52px;padding:12px 22px;font-size:16px;border-radius:12px;}
+.btn:hover{border-color:var(--ai-2);color:var(--ai);}
+.btn-primary{background:var(--ai);border-color:var(--ai);color:var(--on-accent);}
+.btn-primary:hover{background:var(--ai-2);border-color:var(--ai-2);color:var(--on-accent);}
+.btn-shu,.btn-shu:hover{background:var(--shu);border-color:var(--shu);color:#fff;}
+.btn-shu:hover{filter:brightness(1.07);}
+html[data-theme="dark"] .btn-shu,html[data-theme="dark"] .btn-shu:hover{color:#121319;}
+.btn-ghost{background:transparent;}
+.btn:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--ai-2);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* cartões de configuração e linha de opção */
+.card.pad{padding:20px 22px;}
+.optrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:14px 0;border-bottom:1px dashed var(--line);}
+.optrow:last-child{border-bottom:0;padding-bottom:0;}
+.optrow .lbl{flex:1 1 240px;min-width:0;}
+.optrow .lbl b{display:block;font-size:14.5px;line-height:1.4;}
+.optrow .lbl > span{display:block;margin-top:2px;font-size:13px;line-height:1.55;color:var(--ink-faint);}
+.set-head b{display:block;font-size:14.5px;line-height:1.4;}
+.set-head > span{display:block;margin-top:2px;font-size:13px;line-height:1.55;color:var(--ink-faint);}
+
+/* interruptor com rótulo de estado (liga/desliga) */
+.tgl{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:36px;padding:3px 6px 3px 3px;border:0;
+  border-radius:999px;background:none;color:var(--ink-faint);font-size:13px;font-weight:700;cursor:pointer;}
+.tgl-track{position:relative;flex:none;width:44px;height:25px;border-radius:99px;background:var(--line-strong);
+  transition:background .18s var(--ease);}
+.tgl-track::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .18s var(--ease);}
+.tgl[aria-pressed="true"]{color:var(--ink);}
+.tgl[aria-pressed="true"] .tgl-track{background:var(--midori);}
+.tgl[aria-pressed="true"] .tgl-track::after{transform:translateX(19px);}
+.tgl-txt{min-width:68px;text-align:left;}
+.tgl:hover .tgl-track{box-shadow:0 0 0 3px color-mix(in srgb,var(--ai-2) 14%,transparent);}
+.tgl:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.tgl:disabled{opacity:.45;cursor:not-allowed;}
+
+/* escolha única entre opções do mesmo peso (Tema) */
+.choice-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;}
+.choice{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 40px;
+  border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--card);color:var(--ink-soft);
+  font-size:14px;font-weight:700;line-height:1.3;text-align:center;
+  transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease);}
+.choice svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);}
+.choice:hover{border-color:var(--ai-2);color:var(--ai);}
+.choice[aria-pressed="true"]{background:var(--ai-wash);border-color:var(--ai);color:var(--ai);box-shadow:inset 0 0 0 1px var(--ai);}
+.choice:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+
+/* três ações do mesmo nível com exatamente o mesmo tamanho (Dados) */
+.btn-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.btn-trio .btn{width:100%;min-height:46px;}
+
+/* diálogo: ações à direita; no celular, empilhadas e na largura toda */
+.modal-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}
+@media (max-width:420px){ .modal{padding:22px 18px 18px;} .modal-act{flex-direction:column-reverse;} .modal-act .btn{width:100%;} }
+
+/* barra superior: mesma altura e mesmos controles nos dois apps */
+.topbar-in{min-height:56px;padding-top:10px;padding-bottom:10px;}
+.iconbtn,.topbtn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;
+  border-radius:999px;font-size:12.5px;font-weight:700;}
+.icon-btn,.iconbtn.sq{width:36px;height:36px;min-height:36px;padding:0;border-radius:999px;display:inline-grid;place-items:center;font-size:15px;}
+.acct-btn{min-height:36px;}
+.iconbtn .lbl.short,.topbtn .lbl.short{display:none;}
+@media (max-width:640px){
+  .iconbtn .lbl.full,.topbtn .lbl.full{display:none;}
+  .iconbtn .lbl.short,.topbtn .lbl.short{display:inline;font-size:15px;}
+  .iconbtn:not(.sq),.topbtn{width:36px;padding:0;}
+}
+
+/* campos */
+.numin{width:76px;min-height:38px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card-2);color:var(--ink);
+  padding:6px 9px;text-align:center;font-weight:700;font-size:14px;}
+.numin:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--ai-2);}
+
+@media (max-width:560px){
+  .card.pad{padding:17px 16px;}
+  .choice-group,.btn-trio{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div class="overlay" id="overlay"><div class="modal">
   <h3 id="mTitle"></h3><p id="mBody"></p>
-  <div class="row" style="justify-content:flex-end">
+  <div class="modal-act">
     <button class="btn btn-ghost" onclick="closeModal()" id="mCancel">Cancelar</button>
     <button class="btn btn-shu" id="mOk">Confirmar</button>
   </div>
@@ -4625,11 +4918,11 @@ X('counters','mc','dif',{p:'へやが（　）あります。<br><span class="mu
 X('ga-ii','mc','dif',{p:'A：「こんばん、わたしが りょうりを つくります。ばんごはんは なに（　）いいですか。」<br>B：「カレーが いいです。」',
  o:['は','が','を','も'],a:1,
  h:['ばんごはんは já é o assunto. A lacuna marca o que está sendo escolhido.'],
- w:'ばんごはんは なにが いいですか = “O que você quer no jantar?” ばんごはんは apresenta o assunto; なにが pede a ESCOLHA, e a resposta usa a mesma estrutura: カレーが いいです. 〜が いいです marca a opção preferida. Isso não torna は errado com いいです: どようびは いいですよ (“quanto ao sábado, está bom”) é natural para comentar algo já mencionado. O que não existe é interrogativo ＋ は.',
+ w:'ばんごはんは なにが いいですか = “O que você quer no jantar?” ばんごはんは apresenta o assunto; なにが pede a ESCOLHA, e a resposta usa a mesma estrutura: カレーが いいです. Neste contexto, 〜が いいです marca a opção preferida. Isso não torna は errado com いいです em geral: どようびは いいですよ (“quanto ao sábado, está bom”) é natural para comentar algo já mencionado. Aqui, porém, a pergunta busca a informação nova — o que escolher —, e essa informação leva が.',
  okfb:{tr:'ばんごはんは なにが いいですか。\n“O que você quer no jantar?”',pt:'Assunto ＋ は ＋ interrogativo ＋ が いいですか: は marca o tema conhecido; が, a escolha pedida.'},
- wr:{'は':'Interrogativos (なに, どこ, だれ, いつ) não levam は: eles são a informação NOVA que se pede, e は marca o que já é conhecido — aqui, ばんごはんは. A escolha pedida fica com が: なにが いいですか.',
+ wr:{'は':'Nesta pergunta, なに é justamente a informação NOVA que se pede, enquanto は marca o que já é conhecido — aqui, ばんごはんは. Numa pergunta de escolha como esta, o interrogativo fica com が: なにが いいですか.',
      'を':'を marca o objeto de um verbo; いい é adjetivo e não recebe objeto.',
-     'も':'なにも só aparece com verbo negativo (なにも たべません = não como nada); não forma uma pergunta de escolha.'},
+     'も':'No que se estuda no N5, なにも aparece com verbo negativo (なにも たべません = não como nada). Aqui A quer saber o que escolher, e なにも não forma essa pergunta.'},
  ne:['A：りょこうは どこが いいですか。 B：きょうとが いいです。','A: Para a viagem, onde você prefere? B: Prefiro Quioto.']});
 X('de-transporte','prod','pro',{p:'Escreva em japonês: <b>“Falo em japonês.”</b> （にほんご · はなします）',
  acc:['にほんごで はなします','にほんごで はなします。','にほんごではなします。'],
@@ -4786,19 +5079,19 @@ EX_SRC='try'; EX_ORIGIN='try';
    =================================================================== */
 
 /* ---------- ここ／そこ／あそこ ＋ こちら ---------- */
-X('kosoado-lugar','mc','rec',{p:'ホテルの ひとに ききます:<br><span class="jpq">「エレベーターは（　）ですか。」</span>',
+X('kosoado-lugar','mc','rec',{p:'<span class="qctx">ホテルの ひとに ききます。</span><span class="jpq">「エレベーターは（　）ですか。」</span>',
  o:['どこ','どれ','どの','どんな'],a:0,
  h:['O que está sendo procurado é um lugar, não um objeto entre vários.','A série こそあど muda de terminação conforme o que se aponta.'],
  w:'Procura-se um LUGAR → どこ. どれ escolheria entre objetos.',
  wr:{'どれ':'どれ escolhe entre coisas já visíveis, não pergunta por lugar.','どの':'どの precisa de um substantivo depois (どの かい).','どんな':'どんな pergunta que TIPO, não onde.'},
  ne:['トイレは どこですか。','Onde fica o banheiro?']});
-X('kosoado-lugar','mc','dif',{p:'いま わたしは としょかんに います。<br><span class="jpq">（　）は しずかです。</span>',
+X('kosoado-lugar','mc','dif',{p:'<span class="qctx">いま わたしは としょかんに います。</span><span class="jpq">（　）は しずかです。</span>',
  o:['ここ','そこ','あそこ','これ'],a:0,
  h:['Quem fala está dentro do lugar que descreve.','こ = onde eu estou · そ = onde você está · あ = longe dos dois.'],
  w:'O falante está no próprio lugar → ここ.',
  wr:{'そこ':'そこ seria o lugar do interlocutor, não o meu.','あそこ':'あそこ é longe dos dois — mas eu estou lá dentro.','これ':'これ substitui uma COISA, não um lugar.'},
  ne:['ここは わたしの へやです。','Aqui é o meu quarto.']});
-X('kosoado-lugar','mc','dif',{p:'みせで、おきゃくさんに みちを おしえます:<br><span class="jpq">「うけつけは（　）です。」</span><span class="muted">atendimento formal</span>',
+X('kosoado-lugar','mc','dif',{p:'<span class="qctx">みせで、おきゃくさんに みちを おしえます。</span><span class="jpq">「うけつけは（　）です。」</span><span class="muted">atendimento formal</span>',
  o:['こちら','ここ','この','これ'],a:0,
  h:['O interlocutor é um cliente.','A série こそあど tem uma variante mais cerimoniosa.'],
  fbRule:'service-location',
@@ -4883,7 +5176,7 @@ X('gimonshi-ka','mc','dif',{p:'A:「なつやすみに どこか いきました
  w:'どこにも いきませんでした。 Com verbo negativo, “lugar nenhum” é どこにも.',
  wr:{'どこかに':'どこか é afirmativo; não combina com negação total.','どこでも':'どこでも diz que qualquer lugar serve.','どこ':'どこ sozinho perguntaria onde.'},
  ne:['だれも きませんでした。','Ninguém veio.']});
-X('gimonshi-ka','mc','dif',{p:'げんかんに ひとの こえが します。<br><span class="jpq">（　）が きたようです。</span>',
+X('gimonshi-ka','mc','dif',{p:'<span class="qctx">げんかんに ひとの こえが します。</span><span class="jpq">（　）が きたようです。</span>',
  o:['だれか','だれも','だれ','だれでも'],a:0,
  h:['A pessoa existe; só não sei a identidade.','Afirmação, não pergunta.'],
  w:'だれかが きたようです = “Parece que alguém chegou.” だれ = “quem”; だれか = “alguém”, uma pessoa cuja identidade não sabemos. Interrogativo ＋ か pode formar uma expressão indefinida: なにか também, mas significa “alguma coisa”, não uma pessoa. Aqui se ouviu uma voz, então é だれか.',
@@ -4978,19 +5271,19 @@ X('kosoado','trans','man',{pg:'kosoado-adn',p:'Reescreva dizendo o nome do objet
  ne:['その かばんは やすいです。','Essa bolsa é barata.']});
 
 /* ---------- 〜く／〜に ＋ verbo ---------- */
-X('adverbial-ku','mc','rec',{p:'あしたは しけんです。<br><span class="jpq">あさ（　）おきます。</span>',
+X('adverbial-ku','mc','rec',{p:'<span class="qctx">あしたは しけんです。</span><span class="jpq">あさ（　）おきます。</span>',
  o:['はやく','はやい','はやくて','はやいに'],a:0,
  h:['O adjetivo descreve COMO a ação acontece.','Diante de verbo, i-adjetivo muda de terminação.'],
  w:'はやく おきます。 I-adjetivo troca い por く antes do verbo.',
  wr:{'はやい':'A forma de dicionário só serve antes de substantivo (はやい でんしゃ).','はやくて':'〜くて liga duas qualidades, não qualifica verbo.','はやいに':'に é para NA-adjetivo, e sem o い.'},
  ne:['まいあさ はやく おきます。','Acordo cedo toda manhã.']});
-X('adverbial-ku','mc','dif',{p:'あかちゃんが ねています。<br><span class="jpq">（　）はなして ください。</span>',
+X('adverbial-ku','mc','dif',{p:'<span class="qctx">あかちゃんが ねています。</span><span class="jpq">（　）はなして ください。</span>',
  o:['しずかに','しずかな','しずかで','しずかく'],a:0,
  h:['しずか é NA-adjetivo.','NA-adjetivo diante de verbo recebe uma partícula própria.'],
  w:'しずかに はなして ください。 NA-adjetivo entra com に.',
  wr:{'しずかな':'な só antes de substantivo (しずかな へや).','しずかで':'で une qualidades ou dá motivo, não modo.','しずかく':'く é dos i-adjetivos; しずか não é i-adjetivo.'},
  ne:['きれいに かいて ください。','Escreva com capricho.']});
-X('adverbial-ku','mc','dif',{p:'じが ちいさいです。<br><span class="jpq">もっと（　）かいて ください。</span>',
+X('adverbial-ku','mc','dif',{p:'<span class="qctx">じが ちいさいです。</span><span class="jpq">もっと（　）かいて ください。</span>',
  o:['おおきく','おおきい','おおきいに','おおきくて'],a:0,
  h:['A qualidade descreve o modo de escrever.','い → ?'],
  w:'おおきく かいて ください = “Escreva grande.” Para dizer COMO se faz a ação, o adjetivo modifica o verbo, e o I-adjetivo troca い por く: おおきい → おおきく.',
@@ -5136,7 +5429,7 @@ X('janai-dewa','trans','man',{pg:'dewa-arimasen',p:'Passe para o registro formal
  ne:['この まちは しずかでは ありません。','Esta cidade não é silenciosa.']});
 
 /* ---------- A という B ---------- */
-X('to-iu','mc','rec',{p:'あたらしい みせに いきました。あいては その みせを しりません。<br><span class="jpq">「さくら」（　）みせに いきました。</span>',
+X('to-iu','mc','rec',{p:'<span class="qctx">あたらしい みせに いきました。あいては その みせを しりません。<span class="qctx-pt">Você foi a uma loja nova; a pessoa com quem você fala não conhece essa loja.</span></span><span class="jpq">「さくら」（　）みせに いきました。</span>',
  o:['という','の','と','が'],a:0,
  h:['O nome é novo para quem ouve.','Apresenta-se o nome e depois a categoria.'],
  w:'「さくら」という みせ = “uma loja chamada Sakura”.',
@@ -5169,19 +5462,19 @@ X('to-iu','prod','pro',{p:'Escreva em japonês: <b>“Você conhece uma comida c
  ne:['「うめぼし」という たべものを しっていますか。','Conhece uma comida chamada umeboshi?']});
 
 /* ---------- 〜だけ ---------- */
-X('dake','mc','rec',{p:'にほんごは まだ よく わかりません。<br><span class="jpq">ひらがな（　）わかります。</span>',
+X('dake','mc','rec',{p:'<span class="qctx">にほんごは まだ よく わかりません。</span><span class="jpq">ひらがな（　）わかります。</span>',
  o:['だけ','も','は','が'],a:0,
  h:['Só o hiragana, mais nada.','Que palavra limita a lista?'],
  w:'ひらがなだけ わかります = “só entendo hiragana”.',
  wr:{'も':'も acrescentaria (“também o hiragana”).','は':'は apenas marcaria o tópico, sem limitar.','が':'が marcaria o que se entende, sem excluir o resto.'},
  ne:['カタカナだけ かけます。','Só sei escrever katakana.']});
-X('dake','mc','dif',{p:'パーティーに １０にん よびました。９にん きました。<br><span class="jpq">ひとり（　）きませんでした。</span>',
+X('dake','mc','dif',{p:'<span class="qctx">パーティーに １０にん よびました。９にん きました。</span><span class="jpq">ひとり（　）きませんでした。</span>',
  o:['だけ','も','でも','か'],a:0,
  h:['Uma pessoa apenas ficou de fora.','O número é o que está sendo limitado.'],
  w:'ひとりだけ きませんでした = “só uma pessoa não veio”.',
  wr:{'も':'ひとりも きませんでした significaria que NINGUÉM veio.','でも':'でも diria “qualquer pessoa”.','か':'か tornaria a pessoa indefinida.'},
  ne:['ふたりだけ きました。','Só duas pessoas vieram.']});
-X('dake','mc','dif',{p:'きょうは ほかの ものを のみませんでした。<br><span class="jpq">きょうは（　）のみました。</span>',
+X('dake','mc','dif',{p:'<span class="qctx">きょうは ほかの ものを のみませんでした。</span><span class="jpq">きょうは（　）のみました。</span>',
  o:['みずだけ','だけみず','みずをだけ','みずもだけ'],a:0,
  h:['だけ vem depois da palavra que limita.','を desaparece diante de だけ.'],
  w:'みずだけ のみました。 A ordem é palavra ＋ だけ, e o を cai.',
@@ -5213,7 +5506,7 @@ X('dake','order','pro',{p:'Monte: <b>“Só uma pessoa não veio.”</b>',
  ne:['ひとりだけ おくれました。','Só uma pessoa se atrasou.']});
 
 /* ---------- は × が : posição do interrogativo ---------- */
-X('wa-ga','mc','dif',{pg:'part-ga-sujeito',p:'たくさんの ひとの なかから さがします:<br><span class="jpq">「どの ひと（　）たなかさんですか。」</span>',
+X('wa-ga','mc','dif',{pg:'part-ga-sujeito',p:'<span class="qctx">たくさんの ひとの なかから さがします。</span><span class="jpq">「どの ひと（　）たなかさんですか。」</span>',
  o:['が','は','を','に'],a:0,
  h:['Aqui a palavra interrogativa é o próprio SUJEITO procurado.','O que ainda se está perguntando não pode ser o assunto (は) da frase.'],
  fbRule:'ga-question-subject',
@@ -5322,7 +5615,7 @@ X('rentai','prod','pro',{p:'Escreva em japonês: <b>“Este é o bolo que minha 
  ne:['これは ちちが とった しゃしんです。','Esta é a foto que meu pai tirou.']});
 
 /* ---------- modificação nominal: onde fica o tempo ---------- */
-X('naadj-attrib','mc','dif',{p:'せんしゅう りょこうに いきました。とても たのしかったです。<br>Resuma numa frase:<br><span class="jpq">「（　）りょこうでした。」</span>',
+X('naadj-attrib','mc','dif',{p:'<span class="qctx">せんしゅう りょこうに いきました。とても たのしかったです。</span>Resuma numa frase:<br><span class="jpq">「（　）りょこうでした。」</span>',
  o:['たのしい','たのしいだった','たのしくて','たのしいの'],a:0,
  h:['A lacuna qualifica diretamente o substantivo りょこう.','I-adjetivo vai antes do substantivo sem だ, で ou の.'],
  w:'たのしい qualifica りょこう diretamente; でした no fim situa o relato no passado.',
@@ -5417,7 +5710,7 @@ X('part-ka','fill','dif',{p:'Complete a resposta negativa:<br>A:「やまださ�
  ne:['A:「さとうさんですか。」 B:「いいえ、ちがいます。」','A pessoa não é Satō.']});
 
 /* ---------- が: preâmbulo e resultado inesperado ---------- */
-X('ga-contraste','mc','dif',{p:'でんわを かけます:<br><span class="jpq">「もしもし、ABKしゃの たかはし（　）、やまださんは いますか。」</span>',
+X('ga-contraste','mc','dif',{p:'<span class="qctx">でんわを かけます。</span><span class="jpq">「もしもし、ABKしゃの たかはし（　）、やまださんは いますか。」</span>',
  o:['ですが','ですから','ですので','でも'],a:0,
  h:['Aqui não há oposição entre duas ideias.','が também serve só para abrir a conversa.'],
  fbRule:'ga-preamble',
@@ -5450,7 +5743,7 @@ X('mada-teimasen','mc','dif',{p:'A:「ひるごはん、もう たべました�
  w:'まだ たべていません = ainda não comi (mas vou).',
  wr:{'まだ たべません':'Significaria “por ora não pretendo comer” — é vontade, não pendência.','もう たべません':'Significaria “não como mais”.','まだ たべます':'Significaria “ainda como”.'},
  ne:['まだ よんでいません。','Ainda não li.']});
-X('mada-teimasen','mc','dif',{p:'おなかが いっぱいです。<br><span class="jpq">デザートは（　）。</span><span class="muted">por enquanto não quero</span>',
+X('mada-teimasen','mc','dif',{p:'<span class="qctx">おなかが いっぱいです。</span><span class="jpq">デザートは（　）。</span><span class="muted">por enquanto não quero</span>',
  o:['まだ たべません','まだ たべていません','もう たべません','まだ たべます'],a:0,
  h:['Não é pendência: é decisão de não comer agora.','〜ていません descreveria algo que falta acontecer.'],
  fbRule:'mada-not-now',
@@ -5491,14 +5784,17 @@ X('nagara-tari','mc','dif',{pg:'tari-tari',p:'Explicando como você passa o domi
 /* x481 — reconstruída (14/11/2026). A versão anterior pedia a frase ERRADA e
    misturava uma alternativa com たり…たり, fora da comparação. Agora as quatro
    usam ながら e só uma cumpre as duas condições: MESMA pessoa e ações que
-   DURAM ao mesmo tempo. Cobra só ながら (g:'nagara'), não mais o contraste. */
+   DURAM ao mesmo tempo. Cobra só ながら (g:'nagara'), não mais o contraste.
+   21/11/2026: o distrator 「えきに つきながら」 dependia de uma generalização
+   discutível (“verbo pontual nunca combina com ながら”). Trocado por um caso
+   inequívoco — almoço e noite são momentos diferentes. */
 X('nagara','mc','dif',{p:'Em qual destas frases <b>〜ながら</b> está bem empregado?',
- o:['ははが りょうりを しながら、ちちが テレビを みます。','えきに つきながら、ともだちに でんわします。','おんがくを ききながら、しゅくだいを します。','シャワーを あびながら、ベッドで ねます。'],a:2,
+ o:['ははが りょうりを しながら、ちちが テレビを みます。','ひるごはんを たべながら、よる えいがを みました。','おんがくを ききながら、しゅくだいを します。','シャワーを あびながら、ベッドで ねます。'],a:2,
  h:['ながら junta duas ações que a MESMA pessoa faz ao mesmo tempo.','As duas ações precisam durar juntas.'],
  w:'おんがくを ききながら、しゅくだいを します = “Faço a lição ouvindo música.” Uma só pessoa faz as duas ações, e elas duram ao mesmo tempo: ouvir música acompanha a ação principal (fazer a lição), que fica no fim da frase.',
  okfb:{tr:'おんがくを ききながら、しゅくだいを します。\n“Faço a lição ouvindo música.”',pt:'ながら liga duas ações simultâneas da MESMA pessoa; a ação principal fica no fim.'},
  wr:{'ははが りょうりを しながら、ちちが テレビを みます。':'Há duas pessoas: a mãe cozinha e o pai vê TV. ながら só liga ações do MESMO sujeito. Para pessoas diferentes, use duas frases ou とき: ははが りょうりを して いる とき、ちちは テレビを みます.',
-     'えきに つきながら、ともだちに でんわします。':'つきます (chegar) acontece num instante; não dura para acompanhar outra ação. Primeiro se chega, depois se telefona: えきに ついてから、でんわします.',
+     'ひるごはんを たべながら、よる えいがを みました。':'O almoço (ひるごはん) e o filme à noite (よる) acontecem em momentos diferentes do dia; ながら exige que as duas ações aconteçam ao mesmo tempo. Para contar ações em sequência, use a forma て: ひるごはんを たべて、よる えいがを みました.',
      'シャワーを あびながら、ベッドで ねます。':'Tomar banho e dormir na cama não acontecem ao mesmo tempo: um vem depois do outro. Para sequência, use 〜てから: シャワーを あびてから、ねます.'},
  ne:['コーヒーを のみながら、しんぶんを よみます。','Leio o jornal tomando café.']});
 X('nagara-tari','fill','man',{pg:'tari-tari',p:'Complete com <b>ながら</b> ou <b>たり</b>:<br>ひまな ときは ほんを よんだり、おんがくを きい（　）します。',short:true,acc:['たり'],
@@ -5526,7 +5822,7 @@ X('sufixos','mc','dif',{p:'<span class="jpq">かいぎは ３じ（　）はじ�
  w:'３じごろ はじまります。 Ponto no tempo → ごろ.',
  wr:{'ぐらい':'ぐらい mediria a duração da reunião, não a hora de começar.','ずつ':'ずつ significa “cada”.','じゅう':'じゅう indica “ao longo de todo o período”.'},
  ne:['８じごろ うちを でます。','Saio de casa por volta das 8h.']});
-X('sufixos','mc','dif',{p:'とけいを みます。<br><span class="jpq">いま ７じ（　）です。</span><span class="muted">passou pouco das 7</span>',
+X('sufixos','mc','dif',{p:'<span class="qctx">とけいを みます。</span><span class="jpq">いま ７じ（　）です。</span><span class="muted">passou pouco das 7</span>',
  o:['すぎ','ごろ','まえ','ぐらい'],a:0,
  h:['O horário já foi ultrapassado.','Há um sufixo específico para “passado das”.'],
  fbRule:'suffix-after-time',
@@ -5559,7 +5855,7 @@ X('sufixos','prod','pro',{p:'Escreva em japonês: <b>“Estudo cerca de duas hor
  ne:['まいにち １じかんぐらい あるきます。','Caminho cerca de uma hora por dia.']});
 
 /* ---------- なる: いい → よく ---------- */
-X('naru','mc','dif',{p:'くすりを のみました。<br><span class="jpq">たいちょうが（　）なりました。</span><span class="muted">いい → ?</span>',
+X('naru','mc','dif',{p:'<span class="qctx">くすりを のみました。</span><span class="jpq">たいちょうが（　）なりました。</span><span class="muted">いい → ?</span>',
  o:['よく','いく','いいく','よい'],a:0,
  h:['いい é o único i-adjetivo irregular frequente no N5.','A raiz muda antes de mudar a terminação.'],
  fbRule:'ii-yoku',
@@ -8220,7 +8516,12 @@ const DEF=()=>({v:2,
        mig:CFG_MIG,
        romaji:true,
        sessionMin:60},                             /* progresso antigo sem esta chave herda 60 */
-  ses:0, lastSesAt:0, gp:{}, conf:{}, hist:[], lastSession:null});
+  /* `ex`: histórico POR ATIVIDADE {n:apresentações, k:acertos seguidos,
+     s:sessão da última apresentação, r:último resultado 1|0.5|-1}. Separa a
+     familiaridade com UMA frase do domínio do ponto (S.gp). Progresso antigo
+     não tem a chave: começa vazio e passa a ser preenchido daqui em diante —
+     nada é reconstruído nem inventado. */
+  ses:0, lastSesAt:0, gp:{}, ex:{}, conf:{}, hist:[], lastSession:null});
 let S=DEF();
 
 /* Fonte única de compatibilidade: usada pelo localStorage, pela resposta do
@@ -8296,6 +8597,7 @@ function hydrateProgress(p){
   if(!SESSION_PRESETS[out.cfg.sessionMin]) out.cfg.sessionMin=60;
   out.gp  =(p.gp  &&typeof p.gp  ==='object'&&!Array.isArray(p.gp))  ?p.gp  :{};
   out.conf=(p.conf&&typeof p.conf==='object'&&!Array.isArray(p.conf))?p.conf:{};
+  out.ex  =(p.ex  &&typeof p.ex  ==='object'&&!Array.isArray(p.ex))  ?p.ex  :{};
   out.hist=Array.isArray(p.hist)?p.hist:[];
   out.ses =Number.isFinite(p.ses)?p.ses:0;
   out.lastSesAt=Number.isFinite(p.lastSesAt)?p.lastSesAt:0;
@@ -8330,6 +8632,8 @@ function migrateV1(){
 /* O cache local é a garantia primária: grava sempre e primeiro. A nuvem é
    avisada depois, de forma assíncrona, e jamais bloqueia o estudo. */
 function save(){
+  /* sessão em andamento ANTES do progresso — ver SESSÃO INTERROMPIDA */
+  if(V.runId){ clockPulse(); persistRun(); }
   try{ localStorage.setItem(storeKey(),JSON.stringify(S)); }
   catch(e){ toast('Não foi possível salvar o progresso.'); }
   try{ if(window.BunpouSync) window.BunpouSync.notifyLocalChange(); }catch(e){}
@@ -8419,8 +8723,19 @@ function stateOf(gid){
   const d=r.dim||{}, sess=(r.ses||[]).length;
   const unaided=r.ok, applied=(d.man||0)+(d.pro||0);
   const recentBad=r.last<0;
-  /* fraco: erra mais do que acerta sozinho, ou errou da última vez após já ter visto bastante */
-  if(r.bad+r.idk>=Math.max(2,unaided) || (recentBad&&unaided<2)) return 'fraco';
+  /* fraco. Com histórico recente (r.rh, últimos resultados do ponto) a decisão
+     olha só a janela recente (aproveitamento ≤ 50% nos últimos resultados). Antes a soma era de TODO o histórico — quem errou muito no
+     começo continuava “fraco” para sempre, mesmo acertando tudo depois.
+     Progresso antigo sem r.rh segue a regra cumulativa até acumular 3
+     resultados novos; aí passa à janela, sem reescrever o que já existe. */
+  const rh=r.rh||[];
+  if(rh.length>=3){
+    /* janela dos 6 últimos: pelo menos 2 erros E aproveitamento ≤ 50%, sem
+       dois acertos seguidos depois — 2 erros esparsos em 6 não bastam */
+    const w=rh.slice(-6), neg=w.filter(v=>v<0).length;
+    let trail=0; for(let i=rh.length-1;i>=0&&rh[i]===1;i--) trail++;
+    if((neg>=2&&neg/w.length>=0.5&&trail<2) || (recentBad&&unaided<2)) return 'fraco';
+  } else if(r.bad+r.idk>=Math.max(2,unaided) || (recentBad&&unaided<2)) return 'fraco';
   if(unaided>=4 && sess>=3 && r.iv>=4 && applied>=1 && !recentBad) return 'consolidado';
   if(unaided>=3 && sess>=2 && applied>=1) return 'forte';
   if(unaided>=2 && sess>=1) return 'consolidando';
@@ -8435,6 +8750,12 @@ function isDue(gid){ const r=S.gp[gid]; if(!r||!r.seen) return false; return (r.
    por compatibilidade e é o mesmo do chute.                                 */
 function applyResult(gid,res,skill,exId){
   const r=rec(gid); r.seen++;
+  /* janela de resultados recentes do ponto (para fraqueza que EXPIRA) e
+     sessão da última prática (para manutenção do que está há mais tempo sem ver) */
+  if(!r.rh) r.rh=[];
+  r.rh.push(res==='ok'?1:((res==='hint'||res==='guess')?0.5:-1));
+  if(r.rh.length>8) r.rh=r.rh.slice(-8);
+  r.ls=S.ses;
   if(exId){ r.used.push(exId); if(r.used.length>60) r.used=r.used.slice(-60); }
   if(res==='ok'){
     r.ok++; r.last=1;
@@ -8490,7 +8811,11 @@ const WRITTEN_TYPES=['fill','short','trans','correct','prod'];
 const isWrittenPractice=x=>WRITTEN_TYPES.includes(x.t);
 /* Retiradas da prática pela auditoria de eficiência JLPT (quase duplicatas de
    outra atividade que cobra a mesma decisão). O objeto e o ID ficam. */
-const PRACTICE_RETIRED=new Set(['x182']);
+/* x626 (nov/2026): cópia autoral da prova 2021/12 x672 — mesma frase-modelo
+   「きのう、〜で 〜（に）会いました」, mesmas quatro alternativas, mesmo gabarito.
+   x341: repete x19 palavra por palavra (só a nota em português muda). As duas
+   continuam no banco com ID e histórico; só deixam de ser sorteadas. */
+const PRACTICE_RETIRED=new Set(['x182','x626','x341']);
 /* `order` (montar a frase inteira a partir da tradução) não corresponde a
    nenhuma tarefa da prova; a ordenação do JLPT é treinada pela ★. Os 14
    objetos, IDs e o histórico ficam; só deixam de ser sorteados. */
@@ -8714,6 +9039,170 @@ function pickEx(pool,usedIds,rnd){
 }
 function recentlyUsed(gid){ const r=S.gp[gid]; return new Set(r?r.used.slice(-8):[]); }
 
+/* ===================================================================
+   SELEÇÃO COM COBERTURA — ponto primeiro, atividade depois
+   -------------------------------------------------------------------
+   Diagnóstico (nov/2026): a fila de cada etapa era ordenada por weakScore,
+   que somava TODOS os erros do histórico; o orçamento consumia sempre os
+   ~10 primeiros pontos, então os pontos errados no início (で, から, ので…)
+   voltavam todo dia e os novos raramente eram alcançados. Dentro do ponto,
+   o único freio era “não repetir os últimos 8 IDs”.
+   Agora:
+   · weakScore/stateOf usam a janela recente (r.rh) — fraqueza expira;
+   · cada atividade tem histórico próprio (S.ex) e “esfria” após acertos
+     seguidos (2, 4, 8, 16… sessões), cedendo lugar a inéditas;
+   · os pontos são escolhidos por COTA entre três grupos — novidade,
+     dificuldade/revisão e manutenção — e só depois a atividade dentro dele;
+   · duplicatas textuais e famílias quase idênticas não dividem uma sessão.
+   =================================================================== */
+/* Famílias verificadas de questões quase idênticas (mesma frase-modelo, mesmas
+   alternativas, mesmo gabarito, só o substantivo muda). Ficam no banco, mas
+   no máximo UMA por sessão. Ver relatório 2026-11: x626 é cópia autoral da
+   prova 2021/12 (x672); x341 repete x19 palavra por palavra. */
+const EX_FAMILY=[['x672','x718','x626'],['x637','x664'],['x19','x341']];
+const FAM_OF={}; EX_FAMILY.forEach((f,i)=>f.forEach(id=>FAM_OF[id]='fam'+i));
+const _EXKEY=new WeakMap();
+/* chave textual normalizada: sem HTML, furigana, espaços, pontuação nem a
+   instrução padrão das provas; alternativas em ordem alfabética */
+function exKey(x){
+  if(_EXKEY.has(x)) return _EXKEY.get(x);
+  const n=v=>String(v||'').replace(/<rt\b[^>]*>[\s\S]*?<\/rt>/g,'').replace(/<[^>]+>/g,'')
+    .replace(/Escolha a opção que completa corretamente a frase:/g,'')
+    .replace(/[\s　、。「」『』（）()・:：！？!?,.]/g,'');
+  let k=x.id;
+  if(x.t==='mc') k='mc|'+n(x.p)+'|'+x.o.map(n).sort().join('/');
+  else if(x.t==='star') k='st|'+n(x.pre)+'|'+x.tk.map(n).sort().join('/')+'|'+n(x.post);
+  else if(x.t==='cloze') k='cz|'+n(x.tx).slice(0,80);
+  _EXKEY.set(x,k); return k;
+}
+function exKeys(x){ return FAM_OF[x.id]?[exKey(x),FAM_OF[x.id]]:[exKey(x)]; }
+function runKeys(items){ const ks=new Set(); (items||[]).forEach(i=>{ if(i&&i.ex) exKeys(i.ex).forEach(k=>ks.add(k)); }); return ks; }
+const keyClash=(x,keys)=>!!keys&&exKeys(x).some(k=>keys.has(k));
+const EX_FLOOR=-1.2;   /* ver pickBest */
+
+/* histórico individual da atividade */
+function recordEx(x,res){
+  if(!S.ex) S.ex={};
+  const e=S.ex[x.id]||{n:0,k:0,s:0,r:0};
+  e.n++; e.s=S.ses;
+  if(res==='ok'){ e.k++; e.r=1; }
+  else if(res==='guess'||res==='hint'){ e.k=0; e.r=0.5; }
+  else { e.k=0; e.r=-1; }
+  S.ex[x.id]=e;
+}
+/* já apresentada? histórico novo (S.ex) ou registro antigo do ponto (r.used) */
+function exSeen(x){
+  if(S.ex&&S.ex[x.id]) return true;
+  return exGids(x).some(g=>{ const r=S.gp[g]; return !!(r&&r.used&&r.used.includes(x.id)); });
+}
+/* Quanto vale apresentar ESTA atividade agora (maior = melhor).
+   3   inédita
+   1.6 errada há 2+ sessões (rever com ela mesma é útil, mas uma irmã
+       inédita do mesmo ponto vem antes — o erro já gerou “outro exemplo”)
+   1.9 vista só antes desta versão (registro antigo, data desconhecida)
+   ≥1  acertada e já “fria”: o intervalo 2^acertos-seguidos (em sessões) passou
+   <0  acertada há pouco — ainda fresca, cede lugar a outra
+   Sem S.ex, um ID entre os 8 últimos do ponto (registro antigo) vale 0.2. */
+function exValue(x,legacyRecent){
+  const e=S.ex&&S.ex[x.id];
+  if(!e){
+    if(legacyRecent&&legacyRecent.has(x.id)) return 0.2;
+    /* vista antes da atualização (só o registro antigo sabe) e nunca desde
+       então: a mais “fria” entre as conhecidas, mas abaixo das inéditas */
+    return exSeen(x)?1.9:3;
+  }
+  const ago=S.ses-(e.s||0);
+  /* entre as já vistas, a MENOS apresentada vem antes: uma atividade de
+     contraste que serve a vários pontos pequenos não vira figurinha fixa */
+  const wear=Math.min(e.n||0,12)*0.07;
+  if(e.r<0) return (ago>=2?1.6:(ago>=1?0.8:-2))-wear;
+  if(e.r===0.5) return (ago>=1?1.4:-2)-wear;
+  const cool=Math.pow(2,Math.min(e.k||1,5));
+  if(ago<cool) return -1-(cool-ago)/cool-wear;
+  return 1+Math.min(ago/cool,3)*0.3-wear;
+}
+/* Escolhe a melhor atividade do pool: exclui IDs e chaves (texto/família) já
+   usados; entre as de maior valor, sorteia — nunca uma ordem fixa. */
+/* `minV`: piso de valor. A montagem usa −1.2 — atividade acertada na sessão
+   anterior (ou nesta mesma) não entra só para completar orçamento; a sessão
+   fica mais curta em vez de repetir. */
+function pickBest(pool,avoid,keys,minV){
+  const cand=pool.filter(x=>!(avoid&&avoid.has(x.id))&&!keyClash(x,keys));
+  if(!cand.length) return null;
+  /* registro antigo (r.used, últimos IDs do ponto): só conta como “recente”
+     se o ponto foi praticado nas 2 últimas sessões — senão a lista antiga
+     congelaria essas atividades para sempre */
+  const legacy=new Set(); cand.forEach(x=>exGids(x).forEach(g=>{ const r=S.gp[g]; if(!r) return;
+    const last=r.ls!=null?r.ls:((r.ses&&r.ses.length)?r.ses[r.ses.length-1]:-99);
+    if(S.ses-last<2) recentlyUsed(g).forEach(i=>legacy.add(i)); }));
+  let sc=cand.map(x=>({x,v:exValue(x,legacy)+Math.random()*0.25}));
+  if(minV!=null){ sc=sc.filter(o=>o.v>=minV); if(!sc.length) return null; }
+  const best=Math.max(...sc.map(o=>o.v));
+  const tier=sc.filter(o=>o.v>=best-0.35);
+  return tier[Math.floor(Math.random()*tier.length)].x;
+}
+/* cobertura do ponto: fração das atividades acessíveis ainda não apresentadas */
+function gpUnseenRatio(gid){
+  const pool=poolFor([gid],{curricular:true});
+  if(!pool.length) return 0;
+  return pool.filter(x=>!exSeen(x)).length/pool.length;
+}
+/* Os quatro grupos de pontos (um ponto aparece em um só):
+   R dificuldade — errou por último ou está “fraco” (janela recente);
+   D revisão     — intervalo de repetição vencido, sem dificuldade atual;
+   N novidade    — ponto nunca visto, ou com atividades ainda não apresentadas;
+   M manutenção  — visto, sem pendência, todo o material já apresentado.
+   Separar D de R importa: com uso diário quase tudo fica “vencido”, e um
+   grupo único de urgência engolia as vagas da novidade. */
+function pointBuckets(elig){
+  const R=[],D=[],N=[],M=[];
+  elig.forEach(g=>{
+    const r=S.gp[g.id];
+    if(!r||!r.seen){ N.push({g,k:2+Math.random()}); return; }
+    if(r.last<0||stateOf(g.id)==='fraco'){ R.push({g,k:weakScore(g.id)+Math.random()*3}); return; }
+    const un=gpUnseenRatio(g.id);
+    if(isDue(g.id)&&un<0.5){ D.push({g,k:Math.min(20,S.ses-(r.due||0))+Math.random()*2}); return; }
+    if(un>0) N.push({g,k:un+Math.random()*0.4});
+    else M.push({g,k:Math.min(20,S.ses-(r.ls||0))+Math.random()*2});
+  });
+  const by=a=>a.sort((p,q)=>q.k-p.k).map(o=>o.g);
+  return {R:by(R),D:by(D),N:by(N),M:by(M)};
+}
+/* Intercala os grupos por cota (déficit): a cada posição entra o grupo mais
+   abaixo da sua fração-alvo. Grupo vazio cede a vaga aos outros. */
+/* Cotas por etapa. No conjunto da sessão: ~45% novidade, ~35% dificuldade +
+   revisão, ~15–20% manutenção (ver docs/algoritmo-de-selecao.md). A
+   etapa 1 (Recuperação) pesa mais revisão, como o nome promete. */
+const STAGE_MIX={rec:{R:.3,D:.3,N:.25,M:.15},dif:{N:.45,R:.2,D:.15,M:.2},man:{N:.5,R:.2,D:.15,M:.15},
+                 pro:{N:.45,R:.2,D:.15,M:.2},top:{N:.45,R:.2,D:.2,M:.15},quick:{R:.3,D:.2,N:.4,M:.1}};
+function mixPoints(elig,mix,limit){
+  const B=pointBuckets(elig), out=[], got={R:0,D:0,N:0,M:0}, idx={R:0,D:0,N:0,M:0};
+  const n=Math.min(limit||60,elig.length);
+  while(out.length<n){
+    let pickK=null,worst=Infinity;
+    for(const k of ['N','R','D','M']){
+      if(idx[k]>=B[k].length||!mix[k]) continue;
+      const def=got[k]/(out.length+1)-mix[k];
+      if(def<worst){worst=def;pickK=k;}
+    }
+    if(!pickK){ /* só restam grupos sem cota: completa com eles */
+      const k=['N','R','D','M'].find(k=>idx[k]<B[k].length); if(!k) break; pickK=k; }
+    out.push(B[pickK][idx[pickK]++]); got[pickK]++;
+  }
+  return out;
+}
+/* Pontos de “Treinar pontos fracos”: só dificuldade real e recente. */
+function weakTrainList(limit){
+  const sc=gid=>{ const r=S.gp[gid]; if(!r||!r.seen) return 0;
+    const rh=r.rh||[]; let s=0;
+    if(rh.length>=3){ const w=rh.slice(-6); s+=w.filter(v=>v<0).length*3+w.filter(v=>v===0.5).length*1.5; }
+    else s+=Math.min(r.bad+r.idk,3)*2+Math.min(r.okH,2);
+    if(r.last<0) s+=3; if(stateOf(gid)==='fraco') s+=4; if(isDue(gid)) s+=1;
+    return s; };
+  return practiceGrammar().map(g=>({g,s:sc(g.id)+Math.random()*0.5})).filter(o=>o.s>=3)
+    .sort((a,b)=>b.s-a.s).slice(0,limit||24).map(o=>o.g);
+}
+
 /* Estimativa INICIAL da fila. Inclui leitura, raciocínio e feedback — não só
    o clique/resposta. O relógio ativo abaixo é a proteção final contra uma
    estimativa individual ruim. Cloze continua sendo cobrado por lacuna. */
@@ -8725,9 +9214,13 @@ function weakScore(gid){
   const r=S.gp[gid]; if(!r||!r.seen) return 0;
   let s=0;
   const d=r.dim||{};
-  s+=r.bad*3+r.idk*3;                       /* erros recorrentes */
-  s+=r.okH*1.5;                             /* acertou só com chute (ou dica, em registros antigos) */
-  if((d.pro||0)===0&&GMAP[gid]&&GMAP[gid].prod) s+=2;      /* nunca produziu */
+  /* erros e chutes RECENTES (janela r.rh). Antes era r.bad*3+r.idk*3 de todo o
+     histórico: um ponto errado no início ficava no topo da fila para sempre.
+     Sem janela ainda (progresso antigo), o histórico conta com teto. */
+  const rh=r.rh||[];
+  if(rh.length>=3){ const w=rh.slice(-6); s+=w.filter(v=>v<0).length*3+w.filter(v=>v===0.5).length*1.5; }
+  else s+=Math.min(r.bad+r.idk,3)*2+Math.min(r.okH,2)*1.5;
+  if((d.pro||0)===0&&GMAP[gid]&&GMAP[gid].prod) s+=1;      /* nunca produziu */
   if(isDue(gid)) s+=2;                      /* revisão vencida */
   if(r.last<0) s+=3;                        /* errou por último */
   const st=stateOf(gid);
@@ -8803,24 +9296,26 @@ function stageCandidates(st,elig,byUrgency,dueList,freshList){
 }
 const GID_SOFT_CAP=2;   /* limite SUAVE de atividades do mesmo ponto por sessão */
 
+/* Piso de valor com rede de segurança: se, respeitando o piso, a sessão não
+   alcança 35% do tempo planejado (todo o material liberado foi visto há
+   pouco), ela é montada de novo SEM o piso. As inéditas continuam vindo
+   primeiro e as vagas restantes ficam com as atividades vistas há MAIS tempo;
+   repetição dentro da mesma sessão continua proibida (IDs e textos). */
+const FLOOR_RESCUE=0.35;
 function buildSession(opts){
   opts=opts||{};
+  const floor=opts.noFloor?null:EX_FLOOR;
   const elig=practiceGrammar();
   if(!elig.length) return null;
   const budgets=SESSION_PRESETS[opts.duration]||SESSION_PRESETS[60];
-  const items=[]; const usedIds=new Set(); const perGid={};
-
-  /* ordena por urgência: vencidos e fracos primeiro, novos entram na etapa 1 e 2 */
-  const byUrgency=elig.slice().sort((a,b)=>weakScore(b.id)-weakScore(a.id));
-  const due=byUrgency.filter(g=>isDue(g.id));
-  const fresh=elig.filter(g=>!S.gp[g.id]||!S.gp[g.id].seen);
+  const items=[]; const usedIds=new Set(); const usedKeys=new Set(); const perGid={};
 
   STAGES.forEach((st,si)=>{
     let budget=(budgets[si]||0)*60;
     if(st.k==='fix'){ items.push({stage:si,placeholder:true,budget:budget}); return; }
 
-    let cand=stageCandidates(st,elig,byUrgency,due,fresh);
-    if(!cand.length) cand=elig.slice(0,30);
+    /* pontos por cota (novidade · revisão · manutenção), recalculada por etapa */
+    const cand=mixPoints(elig,STAGE_MIX[st.k]||STAGE_MIX.top,60);
     if(!cand.length) return;
 
     /* percorre os pontos em rodízio; um ponto sem material adequado é PULADO,
@@ -8828,28 +9323,29 @@ function buildSession(opts){
        acaba ou quando uma volta inteira não rende mais nada.
        `relax` libera o limite suave por gid quando uma volta inteira não rendeu
        nada — assim um due/erro importante nunca se perde por causa do teto.  */
-    let i=0, misses=0, relax=false;
+    /* Teto por ponto: 1 por sessão para pontos sem urgência (cobertura), 2
+       para os urgentes; só relaxa quando uma volta inteira não rendeu nada. */
+    const capOf=g=>isUrgentPoint(g.id)?GID_SOFT_CAP:1;
+    let i=0, misses=0, relax=0;
     while(budget>0 && misses<cand.length){
       const g=cand[i%cand.length]; i++;
-      if(!relax&&(perGid[g.id]||0)>=GID_SOFT_CAP){ misses++;
-        if(misses>=cand.length){ relax=true; misses=0; }
+      const cap=relax>=2?Infinity:(relax===1?GID_SOFT_CAP:capOf(g));
+      if((perGid[g.id]||0)>=cap){ misses++;
+        if(misses>=cand.length&&relax<2){ relax++; misses=0; }
         continue; }
-      const soft=new Set([...recentlyUsed(g.id),...usedIds]);
       let x=null;
       for(const tier of stageTiers(st,g.id)){
         /* Planeja até cruzar o orçamento uma vez: a última atividade pode
            ultrapassá-lo, pois nunca será interrompida. Durante a execução,
            o relógio ativo impede que as seguintes também sejam iniciadas. */
-        const free=tier.filter(e=>!usedIds.has(e.id));
-        if(!free.length) continue;
-        x=pickEx(free,soft);
+        x=pickBest(tier,usedIds,usedKeys,floor);
         if(x) break;
       }
       if(!x){ misses++;
-        if(!relax&&misses>=cand.length){ relax=true; misses=0; }
+        if(misses>=cand.length&&relax<2){ relax++; misses=0; }
         continue; }
       misses=0;
-      usedIds.add(x.id);
+      usedIds.add(x.id); exKeys(x).forEach(k=>usedKeys.add(k));
       perGid[g.id]=(perGid[g.id]||0)+1;
       items.push({stage:si,ex:x,gid:g.id});
       budget-=costOf(x);
@@ -8857,12 +9353,67 @@ function buildSession(opts){
   });
   /* tempo estimado real: a sessão é medida em minutos, não em nº de questões */
   const estSec=items.reduce((a,i)=>a+(i.ex?costOf(i.ex):(i.budget||0)),0);
+  const planned=items.filter(i=>i.ex).reduce((a,i)=>a+costOf(i.ex),0);
+  const total=budgets.reduce((a,m)=>a+m,0)*60;
+  if(!opts.noFloor&&planned<total*FLOOR_RESCUE) return buildSession({...opts,noFloor:true});
   return {items,started:Date.now(),mode:opts.mode||'sessao',estSec,planMin:opts.duration||60,
           stageBudgetsSec:budgets.map(m=>m*60)};
 }
 
 /* sessão livre / mista / pontos fracos */
+/* Revisão mista e Treinar pontos fracos escolhem PONTO antes de atividade.
+   Sortear direto no pool favorecia os pontos com mais atividades (rentai,
+   de-local…) e repetia as mesmas frases. Mista: um ponto por vez, priorizando
+   os há mais tempo sem prática e os pouco vistos. Fracos: só pontos com
+   dificuldade recente, em rodízio, variando a atividade de cada um. */
+function buildByPoint(opts){
+  const elig=practiceGrammar();
+  let gids;
+  if(opts.mode==='weak'){ gids=weakTrainList(24).map(g=>g.id); if(!gids.length) return null; }
+  else {
+    gids=elig.map(g=>{ const r=S.gp[g.id];
+      const ago=r&&r.seen?Math.min(20,S.ses-(r.ls||0)):25;
+      return {id:g.id,k:ago+gpUnseenRatio(g.id)*6+Math.random()*8}; })
+      .sort((a,b)=>b.k-a.k).map(o=>o.id);
+  }
+  const cap=opts.mode==='weak'?3:1, n=opts.count||20;
+  const items=[],used=new Set(),keys=new Set(),per={};
+  for(let round=0;round<cap&&items.length<n;round++){
+    let added=0;
+    for(const gid of gids){
+      if(items.length>=n) break;
+      if((per[gid]||0)>round) continue;
+      const pool=poolFor([gid],{curricular:true}).filter(x=>opts.mode==='weak'||x.t!=='cloze'||round>0);
+      const x=pickBest(pool,used,keys,round===0?EX_FLOOR:null); if(!x) continue;
+      used.add(x.id); exKeys(x).forEach(k=>keys.add(k)); per[gid]=(per[gid]||0)+1; added++;
+      items.push({stage:-1,ex:x,gid});
+    }
+    if(!added) break;
+  }
+  /* rede de segurança (FLOOR_RESCUE): com o piso, a Revisão mista (1 por
+     ponto) podia sair quase vazia logo depois de uma sessão muito longa */
+  if(items.length<n*FLOOR_RESCUE){
+    for(const gid of gids){
+      if(items.length>=n) break;
+      if((per[gid]||0)>=cap) continue;
+      const pool=poolFor([gid],{curricular:true}).filter(x=>opts.mode==='weak'||x.t!=='cloze');
+      const x=pickBest(pool,used,keys,null); if(!x) continue;
+      used.add(x.id); exKeys(x).forEach(k=>keys.add(k)); per[gid]=(per[gid]||0)+1;
+      items.push({stage:-1,ex:x,gid});
+    }
+  }
+  if(!items.length) return null;
+  /* fracos: intercala os pontos (nunca o mesmo duas vezes seguidas) */
+  if(opts.mode==='weak'){
+    const out=[]; const rest=items.slice();
+    while(rest.length){ const k=rest.findIndex(it=>!out.length||it.gid!==out[out.length-1].gid); out.push(rest.splice(k<0?0:k,1)[0]); }
+    items.splice(0,items.length,...out);
+  }
+  const estSec=items.reduce((a,i)=>a+costOf(i.ex),0);
+  return {items,started:Date.now(),mode:opts.mode,estSec};
+}
 function buildPractice(opts){
+  if(opts.mode==='mista'||opts.mode==='weak') return buildByPoint(opts);
   const elig=practiceGrammar();
   let gids;
   if(opts.mode==='weak'){ const w=weakList(24); gids=w.length?w.map(g=>g.id):elig.map(g=>g.id); }
@@ -8918,13 +9469,11 @@ function altExercise(gid,avoidId){
      que já pertence à sessão (apresentado ou reservado). Antes a escolha podia
      cair num exercício já usado — não chegava a repetir, porque a etapa 5 o
      descartava na materialização, mas a repescagem daquele ponto se perdia. */
-  const inRun=new Set(V.run?V.run.items.filter(i=>i.ex).map(i=>i.ex.id):[]);
-  const pool=poolFor([gid],{curricular:true}).filter(x=>x.id!==avoidId&&!inRun.has(x.id)&&x.t!=='cloze');
-  if(!pool.length) return null;
-  /* prefere um ID que não esteja entre os recentes deste ponto; se TODOS
-     forem recentes, ainda devolve um — a revisão do ponto não pode ser
-     bloqueada só porque o material dele é pouco. avoidId já saiu do pool. */
-  return pickEx(pool,recentlyUsed(gid))||pool[0];
+  const items=V.run?V.run.items:[];
+  const inRun=new Set(items.filter(i=>i.ex).map(i=>i.ex.id)); inRun.add(avoidId);
+  /* nem o mesmo ID nem a mesma frase (duplicata textual/família) da sessão */
+  const pool=poolFor([gid],{curricular:true}).filter(x=>x.t!=='cloze');
+  return pickBest(pool,inRun,runKeys(items));
 }
 
 /* ---------- correção ---------- */
@@ -9154,29 +9703,54 @@ document.addEventListener('keydown',e=>{
 });
 
 /* tema */
+/* Preferência de tema: 'auto' (acompanha o sistema), 'light' ou 'dark' — as
+   mesmas três opções do Katsuyou Lab. Sem nada salvo vale 'auto', que era o
+   comportamento de antes. O botão da barra alterna claro/escuro explícito. */
+const sysDark=()=>!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+function themePref(){ try{ const t=localStorage.getItem('bunpou-theme'); return t==='light'||t==='dark'?t:'auto'; }catch(e){ return 'auto'; } }
 function theme(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}
-function applyTheme(t){document.documentElement.setAttribute('data-theme',t);
-  try{localStorage.setItem('bunpou-theme',t);}catch(e){}}
+function applyTheme(t){
+  try{localStorage.setItem('bunpou-theme',t);}catch(e){}
+  document.documentElement.setAttribute('data-theme',t==='auto'?(sysDark()?'dark':'light'):t);
+}
+function setThemePref(t){ applyTheme(t); render(); }
 function toggleTheme(){applyTheme(theme()==='dark'?'light':'dark');render();}
-(function(){try{const t=localStorage.getItem('bunpou-theme');
-  if(t)applyTheme(t);
-  else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)applyTheme('dark');}catch(e){}})();
+(function(){ try{ applyTheme(themePref()); }catch(e){}
+  try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(themePref()==='auto'){ applyTheme('auto'); render(); } }); }catch(e){} })();
+/* interruptor com rótulo de estado — o mesmo componente do Katsuyou Lab */
+function tglHtml(on,click,off,onTxt){
+  return `<button type="button" class="tgl" aria-pressed="${!!on}" onclick="${click}"><span class="tgl-track" aria-hidden="true"></span><span class="tgl-txt">${on?(onTxt||'Ligado'):(off||'Desligado')}</span></button>`;
+}
+const THEME_SVG={
+  auto:'<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg>',
+  light:'<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  dark:'<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.6 12.6A6.6 6.6 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
+function appearanceCard(){
+  const p=themePref();
+  return `<div class="card pad">
+    <div class="set-head"><b>Tema</b><span>Automático acompanha o sistema. O atalho na barra superior alterna entre claro e escuro.</span></div>
+    <div class="choice-group" role="group" aria-label="Tema">${['auto','light','dark'].map(t=>
+      `<button type="button" class="choice" aria-pressed="${p===t}" onclick="setThemePref('${t}')">${THEME_SVG[t]}${t==='auto'?'Automático':t==='light'?'Claro':'Escuro'}</button>`).join('')}</div>
+  </div>`;
+}
 
 /* ---------- relógio de sessão ----------
-   O relógio mede TEMPO DECORRIDO da sessão, não tempo de atenção. Trocar de
-   aba, de app ou minimizar o navegador NÃO pausa: um plano de 45 min é uma
-   janela de 45 minutos de relógio, e o intervalo passado fora do app é
-   contabilizado por inteiro quando a página volta.
+   O relógio mede TEMPO ESTUDADO, não tempo de relógio do sistema (nov/2026,
+   junto com a retomada de sessões). Ele pausa quando:
+   · a página fica oculta (outra aba, app minimizado, tela bloqueada, celular
+     em outro app) — visibilityState === 'hidden';
+   · o usuário sai da tela de sessão (Ajustes, Progresso, resultado), abre o
+     popover da conta ou um modal que bloqueia a atividade;
+   · a página é fechada: o tempo acumulado fica salvo com a sessão e o
+     intervalo com o app fechado nunca é somado.
 
-   Só pausam as interrupções VOLUNTÁRIAS de dentro do próprio Bunpou Lab:
-   sair da tela de sessão (Ajustes, Progresso, resultado), abrir o popover da
-   conta ou um modal que bloqueia a atividade — ver clockShouldRun().
-
-   A contagem é por tempo absoluto: cada pulso credita `Date.now() - clockLast`
-   com o estado ANTERIOR e só então move clockLast. Por isso o resultado não
-   depende do setInterval — se o navegador throttlar ou suspender os timers
-   por 20 minutos, o pulso seguinte credita os 20 minutos de uma vez. O
-   intervalo de 500 ms existe apenas para animar o mostrador. */
+   A contagem continua sendo por pulsos de tempo absoluto (cada pulso credita
+   `Date.now() - clockLast` com o estado ANTERIOR e só então move clockLast),
+   com um TETO por pulso (CLOCK_MAX_GAP): se os timers ficaram suspensos sem
+   que nenhum evento de visibilidade chegasse (computador dormindo com a
+   página aberta, aba congelada pelo sistema), o intervalo não vira tempo
+   estudado. O intervalo de 500 ms existe para animar o mostrador. */
+const CLOCK_MAX_GAP=15000;
 function fmt(s){const m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function clockShouldRun(){
   /* QUALQUER overlay bloqueante visível pausa — não só o #overlay do próprio
@@ -9184,14 +9758,17 @@ function clockShouldRun(){
      com class="overlay show" e sem id; procurar pela classe cobre os dois sem
      que a camada de autenticação precise conhecer o relógio. */
   const bloqueado=!!document.querySelector('.overlay.show');
-  return !!V.run&&V.view==='run'&&!V.acctOpen&&!bloqueado;
+  const oculta=document.visibilityState==='hidden';
+  return !!V.run&&V.view==='run'&&!V.acctOpen&&!bloqueado&&!oculta;
 }
 function clockPulse(){
   const now=Date.now(),active=clockShouldRun();
   /* credita PRIMEIRO, com a flag antiga, e só depois reposiciona clockLast:
      inverter a ordem apagaria justamente o intervalo passado em background. */
-  if(V.clockCounting&&V.clockLast) V.activeMs+=Math.max(0,now-V.clockLast);
+  if(V.clockCounting&&V.clockLast) V.activeMs+=Math.min(CLOCK_MAX_GAP,Math.max(0,now-V.clockLast));
   V.clockLast=now; V.clockCounting=active; V.clock=Math.floor(V.activeMs/1000);
+  /* gravação periódica da sessão em andamento (não a cada pulso) */
+  if(V.runId&&active&&now-_runSavedAt>=RUN_SAVE_EVERY) persistRun();
   /* Prática rápida: se o alvo cai enquanto o feedback está na tela, a decisão
      “Continuar” deixa de valer — o quick nunca começa atividade após 100%.
      Fila e rótulo mudam juntos, então o botão segue dizendo a verdade. */
@@ -9211,18 +9788,197 @@ function clockPulse(){
     el.classList.toggle('over',!!alvo&&V.clock>=alvo);
   }
 }
-function startClock(){
-  stopClock();V.clock=0;V.activeMs=0;V.clockLast=Date.now();V.clockCounting=clockShouldRun();
+/* `baseMs`: tempo já estudado (retomada de sessão salva) — o relógio continua
+   de onde parou, nunca do zero e nunca somando o tempo com o app fechado. */
+function startClock(baseMs){
+  stopClock();V.activeMs=Math.max(0,+baseMs||0);V.clock=Math.floor(V.activeMs/1000);
+  V.clockLast=Date.now();V.clockCounting=clockShouldRun();
   V.timer=setInterval(clockPulse,500);
 }
 function stopClock(){clockPulse();if(V.timer){clearInterval(V.timer);V.timer=null;}V.clockCounting=false;}
-/* Reconciliação imediata ao voltar. Nenhum destes eventos ZERA o intervalo
-   oculto — todos passam pelo mesmo clockPulse, que o credita antes de mover
-   clockLast. `pageshow` e `focus` cobrem o mobile, onde a aba pode ser
-   restaurada do bfcache sem disparar visibilitychange. */
-document.addEventListener('visibilitychange',clockPulse);
+/* Ciclo de vida da página. Ao ocultar/fechar: um pulso fecha a conta até
+   este instante (a página ainda estava visível) e a sessão é gravada na hora.
+   Ao voltar: o pulso apenas reabre a contagem — o intervalo oculto foi
+   creditado com a contagem desligada, isto é, zero. `pagehide` e `freeze`
+   cobrem o celular, onde `beforeunload` frequentemente não dispara. */
+function lifecycleSave(){ clockPulse(); persistRun(); }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') lifecycleSave(); else clockPulse(); });
+window.addEventListener('pagehide',lifecycleSave);
+window.addEventListener('beforeunload',lifecycleSave);
+document.addEventListener('freeze',lifecycleSave);
 window.addEventListener('pageshow',clockPulse);
 window.addEventListener('focus',clockPulse);
+
+/* ===================================================================
+   SESSÃO INTERROMPIDA — salvar, pausar e retomar
+   -------------------------------------------------------------------
+   A sessão em andamento é gravada em uma chave PRÓPRIA do perfil
+   (`<chave do progresso>:run`), fora do objeto S: ela não vai para a
+   sincronização entre dispositivos (o que já foi respondido vai, como
+   sempre, dentro de S). Grava-se:
+   · ao iniciar, ao responder, ao avançar e ao usar “Chutei” — junto com o
+     progresso, no MESMO save(), e ANTES de S: se a página morrer entre as
+     duas gravações, perde-se no máximo uma atualização de SRS, nunca se
+     reaplica uma resposta;
+   · ao escolher alternativa, digitar, usar a tesoura (debounce curto, via
+     render());
+   · a cada RUN_SAVE_EVERY de tempo estudado e nos eventos de ciclo de vida.
+   O que já foi corrigido continua corrigido: ao retomar, nada é reaplicado
+   ao SRS, a lista não é sorteada de novo e o relógio parte do tempo salvo.
+   Duas abas: cada aba tem um TAB_ID; quem retoma assume a sessão, e a outra
+   aba, avisada pelo evento `storage`, larga a sessão sem gravar nada.
+   =================================================================== */
+const RUN_VER=1, RUN_SAVE_EVERY=10000;
+const TAB_ID=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const runKey=uid=>storeKey(uid)+':run';
+let _runSavedAt=0,_runT=null,_EXID=null;
+function exById(id){
+  if(!_EXID){ _EXID=new Map(); EX.forEach(x=>_EXID.set(x.id,x));
+    Object.values(EXBY).forEach(l=>l.forEach(x=>{ if(!_EXID.has(x.id)) _EXID.set(x.id,x); })); }
+  return _EXID.get(id)||null;
+}
+const exRef=x=>(x&&x.id!=null&&exById(x.id)===x)?{$ex:x.id}:x;
+const exDeref=o=>(o&&o.$ex!=null)?exById(o.$ex):o;
+function runSnapshot(){
+  const it=o=>o&&o.ex?{...o,ex:exRef(o.ex)}:o;
+  return {v:RUN_VER,id:V.runId,owner:TAB_ID,savedAt:Date.now(),ses:S.ses,
+    label:V.runLabel,planMin:V.planMin,activeMs:Math.round(V.activeMs),
+    run:{...V.run,items:V.run.items.map(it)},
+    i:V.i,ans:V.ans,graded:V.graded,sessionLog:V.sessionLog,requeue:(V.requeue||[]).map(it),
+    stageStarted:V.stageStarted,stageVisited:V.stageVisited,softEnding:!!V.softEnding,
+    topUps:V.topUps||0,logged:!!V.logged,guessSnap:V.guessSnap||null,exSnap:V.exSnap||null,
+    starView:V.starView,starViewFor:V.starViewFor,ordView:V.ordView,ordViewFor:V.ordViewFor,
+    cut:cutSame()?[...V.cut.set]:null};
+}
+/* grava já (sem debounce). Nunca grava por cima da sessão que outra aba assumiu. */
+/* `claim`: esta aba assume a sessão (retomada) — só aí o dono pode mudar. */
+function persistRun(claim){
+  clearTimeout(_runT); _runT=null;
+  if(!V.run||!V.runId) return;
+  const cur=claim===true?null:readRunRaw();
+  if(cur&&cur.id===V.runId&&cur.owner!==TAB_ID){ detachRun(); return; }
+  try{ localStorage.setItem(runKey(),JSON.stringify(runSnapshot())); _runSavedAt=Date.now(); }
+  catch(e){ /* sem espaço/privado: a sessão segue, só não sobrevive ao fechamento */ }
+}
+function persistRunSoon(){ if(V.run&&V.runId&&!_runT) _runT=setTimeout(()=>persistRun(),350); }
+function readRunRaw(uid){ try{ const r=localStorage.getItem(runKey(uid)); return r?JSON.parse(r):null; }catch(e){ return null; } }
+/* sessão salva válida para mostrar/retomar (null se não houver ou se ilegível) */
+function savedRun(){
+  const r=readRunRaw();
+  if(!r||r.v!==RUN_VER||!r.run||!Array.isArray(r.run.items)||!r.run.items.length) return null;
+  if(!(r.i>=0&&r.i<r.run.items.length)) return null;
+  return r;
+}
+/* remove a sessão salva — só a desta sessão (id), nunca a de outra aba */
+function clearSavedRun(id){
+  clearTimeout(_runT); _runT=null;
+  const cur=readRunRaw();
+  if(cur&&(id==null||cur.id===id)) try{ localStorage.removeItem(runKey()); }catch(e){}
+}
+/* encerramento intencional ou conclusão: a sessão deixa de ser “interrompida” */
+function endRunPersistence(){ if(V.runId){ clearSavedRun(V.runId); V.runId=null; } }
+/* outra aba assumiu (ou encerrou) esta sessão: larga sem gravar nada */
+function detachRun(){
+  V.runId=null; stopClock(); V.run=null; V.graded=null;
+  if(V.view==='run'||V.view==='results'||V.settingsReturn) { V.settingsReturn=null; go('home'); }
+  toast('Esta sessão continuou em outra aba.');
+}
+function restoreRun(r){
+  const it=o=>o&&o.ex?{...o,ex:exDeref(o.ex)}:o;
+  const items=r.run.items.map(it);
+  /* atividade que deixou de existir: o passado fica; o futuro a perde */
+  if(items.slice(0,r.i+1).some(o=>!o.placeholder&&!o.ex)) return false;
+  const fut=items.slice(r.i+1).filter(o=>o.placeholder||o.ex);
+  V.run={...r.run,items:items.slice(0,r.i+1).concat(fut)};
+  V.runId=r.id; V.runLabel=r.label||''; V.planMin=r.planMin||null;
+  V.i=r.i; V.ans=r.ans; V.graded=r.graded||null;
+  V.sessionLog=Array.isArray(r.sessionLog)?r.sessionLog:[];
+  V.requeue=(r.requeue||[]).map(it).filter(o=>o.ex);
+  V.stageStarted=r.stageStarted||{}; V.stageVisited=r.stageVisited||{};
+  V.softEnding=!!r.softEnding; V.topUps=r.topUps||0; V.logged=!!r.logged;
+  V.guessSnap=r.guessSnap||null; V.exSnap=r.exSnap||null;
+  V.starView=r.starView||null; V.starViewFor=r.starViewFor||null;
+  V.ordView=r.ordView||null; V.ordViewFor=r.ordViewFor||null;
+  V.cut=Array.isArray(r.cut)?{run:V.run,i:V.i,set:new Set(r.cut)}:null;
+  V.tako=null; V.acctOpen=false; V.settingsReturn=null;
+  return true;
+}
+function resumeSavedRun(){
+  const r=savedRun();
+  if(!r){ toast('A sessão salva não está mais disponível.'); render(); return; }
+  if(!restoreRun(r)){ toast('Não foi possível restaurar esta sessão. Você pode descartá-la.'); return; }
+  startClock(r.activeMs);
+  persistRun(true);                 /* assume a sessão nesta aba (owner) */
+  go('run');
+}
+function discardSavedRun(){
+  const r=savedRun(); if(!r) { render(); return; }
+  openModal('Descartar a sessão salva?',
+    'As respostas que você já deu continuam registradas no seu progresso. Só a sessão em andamento é descartada.',
+    'Descartar',()=>{ clearSavedRun(r.id); render(); },'Cancelar',{kbd:true});
+}
+/* Resumo para o cartão da tela inicial. */
+function savedRunSummary(r){
+  const items=r.run.items, cur=items[r.i]||{};
+  const total=items.reduce((a,o)=>a+(o.placeholder?0:1),0);
+  const feitas=r.i+(r.graded?1:0);
+  const etapa=(r.run.mode==='sessao'&&cur.stage>=0&&STAGES[cur.stage])?STAGES[cur.stage].n:'';
+  return {label:r.label||'Sessão',feitas,total,etapa,tempo:fmt(Math.floor((r.activeMs||0)/1000)),
+          plan:r.planMin||null,savedAt:r.savedAt,feedback:!!r.graded};
+}
+function savedRunCard(){
+  const r=savedRun(); if(!r) return '';
+  const m=savedRunSummary(r);
+  const quando=(()=>{ const d=Math.floor((Date.now()-m.savedAt)/86400000);
+    return d<=0?'hoje':d===1?'ontem':`há ${d} dias`; })();
+  return `<section class="resume-card" aria-labelledby="resume-t">
+    <div class="resume-main">
+      <span class="resume-k mincho" aria-hidden="true">続</span>
+      <div class="resume-txt">
+        <h3 id="resume-t">Continuar sessão anterior</h3>
+        <p><b>${esc(m.label)}</b>${m.etapa?` · etapa ${esc(m.etapa)}`:''}</p>
+        <p class="resume-meta"><span>${m.feitas} de ${m.total} atividades</span>
+          <span>${m.tempo} estudados${m.plan?` de ${m.plan} min`:''}</span>
+          <span>salva ${quando}</span></p>
+      </div>
+    </div>
+    <div class="resume-act">
+      <button class="btn btn-primary" onclick="resumeSavedRun()">Continuar sessão</button>
+      <button class="btn btn-ghost" onclick="discardSavedRun()">Descartar</button>
+    </div>
+  </section>`;
+}
+/* Começar outra prática com uma sessão salva pendente: pergunta antes. */
+['startSession','startQuick','startMixed','startWeak','startGpPractice',
+ 'startUnitPractice','startSourcePractice','startProvasPractice'].forEach(n=>{
+  const f=window[n]; if(typeof f!=='function') return;
+  window[n]=function(...a){
+    const r=savedRun();
+    if(r&&!(V.run&&V.runId===r.id)){
+      openModal('Há uma sessão interrompida',
+        'Começar outra prática descarta a sessão salva. As respostas que você já deu continuam registradas.',
+        'Descartar e começar',()=>{ clearSavedRun(r.id); f.apply(this,a); },'Cancelar',{kbd:true});
+      return;
+    }
+    return f.apply(this,a);
+  };
+});
+/* Outra aba mexeu no armazenamento: progresso e sessão salva. */
+window.addEventListener('storage',e=>{
+  if(!e.key) return;
+  if(e.key===storeKey()&&e.newValue){
+    /* a outra aba gravou progresso: esta aba passa a enxergar o mesmo S,
+       para que uma gravação daqui nunca apague a de lá */
+    try{ S=hydrateProgress(JSON.parse(e.newValue)); }catch(_){}
+    if(V.view!=='run') render();
+    return;
+  }
+  if(e.key===runKey()){
+    let nv=null; try{ nv=e.newValue?JSON.parse(e.newValue):null; }catch(_){}
+    if(V.run&&V.runId&&(!nv||nv.id!==V.runId||nv.owner!==TAB_ID)){ detachRun(); return; }
+    if(!V.run&&V.view==='home') render();
+  }
+});
 
 /* ---------- navegação ----------
    Pilha explícita de telas anteriores. Guarda o CONTEXTO junto com o nome da
@@ -9282,7 +10038,7 @@ function exitSettings(){
   V.settingsReturn=null;
   goBack();
 }
-function goHome(){stopClock();V.run=null;go('home');}
+function goHome(){stopClock();endRunPersistence();V.run=null;go('home');}
 
 /* "Sessão ativa" não é o mesmo que "existe um V.run em memória": depois de
    terminar, o objeto continua ali para a tela de resultado. Ativa é só a
@@ -9298,18 +10054,38 @@ function brandAction(){
   goHome();
 }
 
+/* ---------- Sakura: ilustrações SVG autorais (sem imagem externa) ---------- */
+/* Flor de cinco pétalas com o entalhe característico na ponta. */
+const SAKURA_PETAL='M0 0C-6.5-5-8-14.5-3.4-20.2L0-17.4L3.4-20.2C8-14.5 6.5-5 0 0Z';
+const sakuraFlower=(cls,fill,stroke)=>`<svg class="${cls}" viewBox="-24 -24 48 48" aria-hidden="true" focusable="false">${
+  [0,72,144,216,288].map(r=>`<path d="${SAKURA_PETAL}" transform="rotate(${r})" fill="${fill}" stroke="${stroke}" stroke-width="1.4" stroke-linejoin="round"/>`).join('')
+  }<circle r="3.2" fill="${stroke}"/></svg>`;
+/* Ramo delicado para a área de abertura. Decorativo: aria-hidden e nada
+   anima; com prefers-reduced-motion ou não, ele é estático. */
+const SAKURA_BRANCH=`<svg class="branch" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+  <path d="M318 6C262 22 214 46 176 84C150 110 128 134 92 150C66 162 38 166 6 170" fill="none" stroke="var(--branch)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M214 50C224 70 226 88 220 104" fill="none" stroke="var(--branch)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M140 118C150 132 152 148 146 160" fill="none" stroke="var(--branch)" stroke-width="1.6" stroke-linecap="round"/>
+  ${[[214,52,1],[176,86,.82],[220,106,.7],[110,140,.9],[146,162,.62],[262,28,.6],[60,160,.55]].map(([x,y,k])=>
+    `<g transform="translate(${x} ${y}) scale(${k})">${[0,72,144,216,288].map(r=>`<path d="${SAKURA_PETAL}" transform="rotate(${r+18})" fill="var(--petal)" stroke="var(--petal-line)" stroke-width="1.2" stroke-linejoin="round"/>`).join('')}<circle r="3" fill="var(--petal-line)"/></g>`).join('')}
+  <circle cx="246" cy="40" r="3.4" fill="var(--petal-line)" opacity=".7"/><circle cx="92" cy="152" r="3" fill="var(--petal-line)" opacity=".6"/>
+</svg>`;
+const EXT_ICON='<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9 2h5v5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const KATSUYOU_URL='https://katsuyou-lab.netlify.app/';
 function topbar(){
-  return `<div class="topbar"><div class="topbar-in">
-    <button class="brand" onclick="brandAction()">
-      <span class="seal mincho">文</span>
-      <span>文法ラボ<small>Laboratório de Gramática</small></span>
+  /* Mesma ordem do Katsuyou Lab: identidade · (relógio) · conta · Ajustes · tema. */
+  const run=hasActiveRun();
+  return `<div class="topbar${run?' has-clock':''}"><div class="topbar-in">
+    <button class="brand" onclick="brandAction()" aria-label="Bunpou Lab — início">
+      <span class="seal mincho" aria-hidden="true">文</span>
+      <span class="brand-txt">文法ラボ<small>Bunpou Lab · Gramática</small></span>
     </button><div class="sp"></div>
-    ${hasActiveRun()?`<span class="clock" id="clock">${fmt(V.clock)}</span>`:''}
-    <button class="iconbtn${V.view==='config'?' on':''}" onclick="go('config')"
-      ${V.view==='config'?'aria-current="page"':''}>Ajustes</button>
-    <button class="iconbtn" onclick="toggleTheme()"
-      title="${theme()==='dark'?'Tema claro':'Tema escuro'}">${theme()==='dark'?'☾':'☀'}</button>
+    ${run?`<span class="clock" id="clock">${fmt(V.clock)}</span>`:''}
     ${acctControl()}
+    <button class="iconbtn${V.view==='config'?' on':''}" onclick="go('config')" aria-label="Ajustes" title="Ajustes"
+      ${V.view==='config'?'aria-current="page"':''}><span class="lbl full">Ajustes</span><span class="lbl short" aria-hidden="true">⚙</span></button>
+    <button class="iconbtn sq" onclick="toggleTheme()" aria-label="${theme()==='dark'?'Tema claro':'Tema escuro'}"
+      title="${theme()==='dark'?'Tema claro':'Tema escuro'}">${theme()==='dark'?'☾':'☀'}</button>
   </div></div>`;
 }
 
@@ -9380,7 +10156,7 @@ function acctPopover(st,u){
 function toggleAcct(ev){ ev.stopPropagation(); V.acctOpen=!V.acctOpen; render(); }
 function confirmQuit(){
   openModal('Sair da sessão?','O que você respondeu até agora já foi salvo. As questões restantes serão descartadas.',
-    'Sair',()=>{stopClock();V.run=null;go('home');},'Continuar',{kbd:true});
+    'Sair',()=>{stopClock();endRunPersistence();V.run=null;go('home');},'Continuar',{kbd:true});
 }
 
 /* ---------- estatísticas por fonte ---------- */
@@ -9481,62 +10257,116 @@ function srcCardHtml(sid,title){
       ${off?'<div class="muted" style="margin-top:8px">desativada na revisão</div>':''}
     </button>`;
 }
+/* Cobertura real do conteúdo habilitado. “Apresentada” = consta do histórico
+   por atividade (S.ex) ou do registro antigo do ponto (r.used) — nunca
+   “dominada”: só diz que o aluno já a viu. */
+function coverageStats(){
+  const prat=practiceGrammar();
+  const pool=poolFor(prat.map(g=>g.id),{curricular:true});
+  const shown=pool.filter(exSeen).length;
+  const studied=prat.filter(g=>S.gp[g.id]&&S.gp[g.id].seen).length;
+  return {points:prat.length,studied,unstudied:prat.length-studied,shown,total:pool.length,
+          pct:pool.length?Math.round(shown*100/pool.length):0};
+}
+/* Cobertura do conteúdo liberado. Só números que o app realmente registra:
+   pontos com alguma resposta, atividades já apresentadas (histórico por
+   atividade, que começou a ser gravado nesta versão — sessões antigas contam
+   apenas pelo ponto) e pontos que pedem atenção. */
+function coverageBlock(){
+  const c=coverageStats();
+  if(!c.points) return '<div class="card pad muted">Libere ao menos uma lição em Ajustes para ver a cobertura.</div>';
+  const prat=practiceGrammar();
+  const weak=weakTrainList(999).length, due=prat.filter(g=>isDue(g.id)).length;
+  const unst=prat.filter(g=>!(S.gp[g.id]&&S.gp[g.id].seen));
+  const bar=(v,t)=>`<div class="covbar" role="img" aria-label="${v} de ${t}"><i style="width:${t?Math.round(v*100/t):0}%"></i></div>`;
+  return `<div class="card pad cov">
+    <div class="cov-grid">
+      <div class="cov-i"><b>${c.studied}<small>/${c.points}</small></b><span>pontos já praticados</span>${bar(c.studied,c.points)}</div>
+      <div class="cov-i"><b>${c.shown}<small>/${c.total}</small></b><span>atividades já apresentadas</span>${bar(c.shown,c.total)}</div>
+      <div class="cov-i"><b>${weak}</b><span>pontos pedindo reforço</span></div>
+      <div class="cov-i"><b>${due}</b><span>revisões vencidas</span></div>
+    </div>
+    ${unst.length?`<details class="cov-more"><summary>${unst.length} ${unst.length===1?'ponto ainda não praticado':'pontos ainda não praticados'}</summary>
+      <div class="row" style="margin-top:10px">${unst.slice(0,60).map(g=>`<span class="chip">${jx(g.t,true)}</span>`).join('')}${unst.length>60?`<span class="muted">+${unst.length-60}</span>`:''}</div></details>`
+      :'<p class="muted" style="margin:10px 0 0">Todos os pontos liberados já foram praticados ao menos uma vez.</p>'}
+    <p class="muted" style="margin:10px 0 0;font-size:13px">As atividades contam a partir desta versão: sessões anteriores
+      ficaram registradas por ponto gramatical, não por atividade.</p>
+  </div>`;
+}
 function renderHome(){
   /* Rikai ocupa o lugar das duas fontes dele; as demais seguem uma por card. */
   const cards=[rikaiCardHtml()].concat(SRC_ORDER.filter(sid=>!RIKAI_SRCS.includes(sid)).map(sid=>srcCardHtml(sid))).join('');
   const prat=practiceGrammar();
-  const elig=prat.length, weak=weakList(99).length, due=prat.filter(g=>isDue(g.id)).length;
-  return `<div class="wrap">
-   <div style="padding:34px 0 6px">
-     <h1 class="h-page mincho">Gramática</h1>
-     <p class="lead" style="margin-top:9px">Escolha as fontes e o conteúdo que quer praticar. Aprenda a regra,
-     pratique em contextos diferentes e revise os pontos que ainda não estão automáticos.</p>
-   </div>
+  const elig=prat.length, weak=weakTrainList(99).length, due=prat.filter(g=>isDue(g.id)).length;
+  const cov=coverageStats();
+  return `<div class="wrap home">
+   <section class="hero" aria-labelledby="h-home">
+     <div class="hero-txt">
+       <p class="eyebrow">${sakuraFlower('eyebrow-flower','var(--sakura-wash)','var(--sakura)')}<ruby>文法<rt>ぶんぽう</rt></ruby>ラボ · Bunpou Lab</p>
+       <h1 class="h-page mincho" id="h-home">Gramática japonesa</h1>
+       <p class="lead">Pratique as estruturas do N5 em contextos variados. Cada sessão mistura o que é novo,
+       o que pede revisão e o que você já sabe — sem repetir sempre as mesmas questões.</p>
+     </div>
+     <div class="hero-art" aria-hidden="true">${SAKURA_BRANCH}</div>
+   </section>
 
-   <div class="h-sec">Fontes</div>
-   <div class="grid gsrc">${cards}</div>
-
-   <div class="h-sec">Praticar</div>
-   <div class="acts">
-     <div class="act hero">
-       <span class="t">Sessão de gramática</span>
-       <span class="d">Recuperação → contraste → contexto → ordenação ★ → consolidação</span>
-       <div class="seg">${SESSION_DURATIONS.map(d=>
-         `<button class="${sessionMin()===d.min?'on':''}" onclick="setSessionMin(${d.min})">
+   <h2 class="h-sec" id="sec-praticar">Praticar</h2>
+   ${savedRunCard()}
+   <div class="study">
+     <div class="session-card" role="group" aria-labelledby="sess-t">
+       <div class="session-head">
+         <span class="session-k mincho" aria-hidden="true">学</span>
+         <div><h3 class="session-t" id="sess-t">Sessão de gramática</h3>
+         <p class="session-d">Recuperação → contraste → contexto → ordenação ★ → consolidação</p></div>
+       </div>
+       <div class="seg" role="radiogroup" aria-label="Duração da sessão">${SESSION_DURATIONS.map(d=>
+         `<button role="radio" aria-checked="${sessionMin()===d.min}" class="${sessionMin()===d.min?'on':''}" onclick="setSessionMin(${d.min})">
             ${d.min} min<small>${d.tag}</small></button>`).join('')}</div>
-       <button class="startbtn" onclick="startSession()">Iniciar sessão · ${sessionMin()} min</button>
+       <button class="startbtn" onclick="startSession()">Iniciar sessão · ${sessionMin()} min <span aria-hidden="true">→</span></button>
+     </div>
+     <!-- Três modos de estudo com o mesmo peso. “Ver progresso” NÃO mora
+          aqui: é consulta, não início de sessão — fica em Acompanhamento. -->
+     <div class="modes">
+       <button class="mode" style="--m:var(--gold);--mw:var(--gold-wash)" onclick="go('quick')">
+         <span class="mode-k mincho" aria-hidden="true">速</span>
+         <span class="mode-t">Prática rápida</span>
+         <span class="mode-d">Só múltipla escolha: revisões e erros recentes intercalados com estruturas pouco vistas.</span>
+         <span class="mode-f"><span>5 ou 10 min</span><span class="mode-go" aria-hidden="true">→</span></span></button>
+       <button class="mode" style="--m:var(--ai-2);--mw:var(--ai-wash)" onclick="startMixed()">
+         <span class="mode-k mincho" aria-hidden="true">混</span>
+         <span class="mode-t">Revisão mista</span>
+         <span class="mode-d">Um ponto por vez, dos menos vistos aos mais antigos, sem aviso de qual regra vem.</span>
+         <span class="mode-f"><span>até 24 atividades</span><span class="mode-go" aria-hidden="true">→</span></span></button>
+       <button class="mode" style="--m:var(--shu);--mw:var(--shu-wash)" onclick="startWeak()">
+         <span class="mode-k mincho" aria-hidden="true">弱</span>
+         <span class="mode-t">Treinar pontos fracos</span>
+         <span class="mode-d">Pontos com erros, “não sei” ou chutes recentes, com exemplos variados.</span>
+         <span class="mode-f"><span>${weak?weak+(weak===1?' ponto pedindo atenção':' pontos pedindo atenção'):'Nada pendente agora'}</span><span class="mode-go" aria-hidden="true">→</span></span></button>
      </div>
    </div>
-   <!-- Três modos de estudo com o mesmo peso: a Sessão (acima) é o estudo
-        completo; estes são alternativas. “Ver progresso” NÃO mora aqui: é
-        consulta, não início de sessão — fica em Acompanhamento, abaixo. -->
-   <div class="modes">
-     <button class="mode" style="--m:var(--gold);--mw:var(--gold-wash)" onclick="go('quick')">
-       <span class="mode-k mincho" aria-hidden="true">速</span>
-       <span class="mode-t">Prática rápida</span>
-       <span class="mode-d">Só múltipla escolha, priorizando revisões vencidas e erros recentes.</span>
-       <span class="mode-f"><span>5 ou 10 min</span><span class="mode-go" aria-hidden="true">→</span></span></button>
-     <button class="mode" style="--m:var(--ai-2);--mw:var(--ai-wash)" onclick="startMixed()">
-       <span class="mode-k mincho" aria-hidden="true">混</span>
-       <span class="mode-t">Revisão mista</span>
-       <span class="mode-d">Estruturas variadas do conteúdo liberado, sem aviso de qual regra vem.</span>
-       <span class="mode-f"><span>até 24 atividades</span><span class="mode-go" aria-hidden="true">→</span></span></button>
-     <button class="mode" style="--m:var(--shu);--mw:var(--shu-wash)" onclick="startWeak()">
-       <span class="mode-k mincho" aria-hidden="true">弱</span>
-       <span class="mode-t">Treinar pontos fracos</span>
-       <span class="mode-d">Foca nos pontos com erros, “não sei”, chutes e revisões vencidas.</span>
-       <span class="mode-f"><span>${weak?weak+(weak===1?' ponto pedindo atenção':' pontos pedindo atenção'):'Nada pendente ainda'}</span><span class="mode-go" aria-hidden="true">→</span></span></button>
-   </div>
 
-   <div class="h-sec">Acompanhamento</div>
+   <h2 class="h-sec">Acompanhamento</h2>
    <div class="track">
      <div class="trk-stats">
        <div class="trk-stat"><b>${elig}</b><span>${elig===1?'ponto ativo':'pontos ativos'}</span></div>
        <div class="trk-stat"><b>${due}</b><span>para revisar</span></div>
+       <div class="trk-stat"><b>${cov.pct}%</b><span>das atividades já vistas</span></div>
      </div>
-     <p class="trk-d">Domínio de cada ponto, confusões recorrentes e histórico das sessões.</p>
+     <p class="trk-d">${cov.studied} de ${cov.points} pontos já estudados · ${cov.shown} de ${cov.total} atividades apresentadas.
+       Domínio por ponto, confusões e histórico ficam no progresso.</p>
      <button class="btn trk-btn" onclick="go('progress')">Ver progresso <span aria-hidden="true">→</span></button>
    </div>
+
+   <h2 class="h-sec">Fontes</h2>
+   <div class="grid gsrc">${cards}</div>
+
+   <h2 class="h-sec">Ferramentas</h2>
+   <a class="tool-card" href="${KATSUYOU_URL}" target="_blank" rel="noopener">
+     <span class="tool-seal mincho" aria-hidden="true">活</span>
+     <span class="tool-txt"><b>Katsuyou Lab — Conjugação japonesa</b>
+       <span>Treino de formas verbais (て, た, ない, <ruby>辞書形<rt>じしょけい</rt></ruby>…). Abre em nova guia; seu progresso aqui continua intacto.</span></span>
+     ${EXT_ICON}
+   </a>
 
    <div class="foot">文法ラボ · construído a partir de Rikai (Introdutório + Básico 1), Nihongo no Kotsu, TRY! N5, Practice Workbook e provas JLPT anteriores, com exercícios autorais de referência aos simulados N5 do Bunpro.
      <br><a href="#" onclick="go('config');return false;">Ajustes, backup e reset</a></div>
@@ -9681,8 +10511,8 @@ function gpCard(g,openDefault){
   const open=openDefault?'':'style="display:none"';
   return `<div class="gp">
    <button class="gp-head" onclick="tog(this)">
-     <div class="tt"><b>${esc(g.t)}</b><span class="jpbit jp">${esc(g.jp)}</span></div>
-     <div style="flex:none;text-align:right">
+     <div class="tt"><b>${jx(g.t,true)}</b><span class="jpbit jp">${jx(g.jp,true)}</span></div>
+     <div class="gp-meta">
        <span class="state st-${st}">${STATE_LABEL[st]}</span>
        <div style="margin-top:5px">${srcChips}</div>
      </div>
@@ -9694,13 +10524,13 @@ function gpCard(g,openDefault){
      ${g.u?`<div class="field"><div class="lab">Quando usar</div><div>${jx(g.u)}</div></div>`:''}
      ${g.no?`<div class="field"><div class="lab">Quando NÃO usar</div><div>${jx(g.no)}</div></div>`:''}
      ${g.ex?`<div class="field"><div class="lab">Exemplos</div><ul class="exlist">${
-        g.ex.map(([j,p])=>`<li><div class="j jp">${jx(j)}</div><div class="p">${esc(p)}</div></li>`).join('')
+        g.ex.map(([j,p])=>`<li><div class="j jp">${jx(j)}</div><div class="p">${jx(p,true)}</div></li>`).join('')
       }</ul></div>`:''}
      ${g.er?`<div class="callout cl-err"><div class="cl-t">Erro típico</div>
         <span class="bad jp strike">${jx(g.er[0],true)}</span> → <span class="good jp">${jx(g.er[1],true)}</span><br>
         <span class="muted">${jx(g.er[2])}</span></div>`:''}
      ${cts.length?`<div class="callout cl-con"><div class="cl-t">Contrastes</div>${
-        cts.map(c=>`<div style="margin-bottom:4px"><b class="jp">${esc(c.t)}</b> — ${esc(c.note)}</div>`).join('')
+        cts.map(c=>`<div style="margin-bottom:4px"><b class="jp">${jx(c.t,true)}</b> — ${jx(c.note,true)}</div>`).join('')
       }</div>`:''}
      ${g.tip?`<div class="callout cl-tip"><div class="cl-t">Dica</div>${jx(g.tip)}</div>`:''}
      <div class="row" style="margin-top:15px">
@@ -9721,9 +10551,11 @@ function startRun(run,label,planMin){
   V.run=run; V.runLabel=label||''; V.i=0; V.ans=null; V.graded=null;
   V.sessionLog=[]; V.requeue=[]; V.logged=false; V.planMin=planMin||null;
   V.stageStarted={};V.stageVisited={};V.softEnding=false;V.topUps=0;
-  V.ordView=null;V.ordViewFor=null;V.starView=null;V.starViewFor=null;V.guessSnap=null;
+  V.ordView=null;V.ordViewFor=null;V.starView=null;V.starViewFor=null;V.guessSnap=null;V.exSnap=null;V.cut=null;
   dedupeRun();
+  V.runId='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   startClock();go('run');
+  persistRun();
 }
 function startSession(){
   /* ordem importa: sem conteúdo elegível não se abre sessão; e a sessão é
@@ -9875,13 +10707,11 @@ function topUpSession(){
 
   const elig=practiceGrammar();
   if(!elig.length)return false;
-  const byUrgency=elig.slice().sort((a,b)=>weakScore(b.id)-weakScore(a.id));
-  const due=byUrgency.filter(g=>isDue(g.id));
-  const fresh=elig.filter(g=>!S.gp[g.id]||!S.gp[g.id].seen);
-  /* mesma prioridade das etapas 2–4: devidos/fracos → novos → vistos */
-  const cand=stageCandidates({k:'top'},elig,byUrgency,due,fresh);
+  /* mesma cota das etapas: novidade · revisão · manutenção */
+  const cand=mixPoints(elig,STAGE_MIX.top,60);
 
   const used=new Set(V.run.items.filter(i=>i.ex).map(i=>i.ex.id));
+  const keys=runKeys(V.run.items);
   const perGid={};
   V.run.items.forEach(i=>{ if(i.ex&&i.gid) perGid[i.gid]=(perGid[i.gid]||0)+1; });
   const stg=STAGES.length-1;                           /* consolidação */
@@ -9890,11 +10720,10 @@ function topUpSession(){
     for(const g of cand){
       if(add.length>=slots)break;
       if(!relax&&(perGid[g.id]||0)>=GID_SOFT_CAP)continue;
-      const pool=poolFor([g.id],{curricular:true}).filter(x=>!used.has(x.id)&&x.t!=='cloze');
-      if(!pool.length)continue;
-      const x=pickEx(pool,recentlyUsed(g.id));
+      const pool=poolFor([g.id],{curricular:true}).filter(x=>x.t!=='cloze');
+      const x=pickBest(pool,used,keys,EX_FLOOR);
       if(!x)continue;
-      used.add(x.id); perGid[g.id]=(perGid[g.id]||0)+1;
+      used.add(x.id); exKeys(x).forEach(k=>keys.add(k)); perGid[g.id]=(perGid[g.id]||0)+1;
       add.push({stage:stg,ex:x,gid:g.id,topup:true});
     }
   }
@@ -10004,9 +10833,14 @@ const JK=(()=>{
  日よう日=日[にち]よう日[び] 土よう日=土[ど]よう日[び] 月よう日=月[げつ]よう日[び] 火よう日=火[か]よう日[び] 水よう日=水[すい]よう日[び] 木よう日=木[もく]よう日[び] 金よう日=金[きん]よう日[び]
  三千円=三千円[さんぜんえん] 五千円=五千円[ごせんえん] 三十分=三十分[さんじゅっぷん] 二時間=二時間[にじかん] 六時=六時[ろくじ] 二時=二時[にじ] 七時=七時[しちじ] 九時=九時[くじ] 十二時=十二時[じゅうにじ]
  十二時半=十二時半[じゅうにじはん] 四月=四月[しがつ] 二か月=二[に]か月[げつ] 一ど=一[いち]ど 二かい=二[に]かい 二ひき=二[に]ひき 音読み=音読[おんよ]み くん読み=くん読[よ]み 読み方=読[よ]み方[かた] 作りかた=作[つく]りかた
- 大学生=大学生[だいがくせい] 三つ=三[みっ]つ 一つ=一[ひと]つ 二つ=二[ふた]つ`;
-  const RUBY_V=`かえる:g:帰[かえ] すむ:g:住[す] つく:g:着[つ] おわる:g:終[お]わ あらう:g:洗[あら] はじまる:g:始[はじ]ま うる:g:売[う] でる:i:出[で] きる:i:着[き]`;
-  const RUBY_A=`あか=明[あか]る あつ=暑[あつ] はや=早[はや]`;
+ 大学生=大学生[だいがくせい] 三つ=三[みっ]つ 一つ=一[ひと]つ 二つ=二[ふた]つ
+ 問題=問題[もんだい] 過去=過去[かこ] 名詞修飾=名詞修飾[めいししゅうしょく] 名詞=名詞[めいし] 助詞=助詞[じょし] 省略=省略[しょうりゃく]
+ 形=形[けい] 辞書形=辞書形[じしょけい] 助数詞=助数詞[じょすうし] 位置=位置[いち] 期間=期間[きかん] 東京駅=東京駅[とうきょうえき] 森=森[もり]
+ 一か月=一[いっ]か月[げつ] 四人=四人[よにん] 静か=静[しず]か 飯=飯[はん] 屋=屋[や] 中山=中山[なかやま] 西川=西川[にしかわ] 前川=前川[まえかわ]
+ 北山花子=北山[きたやま]花子[はなこ] 南中山駅=南中山駅[みなみなかやまえき] 北中山駅=北中山駅[きたなかやまえき]`;
+  const RUBY_V=`かえる:g:帰[かえ] すむ:g:住[す] つく:g:着[つ] おわる:g:終[お]わ あらう:g:洗[あら] はじまる:g:始[はじ]ま うる:g:売[う] でる:i:出[で] きる:i:着[き]
+ おしえる:i:教[おし]え ならう:g:習[なら] しる:g:知[し]`;
+  const RUBY_A=`あか=明[あか]る あつ=暑[あつ] はや=早[はや] かる=軽[かる] さむ=寒[さむ]`;
   const VT=['','か','ね','よ','が','から','けど','ので','のに','と','も','は','の','のが','のは','のを','こと','ことが','ことは','ことも','ことを','ことです','とき','ときは','ときに','まえに','ために','ほうが','つもり','つもりです','でしょう','んです','んですか','んですが','んですよ','ようです','し'];
   const MT=['','か','ね','よ','が','から','けど','ので','と','し'];
   const TE=['','も','は','から','ください','くださいね','くださいよ','くださいませんか','います','いました','いません','いませんでした','いますか','いましたか','いる','いた','いて','いない','みます','みて','みる','みました','きます','きました','いきます','いきました','あります','おきます'];
@@ -10133,29 +10967,40 @@ const JK=(()=>{
   const CK={'時':'じ','時間':'じかん','時半':'じはん','月':'がつ','年':'ねん','回':'かい','円':'えん','週間':'しゅうかん'};
   /* furigana nos kanji que já estão no texto: a palavra precisa cobrir a
      sequência de kanji inteira; sem isso (花川駅), fica sem furigana */
-  const scan=(s,antes)=>{
+  const scan=(s,antes,prevRun)=>{
     let o='',i=0;
     while(i<s.length){
       if(!KC.test(s[i])){o+=s[i];i++;continue;}
       const pv=s[i-1]||antes||'';   /* o trecho é só japonês: （　）中です chega sem o ） */
       let end=i; while(end<s.length&&KC.test(s[end])) end++;
-      if(/[〜～]/.test(pv)){o+=s.slice(i,end);i=end;continue;}
+      if(/[〜～]/.test(pv)){
+        /* 〜中 = “durante/em andamento”: a leitura é sempre ちゅう */
+        if(s.slice(i,end)==='中'){o+='<ruby>中<rt>ちゅう</rt></ruby>';i=end;continue;}
+        o+=s.slice(i,end);i=end;continue;}
       if(/[0-9０-９]/.test(pv)){
         const run=s.slice(i,end), v=num((s.slice(0,i).match(/[0-9０-９]+$/)||['0'])[0]);
         if(run==='分'){o+='<ruby>分<rt>'+pun(v)+'</rt></ruby>';i=end;continue;}
         if(run==='人'&&v>=3){o+='<ruby>人<rt>にん</rt></ruby>';i=end;continue;}
         if(run==='時半'){o+='<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>';i=end;continue;}
+        /* contador 本: 1・6・8・10 ぽん, 3 ぼん, demais ほん */
+        if(run==='本'){o+='<ruby>本<rt>'+([1,6,8,0].includes(v%10)?'ぽん':(v%10===3?'ぼん':'ほん'))+'</rt></ruby>';i=end;continue;}
         if(CK[run]){o+='<ruby>'+run+'<rt>'+CK[run]+'</rt></ruby>';i=end;continue;}
         o+=run;i=end;continue;
       }
-      if(s[i]==='日'&&end===i+1&&/の\s*$/.test(s.slice(Math.max(0,i-2),i))){o+='<ruby>日<rt>ひ</rt></ruby>';i=end;continue;}
+      /* 日 sozinho (sem número antes — esse caso é tratado acima) é ひ: その日,
+         いそがしい日, 休みの日. Fica de fora o primeiro 日 de 日よう日. */
+      if(s[i]==='日'&&end===i+1&&s.slice(i+1,i+3)!=='よう'){o+='<ruby>日<rt>ひ</rt></ruby>';i=end;continue;}
+      /* （　）中です: 〜中 = “em andamento” (電話中, 会議中) */
+      if(s[i]==='中'&&end===i+1&&/[）)]\s*$/.test(antes||'')){o+='<ruby>中<rt>ちゅう</rt></ruby>';i=end;continue;}
       const katak=/[\u30a0-\u30ff]/.test(pv);
       let hit=null;
       for(let n=Math.min(s.length-i,MAXK);n>0;n--){
         const k=s.slice(i,i+n);
-        if(K.has(k)&&i+n>=end&&!KC.test(s[i+n]||'')){
+        /* a palavra cobre a sequência de kanji inteira; se ela termina em kana
+           (帰って), a próxima palavra pode começar com kanji (帰って友だち) */
+        if(K.has(k)&&i+n>=end&&(!KC.test(s[i+n]||'')||!KC.test(k[k.length-1]))){
           if(k==='東'&&(s.startsWith('さん',i+1)||pv==='「'||!pv)) break;   /* 東さん, fala de 東: sobrenome sem leitura confirmada */
-          if(n===1&&(katak||(k==='中'&&pv&&!/[\s　の]/.test(pv)))) break;  /* アメリカ人, テスト中: outra leitura */
+          if(n===1&&k!=='屋'&&(katak||(k==='中'&&pv&&!/[\s　の]/.test(pv)))) break;  /* アメリカ人, テスト中: outra leitura (ケーキ屋 é や mesmo) */
           hit=[k,K.get(k)];break;
         }
       }
@@ -10178,11 +11023,14 @@ const JK=(()=>{
         const gap=part.slice(last,m.index), c=m[0], before=part[m.index-1]||'';
         out+=gap; if(/[。！？!?：:]/.test(gap)) prev='';
         last=m.index+c.length;
-        if(/[〜～A-Za-z]/.test(before)||(before==='「'&&part[m.index+c.length]==='」')){ out+=c; prev=c; continue; }
+        /* nome entre aspas (「さくら」) ou colado a letra/〜: nunca CONVERTE kana
+           em kanji — mas o kanji que já está no texto (「春」, A食堂) recebe a
+           leitura, se ela é conhecida */
+        if(/[〜～A-Za-z]/.test(before)||(before==='「'&&part[m.index+c.length]==='」')){ out+=KC.test(c)?scan(c,before):c; prev=c; continue; }
         let h=null;
         if(!ro&&/^[ぁ-ゟ]+$/.test(c)) h=parse(c,prev);
         else if(!ro&&/^[0-9０-９]+[ぁ-ゟ]+$/.test(c)) h=digit(c);
-        out+=h!=null?h:scan(c,before);
+        out+=h!=null?h:scan(c,before,prev);
         prev=c;
       }
       out+=part.slice(last);
@@ -10277,7 +11125,7 @@ function optState(i,correct){
 /* ---- render de uma atividade ---- */
 function renderRun(){
   const it=cur();
-  if(!it){ stopClock(); V.view='results'; return renderResults(); }
+  if(!it){ stopClock(); endRunPersistence(); V.view='results'; return renderResults(); }
   if(it.placeholder){ fillStage5(); return renderRun(); }
   markStageStart(it);
   const x=it.ex,g=primaryGrammars(x,it.gid)[0]||GMAP[it.gid];
@@ -10339,7 +11187,7 @@ function renderRun(){
       ?'<div class="innote">Digite somente o que falta na lacuna.</div>':'';
     body=`${note}<input class="tin jp" id="inp" ${V.graded?'disabled':''} autocomplete="off" autocapitalize="off"
         placeholder="${x.t==='fill'?'só o que falta':'sua resposta'}" value="${esc(V.ans||'')}"
-        oninput="V.ans=this.value" onkeydown="ansKey(event)">`;
+        oninput="V.ans=this.value;persistRunSoon()" onkeydown="ansKey(event)">`;
   }
   /* Sem botão de dica: o caminho de aprendizagem é “Não sei”, que registra a
      dúvida e abre a explicação completa. Os campos `h` continuam no banco. */
@@ -10366,13 +11214,13 @@ function renderRun(){
             return `<span class="ori-wrap"><button type="button" class="chip src-${oi.src} ori" aria-expanded="false"
               aria-haspopup="dialog" onclick="toggleOrigin(event,this)">${esc(oi.label)}</button>
               <span class="ori-pop" role="dialog" hidden>
-                <span class="ori-k">Origem da atividade</span>${esc(oi.name)}
-                ${oi.loc?`<span class="ori-k">${esc(oi.locK||'Localização')}</span>${esc(oi.loc)}`:''}
+                <span class="ori-k">Origem da atividade</span>${jx(oi.name,true)}
+                ${oi.loc?`<span class="ori-k">${esc(oi.locK||'Localização')}</span>${jx(oi.loc,true)}`:''}
                 ${oi.cov&&oi.cov.length?`<span class="ori-k">Onde estudar este conteúdo</span>${
-                  oi.cov.map(c=>esc(c)).join('<br>')}`:''}
+                  oi.cov.map(c=>jx(c,true)).join('<br>')}`:''}
               </span></span>`;})()}
-          ${exIsContrast(x)?`<span class="chip jp">${esc(CMAP[x.g].t)}</span>`:''}
-          ${V.graded?`<span class="chip src-${(g&&g.src[0][0])||'intro'}">${esc(g?g.t:'')}</span>`:''}
+          ${exIsContrast(x)?`<span class="chip jp">${jx(CMAP[x.g].t,true)}</span>`:''}
+          ${V.graded?`<span class="chip src-${(g&&g.src[0][0])||'intro'}">${jx(g?g.t:'',true)}</span>`:''}
         </div>
       </div>
       <div class="qprompt jp">${jv(x.p,isExt(x))}</div>
@@ -10454,6 +11302,10 @@ function finish(res,r){
   /* --- cloze: cada lacuna é julgada e contabilizada SEPARADAMENTE ---------
      errar a lacuna 3 não pode marcar como fracas as gramáticas 1, 2 e 4.
      Cada lacuna vira uma entrada de log com o seu próprio ponto e veredicto. */
+  /* histórico da ATIVIDADE (uma vez por apresentação, qualquer modo).
+     O instantâneo permite que “Chutei” reclassifique sem contar duas vezes. */
+  V.exSnap=[x.id,S.ex&&S.ex[x.id]?JSON.parse(JSON.stringify(S.ex[x.id])):null];
+  recordEx(x,res);
   if(x.t==='cloze'&&r.parts){
     const falhou=[];
     x.bl.forEach((b,i)=>{
@@ -10511,6 +11363,13 @@ function markGuess(){
     if(snap) S.gp[gid]=JSON.parse(JSON.stringify(snap)); else delete S.gp[gid];
   });
   exGids(x).forEach(gid=>applyResult(gid,'guess',x.s,x.id));
+  if(V.exSnap&&V.exSnap[0]===x.id){
+    if(V.exSnap[1]) S.ex[x.id]=V.exSnap[1]; else delete S.ex[x.id];
+    recordEx(x,'guess'); V.exSnap=null;
+  }
+  /* chute: o ponto volta mais adiante com OUTRO exemplo, como no erro */
+  const gq=exGids(x)[0], alt=gq&&altExercise(gq,x.id);
+  if(alt&&!V.requeue.some(q=>q.ex.id===alt.id)) V.requeue.push({stage:4,ex:alt,gid:gq,requeued:true});
   for(let k=V.sessionLog.length-1;k>=0;k--){
     if(V.sessionLog[k].exId===x.id){ V.sessionLog[k].res='guess'; break; }
   }
@@ -10525,11 +11384,11 @@ function markGuess(){
    Conta TELAS, não registros: um cloze é um item, com N entradas no log. */
 function dedupeRun(){
   if(!V.run) return;
-  const seen=new Set(), out=[];
+  const seen=new Set(), keys=new Set(), out=[];
   V.run.items.forEach((it,k)=>{
     if(!it.ex){ out.push(it); return; }
-    if(seen.has(it.ex.id)&&k>V.i) return;
-    seen.add(it.ex.id); out.push(it);
+    if(k>V.i&&(seen.has(it.ex.id)||keyClash(it.ex,keys))) return;
+    seen.add(it.ex.id); exKeys(it.ex).forEach(q=>keys.add(q)); out.push(it);
   });
   if(out.length!==V.run.items.length){ V.run.items=out; recalcRunEstimate(); }
 }
@@ -10553,7 +11412,7 @@ function next(){
   if(!V.graded) return;
   const fim=V.graded.next?V.graded.next==='results':V.i+1>=V.run.items.length;
   V.graded=null;V.ans=null;V.i++;V.starView=null;V.starViewFor=null;
-  if(fim||V.i>=V.run.items.length){ stopClock(); go('results'); return; }
+  if(fim||V.i>=V.run.items.length){ stopClock(); endRunPersistence(); go('results'); return; }
   const it=cur();
   if(it&&it.placeholder){ fillStage5(); }   /* salvaguarda — decideNext já materializa */
   if(V.i>=V.run.items.length){ stopClock(); go('results'); return; }
@@ -10602,6 +11461,14 @@ function quickPriority(gid){
    CAUDA como fallback explícito. Assim quem tem histórico nunca recebe ponto
    novo, e quem tem 0–2 pontos estudados não fica repetindo os mesmos. */
 function quickCandidates(){
+  /* Mesma cota das sessões, com mais peso em revisão: vencidos, fracos e
+     erros recentes intercalados com pontos ainda não vistos. Antes, os pontos
+     “já estudados” vinham SEMPRE antes dos novos, e a prática rápida ficava
+     presa aos mesmos 15–20 pontos. Mantém o formato {g,p,w}. */
+  return mixPoints(practiceGrammar(),STAGE_MIX.quick,200)
+    .map(g=>({g,p:quickPriority(g.id),w:weakScore(g.id)}));
+}
+function quickCandidatesLegacy(){
   const elig=practiceGrammar();
   const rank=g=>({g,p:quickPriority(g.id),w:weakScore(g.id)});
   const studied=elig.filter(g=>quickStudied(g.id)).map(rank)
@@ -10629,8 +11496,9 @@ function quickPool(gid,used,eligibleSet){
       return g.length&&g.every(id=>eligibleSet.has(id));
     });
 }
-function quickAppend(items,used,perGid,cand,limit,budget,eligibleSet){
+function quickAppend(items,used,perGid,cand,limit,budget,eligibleSet,noFloor){
   let spent=items.reduce((a,i)=>a+costOf(i.ex),0), added=0;
+  const keys=runKeys(items);
   for(let relax=0;relax<2;relax++){
     for(let round=0;round<6;round++){
       let n=0;
@@ -10639,9 +11507,9 @@ function quickAppend(items,used,perGid,cand,limit,budget,eligibleSet){
         if(!relax&&(perGid[c.g.id]||0)>=QUICK_GID_CAP) continue;
         const last=items[items.length-1];
         if(last&&last.gid===c.g.id) continue;      /* nunca dois seguidos */
-        const x=pickEx(quickPool(c.g.id,used,eligibleSet),recentlyUsed(c.g.id));
+        const x=pickBest(quickPool(c.g.id,used,eligibleSet),used,keys,noFloor?null:EX_FLOOR);
         if(!x) continue;
-        used.add(x.id); perGid[c.g.id]=(perGid[c.g.id]||0)+1;
+        used.add(x.id); exKeys(x).forEach(k=>keys.add(k)); perGid[c.g.id]=(perGid[c.g.id]||0)+1;
         items.push({stage:-1,ex:x,gid:c.g.id});
         spent+=costOf(x); added++; n++;
       }
@@ -10656,7 +11524,11 @@ function buildQuick(min){
   /* calculado UMA vez por construção e reusado em todo o filtro */
   const eligibleSet=new Set(practiceGrammar().map(g=>g.id));
   const items=[],used=new Set(),perGid={};
-  quickAppend(items,used,perGid,cand,99,quickTarget(min)*TOPUP_FILL_TO,eligibleSet);
+  const goal=quickTarget(min)*TOPUP_FILL_TO;
+  quickAppend(items,used,perGid,cand,99,goal,eligibleSet);
+  /* mesma rede de segurança da sessão (FLOOR_RESCUE) */
+  if(items.reduce((a,i)=>a+costOf(i.ex),0)<goal*FLOOR_RESCUE)
+    quickAppend(items,used,perGid,cand,99,goal,eligibleSet,true);
   if(!items.length) return null;
   const run={mode:'quick',items,planMin:min,estSec:0};
   run.estSec=items.reduce((a,i)=>a+costOf(i.ex),0);
@@ -10729,8 +11601,9 @@ function fillStage5(){
   const budget=Math.min(ph.budget||600,remaining);
   const items=[];let spent=0;
   const used=new Set(V.run.items.filter(i=>i.ex).map(i=>i.ex.id));
-  const canAdd=x=>!used.has(x.id)&&(items.length===0||spent+costOf(x)<=budget);
-  const add=(x,gid)=>{ used.add(x.id); items.push({stage:stg,ex:x,gid:gid}); spent+=costOf(x); };
+  const keys=runKeys(V.run.items);
+  const canAdd=x=>!used.has(x.id)&&!keyClash(x,keys)&&(items.length===0||spent+costOf(x)<=budget);
+  const add=(x,gid)=>{ used.add(x.id); exKeys(x).forEach(k=>keys.add(k)); items.push({stage:stg,ex:x,gid:gid}); spent+=costOf(x); };
   const semCloze=x=>x.t!=='cloze';      /* cloze só entra pela porta controlada abaixo */
   /* A etapa 5 existe primeiro para “o que escapou hoje”. A ordem abaixo é
      deliberada: erros da sessão → fraquezas → cloze (se sobrar orçamento)
@@ -10740,10 +11613,10 @@ function fillStage5(){
   V.requeue.slice().sort((a,b)=>costOf(a.ex)-costOf(b.ex))
     .forEach(q=>{ if(canAdd(q.ex)) add(q.ex,q.gid); });
   /* 2) pontos fracos históricos */
-  weakList(20).forEach(g=>{
+  weakTrainList(20).forEach(g=>{
     if(items.length&&spent>=budget)return;
-    const pool=poolFor([g.id],{curricular:true}).filter(x=>!used.has(x.id)&&semCloze(x));
-    const x=pickEx(pool,recentlyUsed(g.id)); if(!x)return;
+    const pool=poolFor([g.id],{curricular:true}).filter(semCloze);
+    const x=pickBest(pool,used,keys,EX_FLOOR); if(!x)return;
     if(canAdd(x))add(x,g.id);
   });
   /* 3) NO MÁXIMO UM texto 文章の文法, e só se ainda couber INTEIRO no que
@@ -10753,14 +11626,14 @@ function fillStage5(){
     const czs=ALLEX.filter(x=>x.t==='cloze'&&isPracticable(x)&&!used.has(x.id)&&exSourceOn(x)
                  &&exGids(x).length&&exGids(x).every(id=>el.has(id))
                  &&spent+costOf(x)<=budget);
-    const cz=pickEx(czs,new Set());
+    const cz=pickBest(czs,used,keys);
     if(cz) add(cz,exGids(cz)[0]);
   }
   /* 4) revisões vencidas ainda não cobertas */
   practiceGrammar().filter(g=>isDue(g.id)).forEach(g=>{
     if(items.length&&spent>=budget)return;
-    const pool=poolFor([g.id],{curricular:true}).filter(x=>!used.has(x.id)&&semCloze(x));
-    const x=pickEx(pool,recentlyUsed(g.id)); if(!x)return;
+    const pool=poolFor([g.id],{curricular:true}).filter(semCloze);
+    const x=pickBest(pool,used,keys,EX_FLOOR); if(!x)return;
     if(canAdd(x))add(x,g.id);
   });
   /* 5) se não houve erro, fraqueza, cloze que coubesse nem revisão vencida,
@@ -10768,9 +11641,10 @@ function fillStage5(){
   if(!items.length){
     const gs=practiceGrammar();
     for(const g of gs){
-      const pool=poolFor([g.id],{curricular:true}).filter(x=>!used.has(x.id)&&semCloze(x));
+      const pool=poolFor([g.id],{curricular:true}).filter(x=>!used.has(x.id)&&!keyClash(x,keys)&&semCloze(x));
+      if(!pool.length) continue;
       const min=Math.min(...pool.map(costOf));
-      const x=pickEx(pool.filter(e=>costOf(e)===min),recentlyUsed(g.id));
+      const x=pickBest(pool.filter(e=>costOf(e)===min),used,keys);
       if(x){add(x,g.id);break;}
     }
   }
@@ -10797,7 +11671,7 @@ function feedbackRuleHtml(x,gs,brief){
     }
     console.warn('[Bunpou Lab] fbRule desconhecida "'+String(x.fbRule)+'" em '+(x.id||'atividade sem id')+'; usando fallback do grammar point.');
   }
-  return gs.map(q=>brief?esc(q.t):`${esc(q.t)} — <span class="jp">${jx((q.s||'').split('\n')[0])}</span>`).join('<br>');
+  return gs.map(q=>brief?jx(q.t,true):`${jx(q.t,true)} — <span class="jp">${jx((q.s||'').split('\n')[0])}</span>`).join('<br>');
 }
 function feedbackContrast(x){
   if(x.ct===false)return null;
@@ -11031,9 +11905,9 @@ function renderResults(){
       </div>
     </div>
     ${fortes.length?`<div class="h-sec">Pontos mais firmes hoje</div>
-      <div class="row">${fortes.map(g=>`<span class="chip">${esc(nm(g))}</span>`).join('')}</div>`:''}
+      <div class="row">${fortes.map(g=>`<span class="chip">${jx(nm(g),true)}</span>`).join('')}</div>`:''}
     ${rever.length?`<div class="h-sec">Voltam na próxima revisão</div>
-      <div class="row">${rever.map(g=>`<span class="chip src-basico">${esc(nm(g))}</span>`).join('')}</div>`:''}
+      <div class="row">${rever.map(g=>`<span class="chip src-basico">${jx(nm(g),true)}</span>`).join('')}</div>`:''}
     <div class="row" style="margin-top:26px">
       <button class="btn btn-primary" onclick="goHome()">Início</button>
       ${rever.length?`<button class="btn" onclick="startWeak()">Treinar o que falhou</button>`:''}
@@ -11100,13 +11974,15 @@ function renderProgress(){
     <h1 class="h-page mincho">Progresso de gramática</h1>
     <p class="lead">Domínio medido por recuperação ao longo do tempo — não por porcentagem de acertos.</p>
 
+    <div class="h-sec">Cobertura</div>${coverageBlock()}
+
     <div class="h-sec">Por fonte</div>${blocks}
 
     <div class="h-sec">Pontos que mais erro</div>
     ${weak.length?`<div class="card pad">
       <ul class="exlist">${weak.map(g=>{const r=S.gp[g.id]||{};
-        return `<li style="display:flex;gap:10px;align-items:center">
-          <div style="flex:1"><b>${esc(g.t)}</b> <span class="jp muted">${esc(g.jp)}</span>
+        return `<li class="weak-li">
+          <div class="weak-txt"><b>${jx(g.t,true)}</b> <span class="jp muted">${jx(g.jp,true)}</span>
             <div class="muted">${r.bad||0} erro(s) · ${r.idk||0} “não sei” · ${r.okH||0} acerto(s) inseguro(s) · ${r.ok||0} sem ajuda</div></div>
           <span class="state st-${stateOf(g.id)}">${STATE_LABEL[stateOf(g.id)]}</span>
           <button class="btn btn-sm" onclick="startGpPractice('${g.id}')">Treinar</button></li>`;}).join('')}</ul>
@@ -11121,7 +11997,7 @@ function renderProgress(){
 
     <div class="h-sec">Revisões vencidas</div>
     <div class="card pad">${due.length?
-      `<div class="row">${due.slice(0,20).map(g=>`<span class="chip">${esc(g.t)}</span>`).join('')}</div>`
+      `<div class="row">${due.slice(0,20).map(g=>`<span class="chip">${jx(g.t,true)}</span>`).join('')}</div>`
       :'<span class="muted">Nada vencido no momento.</span>'}</div>
 
     ${hist.length?`<div class="h-sec">Sessões recentes</div>
@@ -11149,8 +12025,8 @@ function renderQuick(){
   const estudados=elig.filter(g=>quickStudied(g.id)).length;
   return `<div class="wrap"><div style="padding:34px 0 0">
     <h1 class="h-page mincho">Prática rápida</h1>
-    <p class="lead" style="margin-top:9px">Prioriza revisões vencidas, pontos fracos e erros
-      recentes. Boa para o metrô, uma fila ou a pausa do trabalho — a Sessão de gramática
+    <p class="lead" style="margin-top:9px">Intercala revisões vencidas e erros recentes com estruturas
+      ainda pouco vistas. Boa para o metrô, uma fila ou a pausa do trabalho — a Sessão de gramática
       continua sendo o estudo completo.</p>
     </div>
     <div class="qpick">
@@ -11191,7 +12067,7 @@ function renderConfig(){
     <div class="card pad" style="margin-bottom:14px;border-left:4px solid ${S0.accent}">
       <div class="optrow" style="padding-top:0">
         <div class="lbl"><b>${esc(RIKAI_TITLE[sid]||S0.name)}</b><span>${S0.sub}</span></div>
-        <button class="sw ${on?'on':''}" onclick="toggleSrc('${sid}')"></button>
+        ${tglHtml(on,`toggleSrc('${sid}')`,'Desligada','Ligada')}
       </div>
       <div style="opacity:${on?1:.45};pointer-events:${on?'auto':'none'}">
         <div class="optrow">
@@ -11207,7 +12083,7 @@ function renderConfig(){
           oninput="setLim('${sid}',this.value)">
         <div class="optrow">
           <div class="lbl"><b>Seleção manual</b><span>Escolher ${S0.unitWord.toLowerCase()}s soltas em vez de um limite.</span></div>
-          <button class="sw ${Array.isArray(man)?'on':''}" onclick="toggleManual('${sid}')"></button>
+          ${tglHtml(Array.isArray(man),`toggleManual('${sid}')`)}
         </div>
         <div class="unitgrid">${units}</div>
         <div class="muted" style="margin-top:8px">Cinza-claro = lição de base (escrita/leitura); não entra na Sessão de Gramática.</div>
@@ -11224,15 +12100,17 @@ function renderConfig(){
       <div class="optrow" style="padding-top:0">
         <div class="lbl"><b>Aceitar romaji quando previsto</b>
           <span>Compatibilidade com a revisão inicial. O foco continua sendo kana e kanji.</span></div>
-        <button class="sw ${S.cfg.romaji?'on':''}" onclick="S.cfg.romaji=!S.cfg.romaji;save();render()"></button>
+        ${tglHtml(S.cfg.romaji,'S.cfg.romaji=!S.cfg.romaji;save();render()')}
       </div>
     </div>
+    <div class="h-sec">Aparência</div>
+    ${appearanceCard()}
     ${acctSettings()}
     <div class="h-sec">Dados</div>
     <div class="card pad">
       <p class="muted" style="margin:0 0 14px">Sessões registradas: <b>${S.ses}</b> ·
         Pontos com histórico: <b>${Object.keys(S.gp).length}</b></p>
-      <div class="row">
+      <div class="btn-trio">
         <button class="btn" onclick="exportProgress()">Exportar progresso</button>
         <button class="btn" onclick="importProgressPick()">Importar progresso</button>
         <button class="btn btn-shu" onclick="resetAll()">Resetar progresso</button>
@@ -11244,7 +12122,7 @@ function renderConfig(){
     </div>
     <div class="row" style="margin-top:24px">
       <!-- fecha a tela de Ajustes; o logout da conta fica no bloco Conta -->
-      <button class="btn btn-primary" onclick="exitSettings()">Sair</button></div>
+      <button class="btn btn-ghost" onclick="exitSettings()">← Voltar</button></div>
     <div class="foot"></div>
   </div></div>`;
 }
@@ -11310,7 +12188,7 @@ function provasConfigBlock(S0,on){
   return `<div class="card pad" style="margin-bottom:14px;border-left:4px solid ${S0.accent}">
     <div class="optrow" style="padding-top:0">
       <div class="lbl"><b>${S0.name}</b><span>${S0.sub}</span></div>
-      <button class="sw ${on?'on':''}" onclick="toggleSrc('${sid}')"></button>
+      ${tglHtml(on,`toggleSrc('${sid}')`,'Desligada','Ligada')}
     </div>
     <div style="opacity:${on?1:.45};pointer-events:${on?'auto':'none'}">
       <div class="optrow">
@@ -11515,7 +12393,7 @@ function toggleUnit(sid,n){
 function resetAll(){
   openModal('Resetar todo o progresso?',
     'Histórico, domínio, intervalos de revisão e confusões serão apagados. As fontes liberadas voltam ao padrão. Não há como desfazer.',
-    'Apagar tudo',()=>{try{localStorage.removeItem(storeKey());}catch(e){}
+    'Apagar tudo',()=>{try{localStorage.removeItem(storeKey());localStorage.removeItem(runKey());}catch(e){}
       S=DEF();save();toast('Progresso reiniciado.');goHome();});
 }
 
@@ -11593,6 +12471,8 @@ function render(){
     default:         html=renderHome();
   }
   app.innerHTML=topbar()+html;
+  /* escolha, tesoura, ordem montada: gravadas logo depois do desenho */
+  if(V.view==='run'&&V.runId) persistRunSoon();
   const inp=document.getElementById('inp');
   if(inp&&!V.graded){ inp.focus(); try{inp.setSelectionRange(inp.value.length,inp.value.length);}catch(e){} }
 }
@@ -11616,7 +12496,12 @@ window.BunpouApp={
       console.error('[bunpou] useProfile: identificador inválido; perfil mantido.',userId);
       return false;
     }
-    PROFILE=userId; load(); render(); return true;
+    /* sessão em andamento acompanha a troca de perfil: sai da chave antiga
+       e passa a ser gravada na do perfil novo */
+    const rid=V.runId; if(rid) clearSavedRun(rid);
+    PROFILE=userId; load();
+    if(rid&&V.run){ V.runId=rid; persistRun(true); }
+    render(); return true;
   },
   activeProfile:()=>PROFILE,
   storageKeyFor:uid=>storeKey(uid),

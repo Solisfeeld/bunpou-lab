@@ -26,13 +26,17 @@ Aplicação web para estudar e praticar gramática japonesa do JLPT N5. O conte�
 - Botão "Não sei", que mostra a explicação e marca o ponto para revisão.
 - Botão "Chutei", para registrar um acerto feito sem certeza.
 - Revisão espaçada: cada ponto gramatical tem um estado (novo, em aprendizagem, fraco, consolidando, forte, consolidado), e o que foi errado volta nas próximas sessões.
+- Seleção com cobertura: cada sessão mistura novidade (~40–50%), dificuldade e revisão (~30–40%) e manutenção (~10–20%). A fraqueza de um ponto expira com acertos recentes; cada atividade "esfria" depois de acertos seguidos. Nenhuma atividade, texto repetido ou quase duplicata aparece duas vezes na mesma sessão. Detalhes e simulações em [docs/algoritmo-de-selecao.md](docs/algoritmo-de-selecao.md).
 
 **Conteúdo e progresso**
 
 - Fichas dos pontos gramaticais com estrutura, uso, exemplos, erros comuns e dicas.
 - Ajustes para escolher as fontes de estudo e quais lições ou conjuntos de questões estão liberados.
 - Indicação da origem de cada atividade.
-- Página de progresso.
+- Página de progresso, com **Cobertura**: pontos já praticados e ainda não praticados, atividades já apresentadas, pontos pedindo reforço e revisões vencidas.
+- Kanji com furigana em todo o conteúdo pedagógico, restrito ao conjunto de kanji estudados (ver [docs/furigana.md](docs/furigana.md)).
+- **Sessões interrompidas:** fechar a aba, o navegador ou atualizar a página salva a prática exatamente onde parou: atividade, escolha, tesoura, feedback, fila de reforço e tempo estudado. A tela inicial oferece **Continuar sessão anterior** ou **Descartar** (com confirmação), e nada é retomado sozinho. O cronômetro conta tempo estudado: pausa com a página oculta e não soma o tempo com o site fechado. Ver [docs/sessoes-interrompidas.md](docs/sessoes-interrompidas.md).
+- Cartão do **Katsuyou Lab** (conjugação) na seção Ferramentas da tela inicial, que abre em nova guia. Login, progresso e armazenamento dos dois apps continuam separados.
 - Atalhos de teclado:
   - `1`–`4` escolhem a alternativa;
   - `Enter` responde e, depois da correção, avança;
@@ -63,6 +67,7 @@ O conteúdo tem três origens diferentes, e cada atividade indica a sua:
 - **Netlify**: hospedagem, Netlify Identity (login com Google), Netlify Functions e Netlify Database (tabela de progresso por usuário).
 - **TypeScript**, na função de sincronização (`netlify/functions/progress.mts`).
 - **Google Fonts** (Shippori Mincho e Zen Kaku Gothic New).
+- Sistema visual "Sakura", compartilhado com o Katsuyou Lab, com temas claro e escuro: [docs/design-system.md](docs/design-system.md).
 
 ## Executando localmente
 
@@ -89,6 +94,16 @@ npm run preview
 
 Login e sincronização dependem dos serviços do Netlify (Identity, Functions e Database). Sem eles, a aplicação continua funcionando com o progresso salvo no navegador.
 
+## Testes
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+python tests/funcional.py http://127.0.0.1:8765/index.html
+python tests/retomada.py  http://127.0.0.1:8765/index.html
+```
+
+O teste funcional (Playwright) percorre todos os modos de prática, os tipos de atividade, as ferramentas da questão, os filtros e a migração de dados. O simulador em `tools/simulacao/` compara versões ao longo de dias virtuais de uso. Ver [docs/testes-e-limitacoes.md](docs/testes-e-limitacoes.md).
+
 ## Estrutura do projeto
 
 ```text
@@ -96,6 +111,12 @@ bunpou-lab/
 ├── index.html
 ├── src/
 │   └── auth-sync.js
+├── docs/
+├── tests/
+│   ├── funcional.py
+│   └── retomada.py
+├── tools/
+│   └── simulacao/
 ├── netlify/
 │   ├── functions/
 │   │   └── progress.mts
@@ -108,11 +129,23 @@ bunpou-lab/
 
 - `index.html`: a aplicação inteira (interface, conteúdo gramatical, exercícios e lógica de prática e revisão).
 - `src/auth-sync.js`: login com Google e sincronização do progresso com a conta.
+- `docs/`: algoritmo de seleção, correções pedagógicas, furigana, sistema visual, testes e limitações.
+- `tests/funcional.py` e `tests/retomada.py`: testes em navegador real (funcional e sessões interrompidas).
+- `tools/simulacao/`: simulador de uso usado para comparar o algoritmo antes e depois.
 - `netlify/functions/progress.mts`: função que lê e grava o progresso do usuário autenticado.
 - `netlify/database/migrations/`: criação da tabela de progresso.
 - `netlify.toml`: configuração de build e publicação no Netlify.
 - `package.json`: dependências e scripts.
 - `vite.config.js`: configuração do build.
+
+## Documentação
+
+- [Algoritmo de seleção](docs/algoritmo-de-selecao.md): diagnóstico, regras, cotas e simulações antes × depois.
+- [Sessões interrompidas](docs/sessoes-interrompidas.md): salvar, pausar, retomar e descartar.
+- [Correções pedagógicas](docs/correcoes-pedagogicas.md): 友だちに会いました, x481, x336 e o bloco "Contexto".
+- [Kanji e furigana](docs/furigana.md): regras, cobertura e exceções.
+- [Sistema visual](docs/design-system.md): tokens, componentes, acessibilidade e responsividade.
+- [Testes, deploy e limitações](docs/testes-e-limitacoes.md).
 
 ## Status do projeto
 
