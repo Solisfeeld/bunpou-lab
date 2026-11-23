@@ -113,6 +113,13 @@ with sync_playwright() as p:
     gid_ok = pg.evaluate("GMAP['nagara']?true:false")
     check('ponto ながら existe e é praticável', gid_ok and pg.evaluate("poolFor(['nagara']).length")>0, str(pg.evaluate("poolFor(['nagara']).length")))
 
+    # ---------- tempo-alvo atingido: a questão aberta termina e a próxima é o resultado ----------
+    alvo = pg.evaluate("""()=>{ startQuick(5); V.activeMs=5*60*1000+500; V.clockLast=Date.now();
+        const x=cur().ex; V.ans=__T.right(x); submit(); const nx=V.graded&&V.graded.next; next();
+        return {nx, view:V.view, saved:!!localStorage.getItem(runKey())}; }""")
+    check('tempo-alvo atingido: depois da questão aberta vem o resultado', alvo['nx']=='results' and alvo['view']=='results' and not alvo['saved'], str(alvo))
+    pg.evaluate("go('home')")
+
     # ---------- ferramentas da questão ----------
     pg.evaluate("""()=>{const x=EX.find(e=>e.t==='mc'&&!e.gen);V.run={items:[{stage:1,ex:x,gid:primaryGids(x)[0]},{stage:1,ex:EX[0],gid:'desu'}],mode:'sessao'};V.i=0;V.ans=null;V.graded=null;V.sessionLog=[];V.requeue=[];V.stageStarted={};V.stageVisited={};go('run');}""")
     pg.wait_for_timeout(200)

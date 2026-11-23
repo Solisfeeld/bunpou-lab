@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>文法ラボ · Laboratório de Gramática — Rikai N5</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='#2D4A70'/%3E%3Ccircle cx='32' cy='32' r='27.5' fill='none' stroke='#FFFFFF' stroke-width='1.5' opacity='0.45'/%3E%3Ctext x='32' y='33' font-family='Shippori Mincho,Hiragino Mincho ProN,Yu Mincho,serif' font-size='33' font-weight='700' fill='#FFFFFF' text-anchor='middle' dominant-baseline='central'%3E%E6%96%87%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -678,12 +680,7 @@ rt{font-size:.52em;font-weight:400;letter-spacing:0;line-height:1;color:var(--in
 /* Destaque integrado ao botão (sem contorno azul pesado): Sair ganha um halo
    coral suave e fundo um tom mais intenso; Continuar recebe o mesmo estado do
    hover, com borda e halo azuis discretos. Estático — sem pulsar. */
-.modal .btn{transition:background .15s,border-color .15s,box-shadow .15s,color .15s;}
-.modal .btn-shu.msel{background:color-mix(in srgb,var(--shu) 88%,#000);border-color:var(--shu);
-  box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--shu) 45%,transparent),0 4px 14px -4px color-mix(in srgb,var(--shu) 60%,transparent);}
-.modal .btn-ghost.msel{background:var(--ai-wash);border-color:var(--ai);color:var(--ai);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--ai) 20%,transparent);}
-html[data-theme="dark"] .modal .btn-shu.msel{background:var(--shu);filter:brightness(1.06);}
+
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);
   background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;
@@ -726,9 +723,19 @@ body{
 .brand{gap:11px;}
 /* Logotipo: só o ideograma no círculo, centralizado, sem ornamento. A cor é
    FIXA nos dois temas (a mesma do favicon), para o símbolo não mudar. */
-.brand .seal{position:relative;width:34px;height:34px;background:#2D4A70;color:#fff;font-size:17px;font-weight:700;
-  line-height:1;display:grid;place-items:center;padding:0 0 1px;
-  box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line);}
+/* Logotipos: o desenho original — círculo sólido com anel fino interno (o
+   mesmo do favicon), ideograma em gótico 800 centralizado. Sem anel externo,
+   sem flor. Cores de identidade FIXAS: Bunpou vermelho/coral, Katsuyou azul;
+   no tema escuro, um tom mais claro da mesma cor para destacar do fundo. */
+.brand .seal,.tool-seal{display:grid;place-items:center;flex:none;border-radius:50%;color:#FBF7EE;line-height:1;
+  font-family:"Zen Kaku Gothic New",system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:800;
+  box-shadow:inset 0 0 0 1.5px rgba(251,247,238,.42);}
+.brand .seal{position:relative;width:34px;height:34px;font-size:17px;padding:0;}
+.tool-seal{width:40px;height:40px;font-size:19px;}
+.seal.seal-bunpou,.tool-seal.seal-bunpou{background:#C33C2A;}
+.seal.seal-katsuyou,.tool-seal.seal-katsuyou{background:#20395B;}
+html[data-theme="dark"] .seal.seal-bunpou,html[data-theme="dark"] .tool-seal.seal-bunpou{background:#D24A36;}
+html[data-theme="dark"] .seal.seal-katsuyou,html[data-theme="dark"] .tool-seal.seal-katsuyou{background:#2F5488;}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15;font-size:15px;letter-spacing:.02em;}
 .brand small{margin-top:2px;font-size:10.5px;letter-spacing:.08em;color:var(--ink-faint);}
 .iconbtn{border-radius:999px;padding:6px 13px;background:var(--card);border-color:var(--line-strong);}
@@ -792,8 +799,7 @@ html[data-theme="dark"] .startbtn{color:#22324d;}
   background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s var(--ease);}
 .tool-card:hover{border-color:var(--sakura);transform:translateY(-1px);}
 .tool-card:focus-visible{outline:2px solid var(--ai-2);outline-offset:3px;}
-.tool-seal{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#2C6E77;color:#fff;line-height:1;font-size:18px;
-  box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line);}
+
 .tool-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
 .tool-txt b{font-size:15px;}
 .tool-txt span{font-size:13px;color:var(--ink-soft);line-height:1.5;}
@@ -946,6 +952,8 @@ html[data-theme="dark"] .btn-shu,html[data-theme="dark"] .btn-shu:hover{color:#1
 
 /* barra superior: mesma altura e mesmos controles nos dois apps */
 .topbar-in{min-height:56px;padding-top:10px;padding-bottom:10px;}
+.topbar-in{max-width:940px;padding-left:18px;padding-right:18px;}
+@media (max-width:640px){ .topbar-in{padding-left:12px;padding-right:12px;} }
 .iconbtn,.topbtn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;
   border-radius:999px;font-size:12.5px;font-weight:700;}
 .icon-btn,.iconbtn.sq{width:36px;height:36px;min-height:36px;padding:0;border-radius:999px;display:inline-grid;place-items:center;font-size:15px;}
@@ -956,6 +964,52 @@ html[data-theme="dark"] .btn-shu,html[data-theme="dark"] .btn-shu:hover{color:#1
   .iconbtn .lbl.short,.topbtn .lbl.short{display:inline;font-size:15px;}
   .iconbtn:not(.sq),.topbtn{width:36px;padding:0;}
 }
+
+/* Diálogo: o botão selecionado (teclado: abre em "confirmar"; setas/Tab
+   alternam) ACENDE — fundo mais intenso, contraste reforçado e um brilho
+   difuso do próprio botão. Sem anel, sem contorno externo, sem pulsar. O
+   outro botão fica levemente apagado, para não haver dúvida de qual recebe
+   o Enter. */
+.modal .btn,.modal .btn:focus,.modal .btn:focus-visible{outline:none;}
+.modal .btn:focus-visible{box-shadow:none;border-color:var(--line-strong);}
+.modal .btn-shu:focus-visible{border-color:var(--shu);}
+.modal .btn{transition:background .15s var(--ease),color .15s var(--ease),box-shadow .2s var(--ease),filter .15s var(--ease),opacity .15s var(--ease);}
+.modal .btn-shu.msel{background:#DE5638;border-color:#DE5638;color:#fff;
+  box-shadow:0 8px 22px -6px rgba(222,86,56,.72),0 0 16px -2px rgba(222,86,56,.45);}
+html[data-theme="dark"] .modal .btn-shu.msel{background:#FF8E70;border-color:#FF8E70;color:#121319;
+  box-shadow:0 8px 24px -6px rgba(255,142,112,.6),0 0 18px -2px rgba(255,142,112,.4);}
+.modal .btn-ghost.msel{background:color-mix(in srgb,var(--ai) 15%,var(--card));border-color:transparent;color:var(--ai);font-weight:800;
+  box-shadow:0 8px 20px -8px color-mix(in srgb,var(--ai) 55%,transparent),0 0 16px -4px color-mix(in srgb,var(--ai) 38%,transparent);}
+html[data-theme="dark"] .modal .btn-ghost.msel{background:color-mix(in srgb,var(--ai) 24%,var(--card));color:var(--ai-2);}
+.modal-act:has(.msel) .btn:not(.msel){opacity:.72;filter:saturate(.8);}
+
+/* ---- tela de exercício: a composição do Bunpou Lab, usada pelos dois ----
+   barra de sessão → cabeçalho da etapa → cartão (etiquetas, enunciado,
+   resposta, ações, feedback) → "Encerrar sessão" abaixo do cartão. */
+.sessbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.pbar{flex:1;min-width:140px;height:6px;background:color-mix(in srgb,var(--line) 85%,transparent);border:0;border-radius:4px;overflow:hidden;}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ai),var(--ai-2));border-radius:4px;transition:width .3s ease;}
+.stagehead{position:relative;display:flex;align-items:flex-start;gap:16px;margin-bottom:14px;min-height:34px;}
+.sh-txt b{display:block;line-height:1.35;font-size:15px;}
+.sh-txt .muted{display:block;margin-top:1px;font-size:13px;color:var(--ink-faint);}
+.qcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);padding:22px 24px;}
+.qtop{position:relative;padding:0 0 12px;margin:-2px 0 16px;border-bottom:1px solid var(--line);}
+.qtags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;}
+.qtags .chip{font-size:11.5px;padding:2px 10px;line-height:1.55;border-width:1px;}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;}
+.fb{position:relative;border:1px solid transparent;border-left-width:4px;border-radius:var(--radius-lg);padding:16px 18px 14px;margin-top:16px;color:var(--ink);}
+.fb.good{background:color-mix(in srgb,var(--midori-wash) 70%,var(--card));border-color:var(--midori);}
+.fb.bad{background:color-mix(in srgb,var(--shu-wash) 65%,var(--card));border-color:var(--shu);}
+.fb.idk{background:var(--card-2);border-color:var(--line-strong);border-left-color:var(--gold);}
+.fb .verdict{font-weight:800;font-size:15px;margin-bottom:9px;}
+.fb.good .verdict{color:var(--midori);} .fb.bad .verdict{color:var(--shu);} .fb.idk .verdict{color:var(--ink);}
+.fb .fline{font-size:13.5px;line-height:1.9;padding-top:9px;margin-top:9px;border-top:1px dashed color-mix(in srgb,var(--line-strong) 70%,transparent);}
+.fb .verdict + .fline{border-top:0;padding-top:0;margin-top:0;}
+.fb .fline .fl-t{display:block;font-weight:800;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:2px;}
+.foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:12px;text-align:center;}
+/* largura e margens do conteúdo, iguais nos dois apps */
+.wrap{max-width:940px;margin:0 auto;padding:0 18px calc(90px + env(safe-area-inset-bottom));}
+@media (max-width:760px){ .qcard{padding:18px 16px;} .wrap{padding:0 14px calc(80px + env(safe-area-inset-bottom));} }
 
 /* campos */
 .numin{width:76px;min-height:38px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card-2);color:var(--ink);
@@ -9735,22 +9789,26 @@ function appearanceCard(){
 }
 
 /* ---------- relógio de sessão ----------
-   O relógio mede TEMPO ESTUDADO, não tempo de relógio do sistema (nov/2026,
-   junto com a retomada de sessões). Ele pausa quando:
-   · a página fica oculta (outra aba, app minimizado, tela bloqueada, celular
-     em outro app) — visibilityState === 'hidden';
-   · o usuário sai da tela de sessão (Ajustes, Progresso, resultado), abre o
-     popover da conta ou um modal que bloqueia a atividade;
-   · a página é fechada: o tempo acumulado fica salvo com a sessão e o
-     intervalo com o app fechado nunca é somado.
+   O relógio mede o TEMPO DA SESSÃO ABERTA. Trocar de aba, minimizar o
+   navegador ou usar outro aplicativo NÃO pausa: a sessão continua aberta e o
+   tempo continua correndo. Aba oculta não é sessão encerrada.
 
-   A contagem continua sendo por pulsos de tempo absoluto (cada pulso credita
-   `Date.now() - clockLast` com o estado ANTERIOR e só então move clockLast),
-   com um TETO por pulso (CLOCK_MAX_GAP): se os timers ficaram suspensos sem
-   que nenhum evento de visibilidade chegasse (computador dormindo com a
-   página aberta, aba congelada pelo sistema), o intervalo não vira tempo
-   estudado. O intervalo de 500 ms existe para animar o mostrador. */
-const CLOCK_MAX_GAP=15000;
+   Pausam só:
+   · as interrupções voluntárias de dentro do próprio Bunpou Lab — sair da
+     tela de sessão (Ajustes, Progresso, resultado), abrir o popover da conta
+     ou um modal que bloqueia a atividade (ver clockShouldRun());
+   · a página DESCARREGADA (aba ou navegador fechados, página atualizada,
+     navegação para outro site): `pagehide` fecha a conta, grava a sessão e
+     desliga a contagem. O intervalo com a página descarregada nunca é
+     somado; ao retomar, o relógio parte do tempo salvo.
+
+   A contagem é por tempo absoluto: cada pulso credita `Date.now() - clockLast`
+   com o estado ANTERIOR e só então move clockLast. Por isso o resultado não
+   depende do setInterval — o navegador reduz os timers de abas em segundo
+   plano (ou os suspende), e o pulso seguinte, ou o evento de volta, credita o
+   intervalo inteiro de uma vez. Sem teto: limitar o crédito por pulso
+   descartaria justamente o tempo em segundo plano. O intervalo de 500 ms
+   existe apenas para animar o mostrador. */
 function fmt(s){const m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function clockShouldRun(){
   /* QUALQUER overlay bloqueante visível pausa — não só o #overlay do próprio
@@ -9758,14 +9816,13 @@ function clockShouldRun(){
      com class="overlay show" e sem id; procurar pela classe cobre os dois sem
      que a camada de autenticação precise conhecer o relógio. */
   const bloqueado=!!document.querySelector('.overlay.show');
-  const oculta=document.visibilityState==='hidden';
-  return !!V.run&&V.view==='run'&&!V.acctOpen&&!bloqueado&&!oculta;
+  return !!V.run&&V.view==='run'&&!V.acctOpen&&!bloqueado&&!V.unloaded;
 }
 function clockPulse(){
   const now=Date.now(),active=clockShouldRun();
   /* credita PRIMEIRO, com a flag antiga, e só depois reposiciona clockLast:
      inverter a ordem apagaria justamente o intervalo passado em background. */
-  if(V.clockCounting&&V.clockLast) V.activeMs+=Math.min(CLOCK_MAX_GAP,Math.max(0,now-V.clockLast));
+  if(V.clockCounting&&V.clockLast) V.activeMs+=Math.max(0,now-V.clockLast);
   V.clockLast=now; V.clockCounting=active; V.clock=Math.floor(V.activeMs/1000);
   /* gravação periódica da sessão em andamento (não a cada pulso) */
   if(V.runId&&active&&now-_runSavedAt>=RUN_SAVE_EVERY) persistRun();
@@ -9796,17 +9853,23 @@ function startClock(baseMs){
   V.timer=setInterval(clockPulse,500);
 }
 function stopClock(){clockPulse();if(V.timer){clearInterval(V.timer);V.timer=null;}V.clockCounting=false;}
-/* Ciclo de vida da página. Ao ocultar/fechar: um pulso fecha a conta até
-   este instante (a página ainda estava visível) e a sessão é gravada na hora.
-   Ao voltar: o pulso apenas reabre a contagem — o intervalo oculto foi
-   creditado com a contagem desligada, isto é, zero. `pagehide` e `freeze`
-   cobrem o celular, onde `beforeunload` frequentemente não dispara. */
+/* Ciclo de vida da página.
+   · Aba oculta (visibilitychange → hidden): a sessão CONTINUA — só gravamos
+     o estado na hora, porque o sistema pode descartar a aba em segundo plano.
+   · `freeze` (o sistema congelou a aba, comum no celular): grava, sem pausar.
+   · Página descarregada (`pagehide`): fecha a conta até este instante, grava
+     e desliga a contagem (V.unloaded). `beforeunload` só grava — ele pode
+     disparar sem que a página saia de fato, e não pode parar o relógio. Se a
+     página voltar do bfcache (`pageshow` com persisted), o intervalo fora
+     não é somado: a contagem recomeça do instante da volta.
+   · Volta para a aba / foco: um pulso reconcilia o tempo decorrido. */
 function lifecycleSave(){ clockPulse(); persistRun(); }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') lifecycleSave(); else clockPulse(); });
-window.addEventListener('pagehide',lifecycleSave);
+function unloadSave(){ clockPulse(); persistRun(); V.unloaded=true; V.clockCounting=false; }
+document.addEventListener('visibilitychange',()=>{ clockPulse(); if(document.visibilityState==='hidden') persistRun(); });
+window.addEventListener('pagehide',unloadSave);
 window.addEventListener('beforeunload',lifecycleSave);
 document.addEventListener('freeze',lifecycleSave);
-window.addEventListener('pageshow',clockPulse);
+window.addEventListener('pageshow',()=>{ if(V.unloaded){ V.unloaded=false; V.clockLast=Date.now(); } clockPulse(); });
 window.addEventListener('focus',clockPulse);
 
 /* ===================================================================
@@ -9938,7 +10001,7 @@ function savedRunCard(){
         <h3 id="resume-t">Continuar sessão anterior</h3>
         <p><b>${esc(m.label)}</b>${m.etapa?` · etapa ${esc(m.etapa)}`:''}</p>
         <p class="resume-meta"><span>${m.feitas} de ${m.total} atividades</span>
-          <span>${m.tempo} estudados${m.plan?` de ${m.plan} min`:''}</span>
+          <span>${m.tempo} de sessão${m.plan?` · plano de ${m.plan} min`:''}</span>
           <span>salva ${quando}</span></p>
       </div>
     </div>
@@ -10077,7 +10140,7 @@ function topbar(){
   const run=hasActiveRun();
   return `<div class="topbar${run?' has-clock':''}"><div class="topbar-in">
     <button class="brand" onclick="brandAction()" aria-label="Bunpou Lab — início">
-      <span class="seal mincho" aria-hidden="true">文</span>
+      <span class="seal seal-bunpou" aria-hidden="true">文</span>
       <span class="brand-txt">文法ラボ<small>Bunpou Lab · Gramática</small></span>
     </button><div class="sp"></div>
     ${run?`<span class="clock" id="clock">${fmt(V.clock)}</span>`:''}
@@ -10362,7 +10425,7 @@ function renderHome(){
 
    <h2 class="h-sec">Ferramentas</h2>
    <a class="tool-card" href="${KATSUYOU_URL}" target="_blank" rel="noopener">
-     <span class="tool-seal mincho" aria-hidden="true">活</span>
+     <span class="tool-seal seal-katsuyou" aria-hidden="true">活</span>
      <span class="tool-txt"><b>Katsuyou Lab — Conjugação japonesa</b>
        <span>Treino de formas verbais (て, た, ない, <ruby>辞書形<rt>じしょけい</rt></ruby>…). Abre em nova guia; seu progresso aqui continua intacto.</span></span>
      ${EXT_ICON}

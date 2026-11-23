@@ -65,7 +65,7 @@ try:
             return {i:V.i, ans:V.ans, cut, req:V.requeue.map(q=>q.ex.id), log:V.sessionLog.length}; }""")
         pg.wait_for_timeout(600)              # debounce da escolha
         gp_before = pg.evaluate("__R.gp()"); ex_before = pg.evaluate("__R.ex()")
-        pg.evaluate("()=>{ V.activeMs=1395000; persistRun(); }")   # 23:15 estudados
+        pg.evaluate("()=>{ V.activeMs=1395000; persistRun(); }")   # 23:15 de sessão
 
         # ---------- 2. fechar e reabrir o navegador ----------
         ctx.close()
@@ -88,19 +88,17 @@ try:
         check('cronômetro continua de 23:15, sem contar os 3 dias', 1395 <= rs['clock'] <= 1400, f"{rs['clock']} s")
         check('retomar não reaplica o SRS nem o histórico da atividade', rs['gp'] == gp_before and rs['ex'] == ex_before)
 
-        # ---------- 3. pausa quando a página fica oculta ----------
+        # ---------- 3. aba oculta NÃO pausa (sessão aberta em segundo plano) ----------
         pg.evaluate("""()=>{ window.__vis='hidden'; Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>window.__vis});
                          document.dispatchEvent(new Event('visibilitychange')); window.__a0=V.activeMs; }""")
         pg.wait_for_timeout(2500)
         hid = pg.evaluate("()=>{ clockPulse(); return V.activeMs-window.__a0; }")
-        pg.evaluate("()=>{ window.__vis='visible'; document.dispatchEvent(new Event('visibilitychange')); window.__a1=V.activeMs; }")
-        pg.wait_for_timeout(1200)
-        vis = pg.evaluate("()=>{ clockPulse(); return V.activeMs-window.__a1; }")
-        check('página oculta: o cronômetro pausa', hid < 100, f'{hid} ms em 2,5 s oculta')
-        check('página visível de novo: o cronômetro volta a contar', 900 <= vis <= 1600, f'{vis} ms em 1,2 s')
+        pg.evaluate("()=>{ window.__vis='visible'; document.dispatchEvent(new Event('visibilitychange')); }")
+        check('página oculta: o cronômetro CONTINUA', 2300 <= hid <= 3200, f'{hid} ms em 2,5 s oculta')
         gap = pg.evaluate("()=>{ const a=V.activeMs; V.clockCounting=true; V.clockLast=Date.now()-600000; clockPulse(); return V.activeMs-a; }")
-        check('sistema suspenso sem evento: no máximo 15 s creditados', gap <= 15000, f'{gap} ms de um intervalo de 10 min')
+        check('timers suspensos por 10 min: o intervalo inteiro é reconciliado', 599000 <= gap <= 601500, f'{gap} ms de um intervalo de 10 min')
         check('ocultar a página grava a sessão na hora', pg.evaluate("__R.saved().activeMs") >= 1395000)
+        pg.evaluate("()=>{ V.activeMs=1395000; persistRun(); }")   # volta a 23:15 para os passos seguintes
 
         # ---------- 4. retomar durante o feedback (atualizar a página) ----------
         pg.evaluate("()=>{ __R.answer(false); }")

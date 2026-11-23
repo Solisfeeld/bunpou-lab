@@ -41,6 +41,23 @@ python tests/retomada.py http://127.0.0.1:8765/index.html
 
 32 verificações em navegador real, com perfil persistente num diretório temporário: fechar o navegador encerra o processo de verdade. Detalhes em [sessoes-interrompidas.md](sessoes-interrompidas.md).
 
+## Cronômetro (`tests/cronometro.py`)
+
+```bash
+npm run build && python3 -m http.server 8768 --bind 127.0.0.1 --directory dist
+python tests/cronometro.py --app bunpou --url http://127.0.0.1:8768/
+```
+
+Tempos medidos com espera **real**:
+- 2 min com outra aba na frente (página oculta e timers congelados pelo Chromium);
+- 1 min de navegador minimizado (timers congelados);
+- 30 s com outro aplicativo à frente;
+- 90 s com a aba fechada;
+- retomada e recarga da página;
+- estabilidade da barra de rolagem.
+
+O mesmo script está em `katsuyou-lab/e2e/` (`--app katsuyou`). Use `--rapido` para esperas curtas.
+
 ## Simulações (`tools/simulacao/`)
 
 ```bash

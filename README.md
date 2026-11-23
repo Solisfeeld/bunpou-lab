@@ -35,7 +35,7 @@ Aplicação web para estudar e praticar gramática japonesa do JLPT N5. O conte�
 - Indicação da origem de cada atividade.
 - Página de progresso, com **Cobertura**: pontos já praticados e ainda não praticados, atividades já apresentadas, pontos pedindo reforço e revisões vencidas.
 - Kanji com furigana em todo o conteúdo pedagógico, restrito ao conjunto de kanji estudados (ver [docs/furigana.md](docs/furigana.md)).
-- **Sessões interrompidas:** fechar a aba, o navegador ou atualizar a página salva a prática exatamente onde parou: atividade, escolha, tesoura, feedback, fila de reforço e tempo estudado. A tela inicial oferece **Continuar sessão anterior** ou **Descartar** (com confirmação), e nada é retomado sozinho. O cronômetro conta tempo estudado: pausa com a página oculta e não soma o tempo com o site fechado. Ver [docs/sessoes-interrompidas.md](docs/sessoes-interrompidas.md).
+- **Sessões interrompidas:** fechar a aba, o navegador ou atualizar a página salva a prática exatamente onde parou: atividade, escolha, tesoura, feedback, fila de reforço e tempo de sessão. A tela inicial oferece **Continuar sessão anterior** ou **Descartar** (com confirmação), e nada é retomado sozinho. O cronômetro conta o tempo da sessão aberta: trocar de aba ou minimizar o navegador não pausa; só fechar ou atualizar a página interrompe, e esse período não é somado. Ver [docs/sessoes-interrompidas.md](docs/sessoes-interrompidas.md).
 - Cartão do **Katsuyou Lab** (conjugação) na seção Ferramentas da tela inicial, que abre em nova guia. Login, progresso e armazenamento dos dois apps continuam separados.
 - Atalhos de teclado:
   - `1`–`4` escolhem a alternativa;
@@ -100,6 +100,8 @@ Login e sincronização dependem dos serviços do Netlify (Identity, Functions e
 python3 -m http.server 8765 --bind 127.0.0.1
 python tests/funcional.py http://127.0.0.1:8765/index.html
 python tests/retomada.py  http://127.0.0.1:8765/index.html
+# cronômetro (sobre o build): npm run build && python3 -m http.server 8768 --directory dist
+python tests/cronometro.py --app bunpou --url http://127.0.0.1:8768/
 ```
 
 O teste funcional (Playwright) percorre todos os modos de prática, os tipos de atividade, as ferramentas da questão, os filtros e a migração de dados. O simulador em `tools/simulacao/` compara versões ao longo de dias virtuais de uso. Ver [docs/testes-e-limitacoes.md](docs/testes-e-limitacoes.md).

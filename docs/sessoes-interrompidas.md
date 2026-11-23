@@ -14,21 +14,25 @@ Código: bloco *SESSÃO INTERROMPIDA* em `index.html` (`persistRun`, `restoreRun
 | Começar outra prática com uma sessão salva | Pede confirmação antes de descartar a salva. |
 | **Encerrar sessão** ou conclusão normal | O resultado é preservado e a sessão deixa de ser "interrompida". |
 
-O cartão mostra o modo, a etapa atual (na Sessão de gramática), as atividades feitas e planejadas, o tempo estudado e quando foi salva.
+O cartão mostra o modo, a etapa atual (na Sessão de gramática), as atividades feitas e planejadas, o tempo de sessão e quando foi salva.
 
-## Cronômetro: tempo estudado, não tempo de relógio
+## Cronômetro: tempo da sessão aberta
 
-O relógio conta só o tempo com a prática à vista. Ele pausa quando:
+**Aba oculta não é sessão encerrada.** Trocar de aba, minimizar o navegador ou usar outro aplicativo **não** pausa: a sessão continua aberta e o tempo continua correndo.
 
-- a página fica oculta: outra aba, app minimizado, tela bloqueada, celular em outro app;
-- a tela de sessão não está à vista: Ajustes por cima, painel da conta, um diálogo aberto;
-- o site é fechado: o tempo acumulado fica salvo com a sessão, e o intervalo fechado nunca é somado.
+**Como a contagem funciona:**
+- É por tempo absoluto: cada pulso soma `Date.now() − clockLast`.
+- O navegador reduz ou suspende os timers de abas em segundo plano. Na volta (evento `visibilitychange`, `focus`, `pageshow` ou o próximo pulso), o intervalo inteiro é reconciliado de uma vez, sem teto.
 
-Exemplo: 23 min 15 s estudados, navegador fechado, volta no dia seguinte. A sessão retomada continua de **23:15**.
+**O relógio pausa só:**
+- nas interrupções voluntárias de dentro do app: Ajustes por cima da sessão, painel da conta, um diálogo aberto;
+- quando a página é **descarregada** (`pagehide`: aba ou navegador fechados, página atualizada, navegação para outro site). O tempo até esse instante é gravado com a sessão, e o intervalo com a página descarregada nunca é somado.
 
-**Proteção contra suspensões.** Se o sistema suspende os timers sem avisar (computador dormindo com a página aberta), um intervalo sem pulso conta no máximo 15 s (`CLOCK_MAX_GAP`).
+Exemplo: 23 min 15 s de sessão, navegador fechado, volta no dia seguinte. A sessão retomada continua de **23:15**.
 
-**Mudança em relação à versão anterior.** Antes, trocar de aba **não** pausava: o relógio media tempo decorrido. Agora mede tempo estudado.
+**Histórico de mudanças:**
+- Na versão de 21/11/2026, a aba oculta pausava o relógio e um intervalo sem pulso contava no máximo 15 s. Isso estava errado e foi corrigido em 23/11/2026.
+- `beforeunload` só grava; quem pausa é `pagehide`, porque `beforeunload` pode disparar sem que a página saia.
 
 ## Gravação progressiva
 
@@ -37,9 +41,9 @@ Não depende de `beforeunload`, que o celular frequentemente não dispara. A ses
 - **Imediatamente:**
   - ao iniciar e ao retomar;
   - ao responder, ao usar "Não sei" e "Chutei";
-  - em `visibilitychange` (oculta), `pagehide`, `freeze` e `beforeunload`.
+  - em `visibilitychange` (oculta), `freeze` e `beforeunload` (só gravam) e em `pagehide` (grava e pausa).
 - **Logo depois de redesenhar (≈ 0,35 s):** ao escolher alternativa, eliminar com a tesoura, montar a ordem ou avançar.
-- **A cada 10 s de estudo.**
+- **A cada 10 s de sessão**, inclusive em segundo plano, quando o navegador deixa o timer rodar.
 
 ## O que é salvo
 
@@ -67,4 +71,6 @@ A sessão interrompida é local ao dispositivo em que foi iniciada. Se o login t
 
 ## Testes
 
-`tests/retomada.py`: navegador real com perfil persistente, 32 verificações. Cobre fechar e reabrir o navegador e a aba, atualizar a página, retomar antes e depois de responder e durante o feedback, tesoura, ordem, fila de reforço, cronômetro (23:15 após 3 dias), pausa com a página oculta, teto de suspensão, duas abas, descarte com confirmação, conclusão normal de uma sessão retomada e ausência de dupla contagem no SRS.
+`tests/retomada.py`: navegador real com perfil persistente, 32 verificações. Cobre fechar e reabrir o navegador e a aba, atualizar a página, retomar antes e depois de responder e durante o feedback, tesoura, ordem, fila de reforço, cronômetro (23:15 após 3 dias), página oculta sem pausa, reconciliação de 10 min de timers suspensos, duas abas, descarte com confirmação, conclusão normal de uma sessão retomada e ausência de dupla contagem no SRS.
+
+`tests/cronometro.py`: tempos medidos com espera real. Cobre 2 min com outra aba na frente (página oculta e timers congelados), 1 min de navegador minimizado (timers congelados), 30 s com outro aplicativo à frente, 90 s com a aba fechada, retomada, recarga da página e estabilidade da barra de rolagem.
