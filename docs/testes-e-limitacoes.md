@@ -12,18 +12,26 @@ python tests/funcional.py http://127.0.0.1:8765/index.html
 
 Para usar outro navegador Chromium, defina `BROWSER_PATH`.
 
-**O que verifica (42 itens)**
+**O que verifica (53 itens)**
 
 - **Home e navegação:** a home renderiza; a barra superior não tem navegação entre laboratórios; o cartão do Katsuyou na home aponta para `https://katsuyou-lab.netlify.app/` e abre em nova guia (`target="_blank"`, `rel="noopener"`); "Mini JLPT" não aparece em nenhuma tela.
 - **Sessões de 15, 30, 45 e 60 min:** montam, são jogadas até o fim com acertos, erros, "não sei" e "Chutei", e chegam ao resultado sem nenhuma atividade repetida por ID.
 - **Tipos de atividade:** múltipla escolha, ★, texto com lacunas, ordenação e preenchimento. Cada um é corrigido como acerto, erro e "não sei".
 - **Outros modos:** prática rápida de 5 e 10 min, revisão mista, pontos fracos e praticar ponto (ながら), lição e fonte. Todos completam sem duplicata.
 - **Ferramentas da questão:**
-  - Takoboto fica acima do cartão, à direita, e abre e fecha;
-  - a tesoura elimina, bloqueia e restaura uma alternativa;
+  - Takoboto no canto inferior direito do cartão, na linha de Responder;
+  - ao abrir: foco no campo, a busca cresce para a esquerda, o ícone e Responder não se movem e o cartão não muda de altura;
+  - `Enter` e GO abrem o Takoboto com `lang=por` em nova aba;
+  - `Esc` fecha primeiro a busca, sem abrir a saída;
+  - a tesoura fica à esquerda da alternativa, clicar nela não marca a alternativa, e ela elimina, bloqueia e restaura;
   - os botões ficam dentro do cartão;
   - o texto para o ChatGPT sai sem furigana nem markup.
-- **Modal de saída:** abre; `Esc` fecha sem sair; confirmar volta à home.
+- **Modal de saída:**
+  - abre; `Esc` fecha sem sair; confirmar volta à home;
+  - Sair começa selecionado, sem sombra nem contorno;
+  - as setas trocam a seleção, a cor muda e a largura não;
+  - `Enter` com Continuar mantém a sessão, e com Sair encerra.
+- **Ajustes:** não há opção de romaji.
 - **Filtros:** desligar uma fonte reduz o conteúdo e religá-la restaura.
 - **Dados:**
   - a migração preserva o histórico por ponto, não inventa histórico por atividade e é idempotente;
@@ -39,7 +47,7 @@ Para usar outro navegador Chromium, defina `BROWSER_PATH`.
 python tests/retomada.py http://127.0.0.1:8765/index.html
 ```
 
-32 verificações em navegador real, com perfil persistente num diretório temporário: fechar o navegador encerra o processo de verdade. Detalhes em [sessoes-interrompidas.md](sessoes-interrompidas.md).
+31 verificações em navegador real, com perfil persistente num diretório temporário: fechar o navegador encerra o processo de verdade. Detalhes em [sessoes-interrompidas.md](sessoes-interrompidas.md).
 
 ## Cronômetro (`tests/cronometro.py`)
 
@@ -71,7 +79,7 @@ Para o "antes", sirva a versão anterior (`git worktree add ../antes 31d2d44`) e
 
 ## Auditoria de furigana
 
-`tools/auditoria-furigana.py` renderiza cada atividade praticável em quatro estados (antes de responder, acerto, erro e "não sei") e todas as fichas de pontos, e lista os kanji sem furigana. Resultado atual: 23 ocorrências, todas em quatro nomes próprios de prova com leitura ambígua (ver [furigana.md](furigana.md)).
+`tools/auditoria-furigana.py` renderiza cada atividade praticável em quatro estados (antes de responder, acerto, erro e "não sei") e todas as fichas de pontos, e lista os kanji sem furigana. Resultado atual: 32 ocorrências, todas em quatro nomes próprios de prova com leitura ambígua (ver [furigana.md](furigana.md)).
 
 ## Build e deploy
 

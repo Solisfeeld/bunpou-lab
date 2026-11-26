@@ -44,16 +44,18 @@ A auditoria (`tools/auditoria-furigana.py`) renderiza cada atividade praticável
 | | Antes | Depois |
 |---|---|---|
 | Trechos distintos sem furigana | 65 | 4 |
-| Ocorrências | 2081 | 23 |
+| Ocorrências | 2081 | 32 |
 
-As 23 ocorrências restantes são nomes próprios de questões de prova. Ficam sem furigana porque a leitura não pode ser confirmada:
+As 32 ocorrências restantes são nomes próprios de questões de prova. Ficam sem furigana porque a leitura não pode ser confirmada:
 
 | Trecho | Ocorrências | Onde | Por quê |
 |---|---|---|---|
 | 東 | 8 | x535 | sobrenome: ひがし／あずま |
-| 花川駅 | 7 | x634 | topônimo fictício: はなかわ／はながわ |
-| 中田 | 4 | x636 | なかた／なかだ |
-| 中山町 | 4 | x654 | まち／ちょう |
+| 花川駅 (e 花川 na tradução) | 7 + 3 | x634 | topônimo fictício: はなかわ／はながわ |
+| 中田 | 7 | x636 | なかた／なかだ |
+| 中山町 | 7 | x654 | まち／ちょう |
+
+Eram 23 até 26/11/2026. O aumento vem do feedback novo: 中山町 aparece também na **frase montada** da ordenação ★ (+3), e as traduções de `x634` e `x636` mantêm 花川 e 中田 em kanji (+3 cada), em vez de escolher uma leitura romanizada. Pelo mesmo motivo, a tradução de `x654` diz "bairro de Nakayama" e a de `x535` mantém 東. Continuam os mesmos quatro nomes; nenhum kanji novo ficou sem leitura.
 
 Inventar a leitura seria pior do que não mostrar nenhuma.
 

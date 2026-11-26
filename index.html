@@ -40,6 +40,12 @@
   --shadow-lg:0 1px 0 rgba(38,34,30,.03), 0 18px 44px -26px rgba(38,34,30,.40);
   --focus-ring:0 0 0 3px color-mix(in srgb,var(--ai-2) 28%,transparent);
   --ease:cubic-bezier(.2,.7,.2,1);
+  /* Botões e seleção (nov/2026): ação principal em 墨 (sumi), seleção em
+     sakura suave, hover = o próprio fundo escurece. Ver design-system.md. */
+  --btn-pri:#38312F; --btn-pri-ink:#FFFDFA; --btn-pri-hover:#221D1C;
+  --btn-sec:var(--card); --btn-sec-hover:#EEE6DC; --btn-sec-line:var(--line-strong);
+  --btn-danger:#BF4A33; --btn-danger-hover:#9E3824; --btn-danger-ink:#FFFFFF;
+  --sel-bg:#F8E8EC; --sel-line:#C9748A; --sel-ink:#8E3A50;
 }
 html[data-theme="dark"]{
   --paper:#131419; --paper-2:#18191F; --card:#1C1D24; --card-2:#23242C;
@@ -58,6 +64,10 @@ html[data-theme="dark"]{
   --shadow-sm:0 1px 2px rgba(0,0,0,.3);
   --shadow:0 1px 0 rgba(0,0,0,.28), 0 10px 28px -16px rgba(0,0,0,.7);
   --shadow-lg:0 1px 0 rgba(0,0,0,.32), 0 22px 52px -26px rgba(0,0,0,.85);
+  --btn-pri:#ECE5DB; --btn-pri-ink:#18171C; --btn-pri-hover:#D2C8BB;
+  --btn-sec:var(--card); --btn-sec-hover:#2C2D37; --btn-sec-line:var(--line-strong);
+  --btn-danger:#EC7E67; --btn-danger-hover:#D2654F; --btn-danger-ink:#18171C;
+  --sel-bg:rgba(234,151,169,.15); --sel-line:#EA97A9; --sel-ink:#F4BFCB;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
@@ -257,7 +267,7 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
 .acct-btn .lbl.short{display:none;}
 /* conectado: o rótulo troca a cada salvamento (Pendente, Sincronizando,
    Sincronizado); a largura fixa evita que a barra se mexa junto */
-.acct-btn.acct-on{width:138px;max-width:none;justify-content:center;}   /* ponto + texto centrados: folgas iguais dos dois lados */
+.acct-btn.acct-on{justify-content:center;}   /* largura acompanha o rótulo, como no Katsuyou Lab */
 .acct-btn.warn{border-color:var(--gold);color:var(--gold);background:var(--gold-wash);}
 .acct-btn.attn{border-color:var(--shu);color:var(--shu);background:var(--shu-wash);}
 .acct-pop{
@@ -275,8 +285,9 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
   .acct-btn{max-width:none;padding:6px 11px;}
   .acct-btn .lbl.full{display:none;} .acct-btn .lbl.short{display:inline;}
   /* no celular o estado vem pelo ponto colorido; o texto fica no painel da conta */
-  .acct-btn.acct-on{width:36px;height:34px;padding:0;justify-content:center;}
-  .acct-btn.acct-on .lbl.full,.acct-btn.acct-on .lbl.short{display:none;}
+  /* durante a sessão o relógio divide a barra: no celular fica só o ponto */
+  .topbar.has-clock .acct-btn.acct-on{width:36px;height:36px;padding:0;justify-content:center;}
+  .topbar.has-clock .acct-btn.acct-on .lbl.full,.topbar.has-clock .acct-btn.acct-on .lbl.short{display:none;}
   .acct-pop{position:fixed;top:56px;left:12px;right:12px;width:auto;}
 }
 @media (max-width:430px){
@@ -896,13 +907,21 @@ html[data-theme="dark"] .btn-primary:hover{color:#121319;}
   font-size:14.5px;font-weight:700;line-height:1.3;text-align:center;border-radius:10px;}
 .btn-sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:8px;}
 .btn-lg{min-height:52px;padding:12px 22px;font-size:16px;border-radius:12px;}
-.btn:hover{border-color:var(--ai-2);color:var(--ai);}
-.btn-primary{background:var(--ai);border-color:var(--ai);color:var(--on-accent);}
-.btn-primary:hover{background:var(--ai-2);border-color:var(--ai-2);color:var(--on-accent);}
-.btn-shu,.btn-shu:hover{background:var(--shu);border-color:var(--shu);color:#fff;}
-.btn-shu:hover{filter:brightness(1.07);}
-html[data-theme="dark"] .btn-shu,html[data-theme="dark"] .btn-shu:hover{color:#121319;}
+/* hierarquia: principal (墨) · secundário · fantasma · destrutivo. O hover
+   ESCURECE o próprio fundo; nos diálogos, a seleção pelo teclado (.msel) usa
+   exatamente a mesma regra do hover. */
+.btn{background:var(--btn-sec);border-color:var(--btn-sec-line);color:var(--ink);}
+.btn:hover,.modal .btn.msel{background:var(--btn-sec-hover);border-color:var(--btn-sec-line);color:var(--ink);}
+.btn-primary{background:var(--btn-pri);border-color:var(--btn-pri);color:var(--btn-pri-ink);box-shadow:none;}
+.btn-primary:hover,.modal .btn-primary.msel{background:var(--btn-pri-hover);border-color:var(--btn-pri-hover);color:var(--btn-pri-ink);filter:none;}
+.btn-shu{background:var(--btn-danger);border-color:var(--btn-danger);color:var(--btn-danger-ink);}
+.btn-shu:hover,.modal .btn-shu.msel{background:var(--btn-danger-hover);border-color:var(--btn-danger-hover);color:var(--btn-danger-ink);filter:none;}
 .btn-ghost{background:transparent;}
+.btn-ghost:hover,.modal .btn-ghost.msel{background:var(--btn-sec-hover);}
+.btn:disabled:hover{background:var(--btn-sec);border-color:var(--btn-sec-line);}
+.btn-primary:disabled:hover{background:var(--btn-pri);border-color:var(--btn-pri);}
+.btn-shu:disabled:hover{background:var(--btn-danger);border-color:var(--btn-danger);}
+.btn-ghost:disabled:hover{background:transparent;}
 .btn:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--ai-2);}
 .btn:disabled{opacity:.45;cursor:not-allowed;}
 
@@ -965,23 +984,12 @@ html[data-theme="dark"] .btn-shu,html[data-theme="dark"] .btn-shu:hover{color:#1
   .iconbtn:not(.sq),.topbtn{width:36px;padding:0;}
 }
 
-/* Diálogo: o botão selecionado (teclado: abre em "confirmar"; setas/Tab
-   alternam) ACENDE — fundo mais intenso, contraste reforçado e um brilho
-   difuso do próprio botão. Sem anel, sem contorno externo, sem pulsar. O
-   outro botão fica levemente apagado, para não haver dúvida de qual recebe
-   o Enter. */
-.modal .btn,.modal .btn:focus,.modal .btn:focus-visible{outline:none;}
-.modal .btn:focus-visible{box-shadow:none;border-color:var(--line-strong);}
-.modal .btn-shu:focus-visible{border-color:var(--shu);}
-.modal .btn{transition:background .15s var(--ease),color .15s var(--ease),box-shadow .2s var(--ease),filter .15s var(--ease),opacity .15s var(--ease);}
-.modal .btn-shu.msel{background:#DE5638;border-color:#DE5638;color:#fff;
-  box-shadow:0 8px 22px -6px rgba(222,86,56,.72),0 0 16px -2px rgba(222,86,56,.45);}
-html[data-theme="dark"] .modal .btn-shu.msel{background:#FF8E70;border-color:#FF8E70;color:#121319;
-  box-shadow:0 8px 24px -6px rgba(255,142,112,.6),0 0 18px -2px rgba(255,142,112,.4);}
-.modal .btn-ghost.msel{background:color-mix(in srgb,var(--ai) 15%,var(--card));border-color:transparent;color:var(--ai);font-weight:800;
-  box-shadow:0 8px 20px -8px color-mix(in srgb,var(--ai) 55%,transparent),0 0 16px -4px color-mix(in srgb,var(--ai) 38%,transparent);}
-html[data-theme="dark"] .modal .btn-ghost.msel{background:color-mix(in srgb,var(--ai) 24%,var(--card));color:var(--ai-2);}
-.modal-act:has(.msel) .btn:not(.msel){opacity:.72;filter:saturate(.8);}
+/* Diálogo: Continuar = botão secundário (como Exportar progresso), Sair =
+   destrutivo (como Resetar progresso). O selecionado pelo teclado tem a
+   aparência do :hover (regras .msel acima) — sem anel, contorno, brilho ou
+   mudança de tamanho. O mouse sobre um botão também o seleciona, então nunca
+   há dois botões com cara de selecionado. */
+.modal .btn,.modal .btn:focus,.modal .btn:focus-visible{outline:none;box-shadow:none;}
 
 /* ---- tela de exercício: a composição do Bunpou Lab, usada pelos dois ----
    barra de sessão → cabeçalho da etapa → cartão (etiquetas, enunciado,
@@ -1011,6 +1019,19 @@ html[data-theme="dark"] .modal .btn-ghost.msel{background:color-mix(in srgb,var(
 .wrap{max-width:940px;margin:0 auto;padding:0 18px calc(90px + env(safe-area-inset-bottom));}
 @media (max-width:760px){ .qcard{padding:18px 16px;} .wrap{padding:0 14px calc(80px + env(safe-area-inset-bottom));} }
 
+/* seleção: tinta sakura com borda, igual nos dois apps (chips de escolha,
+   Tema, alternativa marcada, unidades e conjuntos dos Ajustes, Ajustes
+   ativo na barra). Hover de controles neutros: o fundo escurece. */
+.choice:hover,.iconbtn:hover,.topbtn:hover,.icon-btn:hover,.pvbtn:hover,.ubtn:hover{background:var(--btn-sec-hover);border-color:var(--btn-sec-line);color:var(--ink);}
+.choice[aria-pressed="true"],.iconbtn.on,.topbtn.on,.chip[aria-pressed="true"],.pvbtn.on,.ubtn.on{
+  background:var(--sel-bg);border-color:var(--sel-line);color:var(--sel-ink);box-shadow:inset 0 0 0 1px var(--sel-line);}
+.opt:not(:disabled):hover{background:var(--btn-sec-hover);border-color:var(--btn-sec-line);}
+/* corrigida, a cor do veredito (.right/.wrong) prevalece sobre a seleção */
+.opt.sel:not(.right):not(.wrong),.opt.sel:not(.right):not(.wrong):not(:disabled):hover{background:var(--sel-bg);border-color:var(--sel-line);box-shadow:inset 3px 0 0 var(--sel-line);}
+.opt.sel:not(.right):not(.wrong) .k{background:var(--sel-line);border-color:var(--sel-line);color:#fff;}
+html[data-theme="dark"] .opt.sel:not(.right):not(.wrong) .k{color:#18171C;}
+.pbar i{background:linear-gradient(90deg,var(--sakura-deep),var(--sakura));}
+
 /* campos */
 .numin{width:76px;min-height:38px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card-2);color:var(--ink);
   padding:6px 9px;text-align:center;font-weight:700;font-size:14px;}
@@ -1020,6 +1041,83 @@ html[data-theme="dark"] .modal .btn-ghost.msel{background:color-mix(in srgb,var(
   .card.pad{padding:17px 16px;}
   .choice-group,.btn-trio{grid-template-columns:1fr;}
 }
+
+/* ---- feedback resumido (nov/2026) ---- */
+.fb .fl-ans{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;}
+.fb .fl-ans .fl-t{flex-basis:100%;}
+.fb .fl-ans .jp{font-size:16px;}
+.fb .fl-sep{color:var(--ink-faint);}
+.fb .fl-t2{font-size:12px;font-weight:700;color:var(--ink-faint);}
+.fb .stfull{font-size:16px;line-height:2.1;}
+.fb mark.stk{background:color-mix(in srgb,var(--gold) 22%,transparent);color:inherit;border-radius:5px;padding:1px 4px;
+  box-shadow:inset 0 -2px 0 var(--gold);}
+.fb .czfull{font-size:15.5px;line-height:2.15;}
+.fb mark.czf{background:color-mix(in srgb,var(--midori) 16%,transparent);color:inherit;border-radius:5px;padding:1px 4px;}
+.fb mark.czf.bad{background:color-mix(in srgb,var(--shu) 16%,transparent);}
+.fb mark.czf .czn,.fb .czlist .czn{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-right:4px;border-radius:50%;
+  background:var(--card);border:1px solid var(--line-strong);font-size:10.5px;font-weight:800;color:var(--ink-soft);vertical-align:2px;line-height:1;}
+.fb .czlist{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px;}
+.fb .czlist li{line-height:1.75;}
+.fb .czlist .jp.good{color:var(--midori);font-weight:700;} .fb .czlist .jp.bad{color:var(--shu);font-weight:700;}
+/* quadro de formação */
+.ftab{width:100%;border-collapse:collapse;margin:4px 0 2px;font-size:13.5px;}
+.ftab th{text-align:left;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);
+  padding:4px 8px;border-bottom:1px solid var(--line-strong);}
+.ftab td{padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);vertical-align:top;line-height:1.85;}
+.ftab td:first-child{font-weight:700;color:var(--ink-soft);white-space:nowrap;}
+.ftab tr:last-child td{border-bottom:0;}
+.ftab .fk{color:var(--shu);font-weight:800;}
+html[data-theme="dark"] .ftab .fk{color:var(--sakura-deep);}
+.ftab-c{margin-top:4px;font-size:12.5px;color:var(--ink-faint);line-height:1.7;}
+@media (max-width:560px){
+  .ftab thead{display:none;}
+  .ftab,.ftab tbody,.ftab tr,.ftab td{display:block;width:100%;}
+  .ftab tr{padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);}
+  .ftab tr:last-child{border-bottom:0;}
+  .ftab td{border:0;padding:1px 0;}
+  .ftab td:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);}
+}
+/* explicação detalhada (opcional, recolhida) */
+.fb .fb-more{margin-top:10px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--line-strong) 70%,transparent);}
+.fb .fb-more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-faint);list-style:none;display:inline-flex;align-items:center;gap:6px;}
+.fb .fb-more summary::-webkit-details-marker{display:none;}
+.fb .fb-more summary::before{content:'▸';font-size:11px;transition:transform .15s var(--ease);}
+.fb .fb-more[open] summary::before{transform:rotate(90deg);}
+.fb .fb-more summary:hover{color:var(--ink-soft);}
+.fb .fb-more .fline:first-of-type{border-top:0;}
+
+/* ---- Takoboto no canto inferior direito do cartão (nov/2026) ---- */
+.sh-txt{max-width:none;}
+@media (max-width:720px){ .stagehead{padding-top:0;} }
+.qactions{flex-wrap:nowrap;justify-content:space-between;gap:10px;}
+.qa-main{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-width:0;}
+.qa-tako{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 1 auto;min-width:36px;}
+.qa-tako .tako-pop{position:static;width:0;height:36px;display:flex;gap:6px;align-items:center;overflow:hidden;
+  clip-path:none;opacity:0;visibility:hidden;transition:width .22s var(--ease),opacity .18s ease,visibility 0s linear .22s;}
+.qa-tako .tako-pop.open{width:min(300px,calc(100vw - 120px));opacity:1;visibility:visible;
+  transition:width .22s var(--ease),opacity .18s ease,visibility 0s;}
+.qa-tako .tako-pop input{height:36px;}
+.qa-tako .tako-pop .btn{height:36px;min-height:36px;}
+.qa-tako .tako-btn{flex:none;box-shadow:none;}
+@media (max-width:600px){
+  .qactions{flex-wrap:wrap;}
+  .qa-tako{flex:1 1 100%;}
+  .qa-tako .tako-pop.open{width:calc(100% - 42px);}
+}
+@media (prefers-reduced-motion:reduce){ .qa-tako .tako-pop,.qa-tako .tako-pop.open{transition:none;} }
+
+/* ---- tesourinha à esquerda da alternativa (nov/2026) ---- */
+.optw{display:flex;align-items:center;gap:8px;}
+.optw > .opt{flex:1 1 auto;min-width:0;}
+.optw.has-cut .opt{padding-right:15px;}
+.optw .cutb{position:static;transform:none;flex:none;width:34px;height:34px;}
+.cutb-sp{flex:none;width:34px;height:34px;}
+.cutb[aria-pressed="true"]{color:var(--shu);background:var(--shu-wash);}
+@media (max-width:420px){ .optw{gap:5px;} .optw .cutb,.cutb-sp{width:30px;} }
+
+/* ---- indicador de conta: o padrão do Katsuyou Lab (nov/2026) ---- */
+.acct-btn{gap:7px;padding:7px 14px;min-height:36px;border-radius:999px;}
+@media (max-width:640px){ .acct-btn{padding:7px 11px;} }
 </style>
 </head>
 <body>
@@ -1027,8 +1125,8 @@ html[data-theme="dark"] .modal .btn-ghost.msel{background:color-mix(in srgb,var(
 <div class="overlay" id="overlay"><div class="modal">
   <h3 id="mTitle"></h3><p id="mBody"></p>
   <div class="modal-act">
-    <button class="btn btn-ghost" onclick="closeModal()" id="mCancel">Cancelar</button>
-    <button class="btn btn-shu" id="mOk">Confirmar</button>
+    <button class="btn" onclick="closeModal()" id="mCancel" onmouseenter="if(_mKbd)modalSel('mCancel')">Cancelar</button>
+    <button class="btn btn-shu" id="mOk" onmouseenter="if(_mKbd)modalSel('mOk')">Confirmar</button>
   </div>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -1068,8 +1166,11 @@ const SOURCES = {
      Practice Workbook (2012) e provas reais (2013/07, 2025/07, 2025/12).
      O identificador interno continua 'provas' (sx, cfg.src, cfg.manual,
      progresso salvo), então nada gravado precisa migrar por causa do nome. */
-  provas: { id:'provas', name:'Workbook e provas JLPT', jp:'もんだいしゅう', kanji:'問',
-            sub:'JLPT N5 · Practice Workbook (2012) e provas anteriores', accent:'var(--murasaki)',
+  /* Nome visível (nov/2026): “Prática JLPT”. A proveniência real de cada
+     conjunto (prova e edição, ou o Practice Workbook) continua em `orig`, no
+     detalhe de origem da atividade e na página da fonte. */
+  provas: { id:'provas', name:'Prática JLPT', jp:'もんだいしゅう', kanji:'問',
+            sub:'Coleções de questões do JLPT N5 · a origem de cada questão fica no detalhe da atividade', accent:'var(--murasaki)',
             unitWord:'Conjunto', examSource:true },
   /* Sexta fonte, IRMÃ de Provas no comportamento (seleção por conjunto, `su`
      na atividade, liberação só das próprias atividades) e separada dela no
@@ -1083,7 +1184,7 @@ const SOURCES = {
 const SRC_ORDER = ['intro','basico','nnk','try','provas','bunpro'];
 /* Rótulo curto para os chips de proveniência mostrados na atividade. Os nomes
    completos dos Ajustes continuam sendo SOURCES[x].name e não mudam. */
-const SRC_SHORT={intro:'Intro Rikai',basico:'Básico Rikai',nnk:'NNK','try':'TRY',provas:'Workbook e provas',bunpro:'Ref. Bunpro'};
+const SRC_SHORT={intro:'Intro Rikai',basico:'Básico Rikai',nnk:'NNK','try':'TRY',provas:'Prática JLPT',bunpro:'Ref. Bunpro'};
 const SRC_PROVAS='provas';
 /* Fontes organizadas por CONJUNTO (provas, simulados): a atividade traz a
    própria unidade em `su`, os Ajustes usam caixas por conjunto e a fonte
@@ -1097,7 +1198,7 @@ const ORIGIN={intro :{label:'Intro Rikai',   name:'Introdutório Rikai (Marugoto
               basico:{label:'Básico Rikai',  name:'Básico 1 Rikai (Marugoto A2 りかい)'},
               nnk   :{label:'NNK',           name:'Nihongo no Kotsu'},
               'try' :{label:'TRY',           name:'TRY! N5'},
-              provas:{label:'Workbook e provas',name:'Workbook e provas JLPT N5'},
+              provas:{label:'Prática JLPT',name:'Prática JLPT (questões do JLPT N5)'},
               bunpro:{label:'Ref. Bunpro',   name:'Exercício autoral do Bunpou Lab com referência aos simulados N5 do Bunpro'},
               lab   :{label:'Bunpou Lab',    name:'Exercício escrito para o Bunpou Lab'}};
 
@@ -1113,15 +1214,15 @@ const UNITS = {
    “2017/07”, mas o gabarito (21/21) e as páginas conferem com o JLPT Official
    Practice Workbook de 2012 — por isso agora leva esse nome. */
 provas:[
- {n:1, jp:'2013年7月',     pt:'Prova JLPT N5 — julho de 2013',               tag:'Prova 2013/07',     kind:'g'},
- {n:2, jp:'Workbook 2012', pt:'JLPT Official Practice Workbook — N5 (2012)', tag:'Practice Workbook', kind:'g'},
- {n:3, jp:'2025年7月',     pt:'Prova JLPT N5 — julho de 2025',               tag:'Prova 2025/07',     kind:'g'},
- {n:4, jp:'2025年12月',    pt:'Prova JLPT N5 — dezembro de 2025',            tag:'Prova 2025/12',     kind:'g'},
- {n:5, jp:'2023年7月',     pt:'Prova JLPT N5 — julho de 2023',               tag:'Prova 2023/07',     kind:'g'},
- {n:6, jp:'2021年12月',    pt:'Prova JLPT N5 — dezembro de 2021',            tag:'Prova 2021/12',     kind:'g'},
+ {n:1, jp:'2013/07',   pt:'Prática JLPT · 2013/07',   tag:'Prática JLPT · 2013/07',   orig:'Prova JLPT N5 — julho de 2013',               kind:'g'},
+ {n:2, jp:'Coleção 1', pt:'Prática JLPT · Coleção 1', tag:'Prática JLPT · Coleção 1', orig:'JLPT Official Practice Workbook — N5 (2012)', kind:'g'},
+ {n:3, jp:'2025/07',   pt:'Prática JLPT · 2025/07',   tag:'Prática JLPT · 2025/07',   orig:'Prova JLPT N5 — julho de 2025',               kind:'g'},
+ {n:4, jp:'2025/12',   pt:'Prática JLPT · 2025/12',   tag:'Prática JLPT · 2025/12',   orig:'Prova JLPT N5 — dezembro de 2025',            kind:'g'},
+ {n:5, jp:'2023/07',   pt:'Prática JLPT · 2023/07',   tag:'Prática JLPT · 2023/07',   orig:'Prova JLPT N5 — julho de 2023',               kind:'g'},
+ {n:6, jp:'2021/12',   pt:'Prática JLPT · 2021/12',   tag:'Prática JLPT · 2021/12',   orig:'Prova JLPT N5 — dezembro de 2021',            kind:'g'},
  /* 2018: o PDF diz só “2018年新日语能力考试”; o mês não consta, e não se inventa. */
- {n:7, jp:'2018年',        pt:'Prova N5 — 2018 (edição não especificada)',    tag:'Prova 2018',        kind:'g'},
- {n:8, jp:'2024年7月',     pt:'Prova JLPT N5 — julho de 2024',               tag:'Prova 2024/07',     kind:'g'}
+ {n:7, jp:'2018',      pt:'Prática JLPT · 2018',      tag:'Prática JLPT · 2018',      orig:'Prova N5 — 2018 (edição não especificada)',   kind:'g'},
+ {n:8, jp:'2024/07',   pt:'Prática JLPT · 2024/07',   tag:'Prática JLPT · 2024/07',   orig:'Prova JLPT N5 — julho de 2024',               kind:'g'}
 ],
 /* Simulados do Bunpro: cada “unidade” é um simulado de REFERÊNCIA. `tag` é o
    rótulo curto da atividade; `name` vai no popover de origem e deixa claro que
@@ -9010,7 +9111,7 @@ function exOriginInfo(x){
     /* origem pelo CONJUNTO real (Practice Workbook 2012 ou a prova), com o
        número da questão; reaparições noutro conjunto vêm junto */
     const u=unitInfo(SRC_PROVAS,x.su);
-    if(u.tag) out.label=u.tag; if(u.pt) out.name=u.pt;
+    if(u.tag) out.label=u.tag; if(u.orig||u.pt) out.name=u.orig||u.pt;
     const alt=(x.alt||[]).map(a=>'também em '+(unitInfo(SRC_PROVAS,a.su).tag||a.exam)+' · '+a.qno);
     out.loc=[x.qno].concat(alt).filter(Boolean).join(' · ');
     return out;
@@ -10000,7 +10101,7 @@ function savedRunCard(){
       <div class="resume-txt">
         <h3 id="resume-t">Continuar sessão anterior</h3>
         <p><b>${esc(m.label)}</b>${m.etapa?` · etapa ${esc(m.etapa)}`:''}</p>
-        <p class="resume-meta"><span>${m.feitas} de ${m.total} atividades</span>
+        <p class="resume-meta"><span>${m.feitas} de ${m.total} atividades · ${Math.max(0,m.total-m.feitas)} restantes</span>
           <span>${m.tempo} de sessão${m.plan?` · plano de ${m.plan} min`:''}</span>
           <span>salva ${quando}</span></p>
       </div>
@@ -10442,17 +10543,17 @@ function renderHome(){
 /* Textos próprios de cada fonte por conjunto. Bunpro: o conteúdo é autoral e
    a página diz isso antes de qualquer botão. */
 const SET_COPY={
-  provas:{intro:`Questões de gramática dos conjuntos marcados — o Practice
-      Workbook e as provas JLPT anteriores. Elas podem aparecer <b>mesmo que a estrutura ainda não
+  provas:{intro:`Questões de gramática dos conjuntos de Prática JLPT marcados. A origem
+      exata de cada questão aparece no detalhe da atividade. Elas podem aparecer <b>mesmo que a estrutura ainda não
       tenha sido liberada</b> pelas outras fontes. A liberação vale só para essas questões — os
       exercícios gerais de Introdutório, Básico, Nihongo no Kotsu e TRY! continuam obedecendo aos
       próprios limites.`,
     btn:'Praticar questões dos conjuntos liberados',unit:'conjuntos',item:['questão','questões'],
-    cfg:`Cada conjunto — o Practice Workbook ou uma prova — é um recorte independente.
+    cfg:`Cada conjunto de Prática JLPT é um recorte independente.
             As questões dos conjuntos marcados podem aparecer mesmo que a estrutura ainda não
             tenha sido liberada pelas outras fontes. Isso vale só para essas questões — os
             exercícios gerais de Rikai, Nihongo no Kotsu e TRY! seguem os limites de cada fonte.`,
-    label:'Workbook e provas JLPT',cfgTitle:'Conjuntos incluídos'},
+    label:'Prática JLPT',cfgTitle:'Conjuntos incluídos'},
   bunpro:{intro:`Exercícios <b>escritos para o Bunpou Lab</b> a partir das estruturas de gramática
       cobradas nos cinco simulados N5 do Bunpro (もんだい1 a 3). Não são questões do Bunpro nem provas
       oficiais do JLPT: frases, alternativas e explicações são próprias. Como nas provas, os
@@ -11144,7 +11245,10 @@ function cutBtn(k,nome){
 }
 function optWrap(k,nome,btn){
   const vivo=!V.graded, on=vivo&&cutOn(k);
-  return `<div class="optw${vivo?' has-cut':''}${on?' cut':''}">${btn}${vivo?cutBtn(k,nome):''}</div>`;
+  /* Como no Qconcursos: a tesoura vem ANTES da alternativa, como controle
+     independente. Depois da correção fica um espaço do mesmo tamanho, para
+     as alternativas não mudarem de lugar. */
+  return `<div class="optw${vivo?' has-cut':''}${on?' cut':''}">${vivo?cutBtn(k,nome):'<span class="cutb-sp" aria-hidden="true"></span>'}${btn}</div>`;
 }
 function toggleCut(ev,k){
   ev.preventDefault(); ev.stopPropagation();
@@ -11258,18 +11362,21 @@ function renderRun(){
   /* Takoboto: botão fixo à direita do cabeçalho da etapa; a busca, à esquerda
      dele, abre da direita para a esquerda. O botão vem antes no DOM para que
      Tab siga ícone → campo → GO. */
-  const takoTool=`<div class="sh-tool">
+  /* Takoboto: no canto inferior DIREITO do cartão, na linha das ações. A
+     busca vem ANTES do ícone no DOM e cresce para a esquerda; o ícone fica
+     parado à direita. Tab segue ações → campo → GO → ícone. */
+  const takoTool=`<div class="qa-tako">
+      <div class="tako-pop${takoOpen()?' open':''}" id="takobox" role="search">
+        <input id="takoq" type="search" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="Buscar palavra" aria-label="Palavra para buscar no Takoboto" tabindex="${takoOpen()?0:-1}"
+          value="${esc(takoOpen()?V.tako.q:'')}" oninput="if(V.tako)V.tako.q=this.value" onkeydown="takoKey(event)">
+        <button type="button" class="btn btn-primary" tabindex="${takoOpen()?0:-1}" onclick="takoGo()">GO</button></div>
       <button type="button" class="tako-btn" onclick="toggleTako(event)" aria-expanded="${takoOpen()}" aria-controls="takobox"
-        title="Pesquisar palavra no Takoboto" aria-label="Pesquisar palavra no Takoboto">${TAKO_ICON}</button></div>
-    <div class="tako-pop${takoOpen()?' open':''}" id="takobox" role="search">
-      <input id="takoq" type="search" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false"
-        placeholder="Buscar palavra" aria-label="Palavra para buscar no Takoboto"
-        value="${esc(takoOpen()?V.tako.q:'')}" oninput="if(V.tako)V.tako.q=this.value" onkeydown="takoKey(event)">
-      <button type="button" class="btn btn-primary" onclick="takoGo()">GO</button></div>`;
-  return `<div class="wrap"><div style="padding:20px 0 0">${sessBar(takoTool)}
+        title="Pesquisar palavra no Takoboto" aria-label="Pesquisar palavra no Takoboto">${TAKO_ICON}</button></div>`;
+  return `<div class="wrap"><div style="padding:20px 0 0">${sessBar('')}
     <div class="qcard">
-      <!-- Cabeçalho do cartão: etiquetas à esquerda. O Takoboto fica fora do
-           cartão, à direita do cabeçalho da etapa (sessBar). -->
+      <!-- Cabeçalho do cartão: etiquetas à esquerda. O Takoboto fica no
+           canto inferior direito do cartão, na linha das ações (takoTool). -->
       <div class="qtop">
         <div class="qtags">
           <span class="chip skill">${({rec:'reconhecer',dif:'diferenciar',man:'manipular',pro:'produzir',rcl:'recuperar',mix:'gramática em discurso'})[x.s]||x.s}</span>
@@ -11290,19 +11397,19 @@ function renderRun(){
       ${gl}
       ${body}
       ${V.graded?feedbackHtml(x,g):''}
-      ${V.graded?`<div class="qactions">
+      ${V.graded?`<div class="qactions"><div class="qa-main">
         <button class="btn btn-primary" id="ctaNext" onclick="next()">${V.graded.next==='results'?'Ver resultado':'Continuar'}</button>
         ${canGuess(x)?`<button class="btn btn-ghost" onclick="markGuess()"
            title="Acertei, mas não tinha certeza — ver a explicação">Chutei</button>`:''}
-      </div>
+      </div>${takoTool}</div>
       ${V.chatFallback&&V.chatFallback.i===V.i?`<div class="chat-fallback">
         <div class="muted">Não foi possível copiar automaticamente. Selecione o texto abaixo, copie e cole no
           <a href="${CHAT_URL}" target="_blank" rel="noopener">ChatGPT</a>.</div>
         <textarea readonly onfocus="this.select()">${esc(V.chatFallback.txt)}</textarea></div>`:''}`:`
-      <div class="qactions">
+      <div class="qactions"><div class="qa-main">
         <button class="btn btn-primary" onclick="submit()">Responder</button>
         <button class="btn btn-ghost" onclick="dontKnow()">Não sei</button>
-      </div>`}
+      </div>${takoTool}</div>`}
     </div>
     <!-- Sem btn-sm: era o único controle da tela de prática com a variante
          reduzida (padding 6/12 · 14px→12.5px · raio 8), o que o fazia parecer
@@ -11777,81 +11884,756 @@ const CHAT_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
 /* O botão entra logo na abertura do quadro .fb e fica, pelo CSS, no canto
    superior direito; vale para todos os ramos de feedbackBody (acerto
    compacto, erro, “Não sei”, chute e cloze). */
+/* ===================================================================
+   FEEDBACK RESUMIDO (nov/2026) — dados por atividade
+   tr = tradução natural da frase completa (ou do texto, no cloze; nas
+        questões "qual está ERRADA", da forma corrigida);
+   rl = regra essencial em uma ou duas frases.
+   Revisados à mão para todas as 521 atividades praticáveis. O conteúdo
+   antigo (ponto-chave, regra do ponto, exemplo extra, contraste) continua
+   disponível em "Ver explicação detalhada".
+   =================================================================== */
+const FBX={
+"x0":{"tr": "Toda manhã, tomo café numa cafeteria.", "rl": "のみます é uma ação, e a cafeteria é o lugar onde ela acontece → で."},
+"x1":{"tr": "O professor está na sala de aula.", "rl": "います indica existência/permanência: o lugar leva に."},
+"x4":{"tr": "Trabalho num banco.", "rl": "はたらきます é ação: o local de trabalho leva で."},
+"x5":{"tr": "Eu moro em Tóquio.", "rl": "すんでいます indica permanência/residência → に."},
+"x6":{"tr": "Esperei meu amigo na estação.", "rl": "まちます é ação: o lugar onde se espera leva で."},
+"x12":{"tr": "Toda noite, leio um livro.", "rl": "よみます é transitivo: o que se lê leva を."},
+"x13":{"tr": "Eu sei falar japonês.", "rl": "できます é intransitivo e pede が."},
+"x14":{"tr": "Eu gosto do verão.", "rl": "すきです pede が para aquilo de que se gosta."},
+"x17":{"tr": "Eu sou o Mike.", "rl": "は marca o tópico: “quanto a mim, sou o Mike”."},
+"x18":{"tr": "Há um ar-condicionado no quarto.", "rl": "に marca o lugar onde algo existe e が marca a coisa que existe."},
+"x19":{"tr": "Gosto do verão, mas do inverno não gosto.", "rl": "は põe なつ e ふゆ em contraste: gosto do verão, mas não do inverno."},
+"x20":{"tr": "Há crianças no parque.", "rl": "こども é ser vivo → います."},
+"x21":{"tr": "Há uma bolsa em cima da mesa.", "rl": "かばん é objeto → あります."},
+"x22":{"tr": "Há um cachorro no quintal.", "rl": "いぬ é animal → います."},
+"x25":{"tr": "A: Onde fica o correio? B: O correio fica ao lado do banco.", "rl": "O objeto já conhecido vira tópico (は) e o lugar leva に."},
+"x29":{"tr": "Acordo às 7 horas.", "rl": "Horas exatas levam に."},
+"x30":{"tr": "Vou amanhã.", "rl": "あした é tempo relativo: não leva に."},
+"x32":{"tr": "Vejo um filme no domingo.", "rl": "Dias da semana levam に."},
+"x35":{"tr": "Vou de trem até a empresa.", "rl": "Meio de transporte leva で."},
+"x37":{"tr": "Desço do trem na próxima estação.", "rl": "O lugar da ação leva で; おります pede を para o veículo."},
+"x39":{"tr": "Está barato, então vou comprar.", "rl": "から fecha a oração de motivo: やすいですから、かいます。"},
+"x42":{"tr": "Vou à montanha ver a paisagem noturna.", "rl": "Com いきます o local é destino (に) e a finalidade também usa に."},
+"x45":{"tr": "Não quer almoçar comigo?", "rl": "ませんか é o convite inicial, que dá liberdade de recusa."},
+"x46":{"tr": "Então, vamos.", "rl": "ましょう confirma uma ação já combinada: “vamos”."},
+"x47":{"tr": "Quer que eu carregue suas sacolas?", "rl": "ましょうか oferece ajuda: “quer que eu carregue?”."},
+"x49":{"tr": "Quero ir ao Japão algum dia.", "rl": "いきます → いき ＋ たいです."},
+"x50":{"tr": "Quero um computador novo.", "rl": "Querer ter uma coisa: 〜が ほしいです."},
+"x53":{"tr": "Ontem fez muito frio.", "rl": "I-adjetivo faz passado em 〜かったです."},
+"x54":{"tr": "O tufão de ontem foi terrível.", "rl": "NA-adjetivo faz passado com でした."},
+"x58":{"tr": "Ontem não fui a lugar nenhum.", "rl": "No N5, どこにも aparece com verbo negativo: どこにも いきませんでした = não fui a lugar nenhum."},
+"x59":{"tr": "Ganhei chocolate do meu irmão mais velho.", "rl": "Quem recebe é o tópico → もらいます; quem deu leva に (ou から)."},
+"x60":{"tr": "Meu irmão mais velho me deu chocolate.", "rl": "Quando quem recebe é わたし e o tópico é o doador, usa-se くれます."},
+"x61":{"tr": "Me dá este, por favor.", "rl": "Pedir um objeto: 〜を ください."},
+"x62":{"tr": "Espere um pouco, por favor.", "rl": "Pedido de ação: forma て ＋ ください. まちます → まって."},
+"x64":{"tr": "Este livro é caro.", "rl": "Diante de substantivo usa-se この."},
+"x65":{"tr": "Quanto custa isto?", "rl": "Sem substantivo depois, usa-se これ."},
+"x68":{"tr": "Este quarto não é limpo.", "rl": "きれい é NA-adjetivo: nega em じゃないです."},
+"x70":{"tr": "A: Para o piquenique, o que é melhor: sexta ou sábado? B: Prefiro sábado.", "rl": "Numa escolha (どちらが いいですか), a opção escolhida leva が: どようびが いいです."},
+"x71":{"tr": "O filme foi interessante.", "rl": "Para reagir a algo pontual o material recomenda おもしろかったです／よかったです, não すきでした."},
+"x74":{"tr": "Há três alunos na sala de aula.", "rl": "Pessoas contam-se com 〜にん."},
+"x76":{"tr": "Eu moro em Tóquio.", "rl": "Para dizer onde se mora, usa-se すんでいます (forma ています de すむ)."},
+"x77":{"tr": "Agora está nevando.", "rl": "いま ＋ ação em andamento → 〜ています."},
+"x78":{"tr": "A porta está aberta.", "rl": "Verbos de mudança instantânea dão estado, não ação em curso."},
+"x79":{"tr": "Há muitas cerejeiras floridas no parque.", "rl": "さいています descreve o estado: “está florido”."},
+"x81":{"tr": "Há kanji escritos na carta.", "rl": "かいてあります: alguém escreveu o kanji e ele continua ali na carta. Repare no が de かんじが: neste padrão, aquilo cujo estado se descreve normalmente aparece com が."},
+"x82":{"tr": "Quando eu era criança, via muito anime japonês.", "rl": "Substantivo ＋ の ＋ とき."},
+"x83":{"tr": "Quando tenho tempo livre, cozinho.", "rl": "NA-adjetivo ＋ な ＋ とき."},
+"x84":{"tr": "Quando eu era jovem, viajava muito.", "rl": "わかい é I-adjetivo e liga-se direto a とき: わかい とき. Não entra の nem な."},
+"x86":{"tr": "Meu hobby é ouvir música clássica.", "rl": "Para o verbo funcionar como substantivo: forma る ＋ こと."},
+"x87":{"tr": "Falar chinês é interessante.", "rl": "Vる ＋ の transforma o verbo em substantivo, que então recebe が."},
+"x90":{"tr": "Lá por março, vai esquentando aos poucos.", "rl": "I-adjetivo ＋ く ＋ なります."},
+"x91":{"tr": "O parque fica bonito.", "rl": "NA-adjetivo ＋ に ＋ なります."},
+"x93":{"tr": "Deixei o quarto claro.", "rl": "Com を, o verbo é します: へやを あかるく しました."},
+"x94":{"tr": "O quarto ficou claro.", "rl": "Mudança espontânea: へやが あかるく なりました."},
+"x96":{"tr": "Esta loja é barata e prática.", "rl": "I-adjetivo ＋ くて liga duas qualidades da mesma direção."},
+"x97":{"tr": "Esta região é movimentada e interessante.", "rl": "NA-adjetivo ＋ で liga qualidades da mesma direção."},
+"x98":{"tr": "Este parque de diversões é divertido, mas é caro.", "rl": "けど liga orações de sentido contrário dentro da mesma frase."},
+"x100":{"tr": "Este hotel é antigo, mas é limpo.", "rl": "が tem o mesmo sentido de けど, porém é mais formal e adequado à escrita."},
+"x102":{"tr": "Por aqui há prédios altos, hotéis etc.", "rl": "や cita alguns exemplos, deixando implícito que há outros."},
+"x103":{"tr": "Tomo o café da manhã e vou à escola.", "rl": "A forma て encadeia ações; só o último verbo leva ます."},
+"x105":{"tr": "Depois de ler o livro, dormi.", "rl": "〜てから marca que a segunda ação só acontece depois de concluída a primeira."},
+"x106":{"tr": "A: É à esquerda na segunda esquina, certo? B: Não, não é à esquerda, é à direita.", "rl": "No meio da frase, a negativa de substantivo vira じゃなくて."},
+"x107":{"tr": "Vou me atrasar por causa do congestionamento.", "rl": "Causa expressa por substantivo leva で."},
+"x108":{"tr": "Vou me atrasar porque me perdi no caminho.", "rl": "Causa expressa por verbo usa a forma て."},
+"x109":{"tr": "Como gosto desta roupa, vou comprá-la.", "rl": "Antes de ので, o adjetivo な afirmativo leva な: すき → すきなので."},
+"x110":{"tr": "Não está apimentado, por isso está gostoso.", "rl": "A negativa de I-adjetivo termina em ない, que vira くなくて para ligar."},
+"x111":{"tr": "A: Já foi ver as cerejeiras? B: Não, ainda não.", "rl": "A resposta natural é いいえ、まだです。"},
+"x112":{"tr": "A Maria ainda não chegou.", "rl": "まだ pede 〜ていません."},
+"x113":{"tr": "Antes de dormir, tomo banho de ofurô.", "rl": "O verbo antes de まえに fica na forma る (dicionário)."},
+"x114":{"tr": "Depois de tomar o café da manhã, vou à escola.", "rl": "あとで vem depois da forma た."},
+"x115":{"tr": "Antes de dormir, tomo o remédio. / Depois de comer, dou um passeio.", "rl": "まえに → forma る; あとで → forma た. São opostos."},
+"x118":{"tr": "Poderia me ensinar o significado desta palavra?", "rl": "〜て くださいませんか é mais polido e adequado a quem não se conhece bem."},
+"x119":{"tr": "Posso pegar a caneta emprestada?", "rl": "〜ても いいですか pede permissão."},
+"x120":{"tr": "Não é permitido fumar aqui.", "rl": "〜ては いけません expressa proibição."},
+"x121":{"tr": "Não se esforce demais, viu?", "rl": "〜ないで ください pede que não se faça algo."},
+"x123":{"tr": "A: Posso usar este fax? B: Desculpe, agora é que… (fica difícil).", "rl": "すみません、ちょっと… é a recusa educada padrão do material."},
+"x124":{"tr": "Já fui ao exterior.", "rl": "Vた ＋ ことが あります expressa experiência."},
+"x125":{"tr": "Ontem fui ao Japão.", "rl": "Com data específica usa-se o passado simples 〜ました."},
+"x126":{"tr": "Este quarto é frio demais.", "rl": "I-adjetivo retira o い: さむすぎます."},
+"x129":{"tr": "Pela saúde, faço coisas como ioga e corrida.", "rl": "〜たり、〜たり します lista exemplos sem ordem."},
+"x130":{"tr": "Tomei o café da manhã e fui à escola.", "rl": "A forma て marca sequência real; たり seria apenas exemplos."},
+"x132":{"tr": "As pessoas que tomam café da manhã são 20.", "rl": "Dentro da qualificação usa-se a forma simples: たべる ひと."},
+"x133":{"tr": "As mulheres que não bebem álcool são 16.", "rl": "Na negativa da qualificação usa-se a forma ない, não ません."},
+"x136":{"tr": "A: Aquele quadro é bonito, né? B: Sim, é que ele é muito famoso.", "rl": "〜んです apresenta uma explicação ou informação de contexto. Adjetivo な + な + んです: ゆうめいなんです."},
+"x137":{"tr": "A: O que houve? B: É que estou com dor de barriga.", "rl": "〜んです dá a explicação pedida por どうしたんですか. Adjetivo い entra direto: いたいんです."},
+"x139":{"tr": "Acho que o Tanaka gosta de comida mexicana.", "rl": "Antes de と おもいます vem a forma simples; adjetivo な afirmativo leva だ: すきだと おもいます."},
+"x141":{"tr": "O Tanaka disse que amanhã vai faltar ao trabalho.", "rl": "〜と 言っていました relata a fala de outra pessoa."},
+"x142":{"tr": "Faço aulas de flamenco uma vez por semana.", "rl": "しゅうに １かい: o período vem primeiro e leva に."},
+"x143":{"tr": "Vou tentar conversar em japonês com um japonês.", "rl": "〜て みます indica tentativa/experiência."},
+"x144":{"tr": "Eu fiz sushi e trouxe.", "rl": "Trazer até onde se está: 〜てきます."},
+"x145":{"tr": "A: Que dia é bom para a festa? B: Qualquer dia está bom.", "rl": "Interrogativo ＋ でも = “qualquer”."},
+"x146":{"tr": "Não faço nada pela saúde.", "rl": "なにも ＋ negativa = “nada”."},
+"x148":{"tr": "Esse sushi parece gostoso, né?", "rl": "おいしい → おいしそうです (julgamento pela aparência)."},
+"x149":{"tr": "Essa faca parece prática, né?", "rl": "Diante de substantivo, そうです vira そうな."},
+"x150":{"tr": "A: O jantar de sexta, que tal às 8? B: Desculpe, às 8 fica difícil… Pode ser às 9?", "rl": "〜でも いいですか propõe uma alternativa aceitável."},
+"x152":{"tr": "No espanhol, as palavras são fáceis.", "rl": "O aspecto avaliado leva が."},
+"x153":{"tr": "Não sei como se lê este kanji.", "rl": "よみます → よみ ＋ かた = よみかた."},
+"x155":{"tr": "Antes de dormir, é bom tomar leite.", "rl": "Vる ＋ と いいですよ dá conselho de forma sutil."},
+"x156":{"tr": "A: Você é estudante, né? B: Sim, sou.", "rl": "Ao confirmar um fato sobre si mesmo responde-se はい、そうです — sem ね."},
+"x157":{"tr": "Vou à escola sem tomar café da manhã.", "rl": "V〜ないで ＋ V indica fazer B sem fazer A."},
+"x158":{"tr": "Saí sem levar guarda-chuva.", "rl": "ないで indica o modo — saiu sem levar. なくて apresentaria o fato como causa."},
+"x159":{"tr": "Trabalhei tomando café.", "rl": "ながら liga-se à raiz de ます: のみます → のみ ＋ ながら."},
+"x161":{"tr": "Este livro é mais caro do que aquele.", "rl": "より marca a referência da comparação (あの ほん); の ほうが marca o lado que tem mais da qualidade."},
+"x163":{"tr": "Das bebidas, a de que mais gosto é chá.", "rl": "〜の なかで delimita o grupo."},
+"x164":{"tr": "O que você prefere: chá ou suco?", "rl": "Para duas opções usa-se どちら (informal どっち). どれ seria para três ou mais."},
+"x165":{"tr": "Tenho que fazer compras.", "rl": "〜なくちゃ いけない = ter que (registro casual). Negativa sem い + くちゃ: しない → しなくちゃ."},
+"x166":{"tr": "Amanhã provavelmente vai chover.", "rl": "でしょう apresenta o fato como provável."},
+"x167":{"tr": "Sei falar em inglês.", "rl": "Vる ＋ ことが できます."},
+"x168":{"tr": "Eu sei japonês.", "rl": "Substantivo → N ＋ が できます. Ação → V forma る ＋ ことが できます."},
+"x169":{"tr": "Amanhã pretendo ir ver um filme com um amigo.", "rl": "み ＋ に いく (finalidade) e いく ＋ つもりです (intenção decidida)."},
+"x170":{"tr": "Este livro é caro, então não vou comprar.", "rl": "I-adjetivo ＋ ので, sem な nem だ."},
+"x172":{"tr": "Vou por volta das 3 horas.", "rl": "ごろ marca momento aproximado."},
+"x173":{"tr": "Estudei cerca de 3 horas.", "rl": "ぐらい marca quantidade/duração aproximada."},
+"x174":{"tr": "A janela foi fechada (e continua fechada).", "rl": "しめてあります: alguém fechou a janela de propósito e ela continua fechada. O foco está no estado deixado, não em quem fez."},
+"x175":{"tr": "A porta está aberta.", "rl": "あいています: a porta está aberta. Descreve o estado e mais nada — não diz que alguém a abriu de propósito."},
+"x178":{"tr": "É melhor voltar logo.", "rl": "Vた ＋ ほうが いい, mesmo referindo-se ao futuro."},
+"x180":{"tr": "A: O que você fez no fim de semana? B: Vi um filme em casa.", "rl": "みました é ação: o lugar leva で."},
+"x181":{"tr": "Naquela loja há bolos gostosos.", "rl": "Existência num lugar pede に."},
+"x183":{"tr": "Estudo japonês todos os dias.", "rl": "べんきょうします é transitivo: を."},
+"x184":{"tr": "Escreva aqui, por favor.", "rl": "Pedido de ação: forma て ＋ ください."},
+"x185":{"tr": "Água, por favor.", "rl": "Objeto pedido: 〜を ください."},
+"x186":{"tr": "Quer que eu ajude?", "rl": "ましょうか oferece ajuda."},
+"x187":{"tr": "Quero descansar um pouco.", "rl": "Querer FAZER algo: raiz da forma ます ＋ たいです (やすみます → やすみたい). ほしい se liga a substantivo, não a verbo."},
+"x188":{"tr": "Na semana passada, fez calor em São Paulo.", "rl": "I-adjetivo → 〜かったです."},
+"x189":{"tr": "Um amigo me deu um livro.", "rl": "Quem dá é outra pessoa e quem recebe sou eu → くれました."},
+"x190":{"tr": "Meu hobby é tirar fotos.", "rl": "しゅみは 〜ことです é o padrão apresentado no material."},
+"x191":{"tr": "Há uma mesa e uma cadeira.", "rl": "と indica lista completa; や deixaria implícito que há outras coisas."},
+"x192":{"tr": "É aquele prédio.", "rl": "Diante de substantivo: あの."},
+"x193":{"tr": "Este quarto não é silencioso.", "rl": "NA-adjetivo → じゃないです."},
+"x194":{"tr": "Desci do trem na estação.", "rl": "おります pede を."},
+"x195":{"tr": "A: Você almoçou? B: Sim, já almocei.", "rl": "もう indica que a ação já foi concluída."},
+"x196":{"tr": "Pode comer o bolo.", "rl": "〜ても いいです concede permissão."},
+"x197":{"tr": "A Rika está em pé na frente do parque.", "rl": "たっています descreve o estado de estar em pé."},
+"x198":{"tr": "Atrasei por causa de um acidente de ônibus.", "rl": "Substantivo ＋ で marca causa."},
+"x199":{"tr": "Consigo ir fazer compras sozinho.", "rl": "Substantivo → N ＋ が できます. Ação → V forma る ＋ ことが できます."},
+"x200":{"tr": "Acho que, para a comemoração, uma festa é uma boa ideia.", "rl": "と おもいます expressa opinião própria."},
+"x201":{"tr": "Gosto de qualquer fruta.", "rl": "なんでも = qualquer um (afirmativa)."},
+"x202":{"tr": "Eu não sou estudante.", "rl": "Substantivo ＋ じゃないです."},
+"x206":{"tr": "Você é estudante?", "rl": "か no final transforma a frase em pergunta, sem mudar a ordem das palavras."},
+"x212":{"tr": "Amanhã vou encontrar um amigo.", "rl": "A forma ます cobre presente e futuro; あした dá o tempo."},
+"x214":{"tr": "Esta é a minha bolsa.", "rl": "Posse: わたしの かばん."},
+"x217":{"tr": "Acordo às 7 e meia.", "rl": "はん = meia hora: ７じはん."},
+"x218":{"tr": "8 da manhã = 8h / 8 da noite = 20h.", "rl": "ごご = período da tarde/noite (PM), antes da hora."},
+"x220":{"tr": "Amanhã vou à escola.", "rl": "Destino de movimento leva に (ou へ)."},
+"x223":{"tr": "Como a marmita no parque.", "rl": "たべます é uma ação feita no local → で."},
+"x224":{"tr": "Quanto custa isto?", "rl": "いくら pergunta preço; いくつ perguntaria quantidade."},
+"x226":{"tr": "Que tipo de música você gosta?", "rl": "どんな pergunta o tipo; どの escolheria dentro de um conjunto já conhecido."},
+"x228":{"tr": "Não gosto muito de montanha.", "rl": "あまり ＋ negativa = “não muito”."},
+"x230":{"tr": "Vejo filmes com frequência.", "rl": "よく = com frequência. いつも seria sempre; ときどき, às vezes."},
+"x232":{"tr": "Vou de trem até a empresa.", "rl": "まで marca o ponto final; で marca o meio de transporte."},
+"x234":{"tr": "Este hotel é antigo, mas é limpo.", "rl": "が é a conjunção adversativa formal, adequada à escrita."},
+"x238":{"tr": "Depois do café da manhã, trabalho.", "rl": "あとで indica posterioridade; まえに seria antes."},
+"x240":{"tr": "Com licença, é que eu queria comprar água…", "rl": "〜たいんですが… manifesta o desejo sem impor, deixando a frase em aberto."},
+"x243":{"tr": "Tomei o café da manhã. Depois, fui à escola.", "rl": "それから = “e depois”, encadeando as duas frases."},
+"x244":{"tr": "Foi longo. Mas foi maravilhoso.", "rl": "でも abre uma nova frase com sentido contrário."},
+"x314":{"tr": "Em Osaka está nublado desde a manhã, viu.", "rl": "よ acrescenta informação que o ouvinte ainda não tem."},
+"x320":{"tr": "O Tanaka também vem.", "rl": "も acrescenta: “o sr. Tanaka também”."},
+"x322":{"tr": "Ontem vi um filme.", "rl": "きのう fixa o passado; como o filme foi visto, entra o afirmativo みました. Não ter visto seria みませんでした."},
+"x324":{"tr": "Faz 10 anos que entrei nesta empresa.", "rl": "なります pede に também com períodos."},
+"x326":{"tr": "Não coma doces demais, por favor.", "rl": "たべすぎます → たべすぎない → たべすぎないで ください."},
+"x329":{"tr": "Eu sou brasileiro.", "rl": "Substantivo e adjetivo fecham com です; verbos fecham com ます."},
+"x330":{"tr": "Há três livros em cima da mesa.", "rl": "A quantidade vem sem partícula, logo antes do verbo."},
+"x332":{"tr": "A: De qual estação você gosta? B: Do verão é de que mais gosto.", "rl": "いちばん marca o superlativo: “o que mais gosto”."},
+"x334":{"tr": "A: Onde fica a estação? B: A estação fica em frente àquele prédio.", "rl": "Existência/localização pede に."},
+"x335":{"tr": "Há três quartos.", "rl": "Objetos genéricos usam 〜つ: みっつ."},
+"x336":{"tr": "A: Hoje à noite eu cozinho. O que você quer no jantar? B: Curry.", "rl": "Na pergunta de escolha (なにが いいですか), a opção escolhida leva が: カレーが いいです."},
+"x338":{"tr": "Quantas maçãs há?", "rl": "いくつ pergunta quantidade; いくら perguntaria preço."},
+"x339":{"tr": "A: Que tipo de coisa você vai dar? B: Vou dar algo para enfeitar o quarto.", "rl": "どんな pergunta o tipo."},
+"x340":{"tr": "Eu gosto de silêncio.", "rl": "NA-adjetivo ＋ な ＋ のが すきです."},
+"x343":{"tr": "A: Que tal o restaurante \"Mikado\"? B: Desculpe, o \"Mikado\" não dá… Pode ser o \"Edozushi\"?", "rl": "〜でも いいですか propõe uma alternativa."},
+"x345":{"tr": "Antes da refeição, vou ver um filme.", "rl": "しょくじの まえに indica que o filme vem antes da refeição."},
+"x346":{"tr": "No francês, as palavras são difíceis.", "rl": "は marca o tema, が marca o aspecto avaliado."},
+"x349":{"tr": "A: O que você quer ser no futuro? B: Quero ser professor.", "rl": "なる pede に: なにに なりたいですか。"},
+"x352":{"tr": "Eu comprei doces e trouxe.", "rl": "かってきました = comprou e trouxe."},
+"x353":{"tr": "No almoço, o que você prefere: sushi ou tempura?", "rl": "As duas opções levam と, inclusive a segunda."},
+"x354":{"tr": "Essa faca parece prática, né?", "rl": "べんりな → べんりそうです."},
+"x355":{"tr": "Essa marmita parece gostosa, né?", "rl": "Diante de substantivo: おいしそうな おべんとう."},
+"x356":{"tr": "Este quarto é silencioso demais.", "rl": "しずか ＋ すぎます = しずかすぎます."},
+"x359":{"tr": "Estou com dor de garganta.", "rl": "A parte do corpo leva が."},
+"x360":{"tr": "Estou estudando para a prova.", "rl": "Substantivo liga-se a ために com の."},
+"x364":{"tr": "Depois de ler o livro, dormi.", "rl": "よんで ＋ から = よんでから."},
+"x365":{"tr": "É melhor você faltar à escola amanhã.", "rl": "Vた ＋ ほうが いい: やすんだ ほうが いい."},
+"x366":{"tr": "Tenho que terminar a lição de casa.", "rl": "〜なくちゃ いけない = ter que (registro casual). Negativa sem い + くちゃ: おわらない → おわらなくちゃ."},
+"x367":{"tr": "Aquela pessoa deve ser estudante.", "rl": "でしょう = “deve ser”."},
+"x368":{"tr": "Pretendo escrever uma carta para você.", "rl": "Vる ＋ つもりです."},
+"x369":{"tr": "Aquela pessoa é americana?", "rl": "País ＋ じん = nacionalidade. ご formaria o nome do idioma."},
+"x370":{"tr": "(Perguntando a um funcionário do hotel) Onde fica o elevador?", "rl": "Procura-se um LUGAR → どこ. どれ escolheria entre objetos."},
+"x371":{"tr": "Agora estou na biblioteca. Aqui é silencioso.", "rl": "O falante está no próprio lugar → ここ."},
+"x372":{"tr": "(Ensinando o caminho a um cliente na loja) A recepção é por aqui.", "rl": "Atendendo cliente, a série polida こちら／そちら／あちら substitui ここ／そこ／あそこ."},
+"x377":{"tr": "A: De onde é essa bolsa? B: É do Japão.", "rl": "O の permanece e ocupa o lugar de かばん, já conhecido."},
+"x378":{"tr": "(Numa loja) A: Qual chapéu você prefere? B: Prefiro o vermelho.", "rl": "の substitui ぼうし depois do i-adjetivo."},
+"x384":{"tr": "A: Ontem você comeu alguma coisa? B: Sim, comi pão.", "rl": "なにか + pergunta = \"alguma coisa\"; por isso B pode responder はい e dizer o quê."},
+"x385":{"tr": "A: Nas férias de verão, você foi a algum lugar? B: Não, não fui a lugar nenhum.", "rl": "Com verbo negativo, “lugar nenhum” é どこにも."},
+"x386":{"tr": "Ouve-se uma voz na entrada. Parece que alguém chegou.", "rl": "だれか = alguém (pessoa desconhecida); なにか seria \"alguma coisa\"."},
+"x387":{"tr": "A chave está em algum lugar.", "rl": "Depois de 疑問詞＋か caem が, を e へ — mas に permanece."},
+"x392":{"tr": "A: O que você quer de almoço? B: Qualquer coisa está bom.", "rl": "なに + でも = なんでも: \"qualquer coisa\", com sentido afirmativo (なんでも いいです)."},
+"x396":{"tr": "(Com o objeto na mão) Me dá isto, por favor.", "rl": "Sozinho, sem substantivo depois, usa-se これ, que recebe を."},
+"x397":{"tr": "Este livro é meu.", "rl": "Diante de substantivo usa-se この (perto de quem fala): この ほん."},
+"x398":{"tr": "(Apontando o que o outro segura) O que é isso?", "rl": "O objeto que está com quem ouve é それ."},
+"x400":{"tr": "Amanhã tenho prova. Vou acordar cedo de manhã.", "rl": "I-adjetivo troca い por く antes do verbo."},
+"x401":{"tr": "O bebê está dormindo. Fale baixo, por favor.", "rl": "Antes de verbo, adjetivo な leva に: しずかに はなします."},
+"x402":{"tr": "As letras estão pequenas. Escreva maior, por favor.", "rl": "Para dizer como se faz a ação, o adjetivo い troca い por く: おおきい → おおきく かいて."},
+"x416":{"tr": "(Aviso numa estação) Aqui não é a saída.", "rl": "Registro formal da negativa de substantivo."},
+"x417":{"tr": "Esta câmera não é cara.", "rl": "O i-adjetivo vira 〜く e recebe ありません."},
+"x418":{"tr": "O tempo na semana passada não foi bom.", "rl": "いい → よく, e o passado formal fecha com ありませんでした."},
+"x423":{"tr": "\"Aquela pessoa é professora?\" \"Não, não é.\"", "rl": "Entre amigos, a negativa de substantivo fica curta: じゃない, sem です."},
+"x424":{"tr": "(Placa no aeroporto) Aqui não é o portão de embarque.", "rl": "Em avisos formais, a negativa de substantivo é ではありません (mesmo sentido de じゃないです)."},
+"x426":{"tr": "Fui a uma loja chamada Sakura.", "rl": "A という B apresenta o nome de B: 「さくら」という みせ = uma loja chamada Sakura."},
+"x432":{"tr": "Ainda não entendo bem japonês. Só entendo hiragana.", "rl": "だけ vem logo depois da palavra que limita: ひらがなだけ = só hiragana."},
+"x433":{"tr": "Convidei 10 pessoas para a festa. Vieram 9. Só uma pessoa não veio.", "rl": "だけ limita a quantidade: ひとりだけ = só uma pessoa."},
+"x434":{"tr": "Hoje não bebi outra coisa. Hoje só bebi água.", "rl": "A ordem é palavra ＋ だけ, e o を cai."},
+"x440":{"tr": "(Procurando no meio de muita gente) Qual pessoa é o Tanaka?", "rl": "Para identificar \"qual\", o elemento procurado leva が: どの ひとが たなかさんですか."},
+"x441":{"tr": "(Apontando) Quem é aquela pessoa?", "rl": "A pessoa é conhecida (está ali); pergunta-se o predicado → は."},
+"x442":{"tr": "A: Qual pessoa é o Tanaka? B: Aquela pessoa é o Tanaka.", "rl": "A resposta a \"qual?\" mantém o foco com が: あの ひとが たなかさんです."},
+"x443":{"tr": "A: Quem é aquela pessoa? B: Aquela pessoa é o Tanaka.", "rl": "A pergunta tratava a pessoa como conhecida → a resposta mantém は."},
+"x451":{"tr": "Este é o bolo que minha irmã mais velha fez.", "rl": "O sujeito interno entra com が."},
+"x456":{"tr": "Fui viajar na semana passada. Foi muito divertido. → Foi uma viagem divertida.", "rl": "たのしい qualifica りょこう diretamente; でした no fim situa o relato no passado."},
+"x466":{"tr": "A: Você é o Tanaka? B: Sim, sou.", "rl": "そうです confirma pergunta feita com 〜ですか."},
+"x467":{"tr": "A: Você toma café toda manhã? B: Sim, tomo.", "rl": "Pergunta com verbo se responde repetindo o verbo; そうです só confirma 〜ですか."},
+"x468":{"tr": "A: O que você prefere, café ou chá? B: Chá, por favor.", "rl": "Quando a pergunta é “A ou B”, escolhe-se uma das duas: おちゃを おねがいします."},
+"x470":{"tr": "(Ao telefone) Alô, aqui é o Takahashi da empresa ABK. O Yamada está?", "rl": "〜ですが apresenta quem fala e prepara o pedido. Não significa “mas”."},
+"x472":{"tr": "Achei que seria um quarto espaçoso, mas era apertado.", "rl": "が marca que o resultado contrariou a expectativa."},
+"x474":{"tr": "A: Você já almoçou? B: Não, ainda não almocei.", "rl": "まだ たべていません = ainda não comi (mas vou)."},
+"x475":{"tr": "Estou satisfeito. Por enquanto não vou comer sobremesa.", "rl": "まだ たべません = por enquanto não vou comer. Aqui é vontade, não pendência."},
+"x476":{"tr": "A: Você ainda trabalha nesta empresa? B: Sim, ainda trabalho.", "rl": "はい、まだ はたらいています = continuo trabalhando. まだ ＋ afirmativa = ainda."},
+"x479":{"tr": "Como vendo televisão.", "rl": "ながら marca a ação secundária simultânea."},
+"x480":{"tr": "Vejo filmes, faço compras etc.", "rl": "たり cita exemplos, sem simultaneidade."},
+"x484":{"tr": "Da estação, a pé, leva cerca de 20 minutos.", "rl": "Duração é quantidade → ぐらい (＝くらい)."},
+"x485":{"tr": "A reunião começa por volta das 3.", "rl": "Ponto no tempo → ごろ."},
+"x486":{"tr": "Agora são pouco mais de 7 horas.", "rl": "すぎ diz que o ponto já passou."},
+"x487":{"tr": "Professores, muito obrigado.", "rl": "がた é o plural cortês de pessoas."},
+"x491":{"tr": "Tomei o remédio. Melhorei de saúde.", "rl": "いい não vira いく: a forma é よく."},
+"x493":{"tr": "Acordo todos os dias às seis. Lavo o rosto e tomo café. De casa até a empresa são trinta minutos de trem. Como há um parque perto da empresa, costumo passear no intervalo do almoço. Mas ontem choveu, então não fui ao parque. Sempre almoço na empresa, mas ontem almocei fora.", "rl": "O texto descreve uma rotina e depois quebra essa rotina com でも ＋ きのう."},
+"x494":{"tr": "Ontem fui à loja de departamentos com minha irmã mais velha. Naquele dia, a loja estava muito movimentada. Minha irmã queria uma bolsa nova. Na loja havia uma bolsa preta e uma branca. Ela disse que a preta era melhor. Eu também comprei uma bolsa pequena. É muito bonitinha.", "rl": "Narrativa no passado: その 日 retoma きのう, e の evita repetir かばん."},
+"x495":{"tr": "No domingo passado, fui a Quioto com um amigo. Acordei cedo e peguei o trem das sete. Em Quioto, visitamos templos, tiramos fotos e outras coisas. Os templos eram muito antigos, mas muito bonitos. No fim da tarde voltei para casa. Quioto era realmente um lugar antigo e bonito.", "rl": "Relato de passeio. A última lacuna retoma as impressões das おてら e as junta diante de um substantivo."},
+"x496":{"tr": "Amanhã você está livre? Que tal almoçarmos juntos? Acho que um restaurante perto da estação é uma boa. Semana passada abriu um restaurante italiano novo. É barato e gostoso. Amanhã tenho aula, mas termina ao meio-dia. Te espero na estação ao meio-dia e meia. Já liguei para o restaurante, então está tudo certo.", "rl": "Mensagem casual: convite para o almoço, horário depois da aula e a ligação já feita para a loja."},
+"x497":{"tr": "Nesta sala, fale baixo, por favor. Quando tiver uma pergunta, pergunte ao professor a qualquer momento. Pode usar o computador, mas desligue o som. Porém, não use o celular. Não coma doces, porque a sala fica suja.", "rl": "Aviso institucional: permissão e proibição alternando; でも e は marcam o contraste, e o motivo decide a última regra."},
+"x498":{"tr": "Minha irmã mais velha trabalha numa empresa. Ela tem cabelo comprido. Cozinha bem e costuma fazer bolos. Ontem também fez um bolo. Aquele bolo estava muito gostoso. Eu também quero cozinhar bem.", "rl": "Descrição de pessoa; その ケーキ leva a avaliação para o dia em que o bolo foi feito."},
+"x499":{"tr": "A: Não quer ver um filme comigo no sábado? B: Boa ideia. A que horas nos encontramos? A: Que tal às duas, em frente à estação? B: Combinado. Depois do filme, não quer ir comer alguma coisa? A: Boa ideia.", "rl": "Diálogo de convite: convidar → combinar → propor uma segunda atividade."},
+"x500":{"tr": "No ano passado fui ao Japão pela primeira vez. Foi muito divertido. Quero ir também no ano que vem. Como também gosto de anime japonês, estou estudando japonês. Quero um dicionário novo, mas é caro, então não comprei. Estudo duas horas todos os dias. É difícil, mas é divertido.", "rl": "O texto exige distinguir から (motivo) de が (contraste) em duas posições parecidas."},
+"x501":{"tr": "Cliente: Com licença, quanto custa este suéter? Vendedor: Esse custa cinco mil ienes. Cliente: Há um mais barato? Vendedor: Sim, há ali. Este custa três mil ienes. Cliente: Então, me dê esse.", "rl": "Diálogo de loja: a série こそあど depende de quem fala e do grau de polidez."},
+"x502":{"tr": "(1) Semana que vem haverá uma prova de japonês. A prova é na sala do segundo andar, a partir das nove. Estude mais uma vez em casa, por favor. (2) Ontem comprei uma bicicleta nova. Quero ir a vários lugares com ela. Mas semana que vem estarei ocupado no trabalho, então não terei tempo.", "rl": "Formato de dois blocos curtos: aviso escolar e relato pessoal."},
+"x503":{"tr": "Ontem comi a comida que minha mãe fez. É a comida de que eu mais gosto. Quando eu era criança, comia muito. Mas agora moro sozinho, então não como muito. No próximo feriado, vou aprender com minha mãe como se faz.", "rl": "Três tempos num texto só: infância, hoje e o próximo feriado."},
+"x504":{"tr": "Este é o bolo que minha irmã mais velha fez.", "rl": "O bloco あねが つくった qualifica ケーキ."},
+"x505":{"tr": "Nas férias de verão, quero voltar para o meu país e encontrar meus amigos.", "rl": "〜て liga as duas ações (帰って, 会い…), e たいです vai no último verbo: 帰って 会いたいです."},
+"x506":{"tr": "De manhã, acordo às seis, como e vou à escola.", "rl": "A forma て encadeia ações em ordem (おきて → 食べて → 行きます); só o último verbo leva ます."},
+"x507":{"tr": "No domingo, faço coisas como ler livros e ouvir música com amigos.", "rl": "O par たり…たり se fecha com o segundo verbo, imediatamente antes de します."},
+"x508":{"tr": "Sempre lavo as mãos antes de comer.", "rl": "ご飯を 食べる é o que acontece depois; o verbo fica na forma de dicionário, colado a まえに."},
+"x509":{"tr": "Com licença, posso usar este computador?", "rl": "Pedir permissão: forma て + も いいですか (つかっても いいですか)."},
+"x510":{"tr": "Da próxima vez, quero ir ao cinema com amigos ver um anime japonês.", "rl": "V-ます ＋ に é sempre o último elemento antes do verbo de deslocamento."},
+"x511":{"tr": "Hoje vou para casa cedo porque vou estudar para a prova de amanhã.", "rl": "A cadeia あしたの→しけんの→べんきょうを é fixa, e から encerra o motivo."},
+"x512":{"tr": "(Numa loja) Esta bolsa é um pouco cara, né? Com licença, me dê uma mais barata.", "rl": "の retoma かばん, já dita na frase anterior: “uma (bolsa) mais barata”."},
+"x513":{"tr": "Esta é a foto que meu pai tirou no Havaí no ano passado.", "rl": "O verbo da oração qualificadora fica sempre colado ao substantivo. が pode virar の sem mudar o sentido."},
+"x514":{"tr": "Eu já subi o monte Fuji uma vez.", "rl": "Experiência: forma た + ことが あります (のぼった ことが)."},
+"x515":{"tr": "Esta cidade é um lugar tranquilo e muito bom.", "rl": "Adjetivo な + で soma qualidades (しずかで); いい qualifica ところ diretamente."},
+"x516":{"tr": "Ao sair do quarto, apague a luz, por favor.", "rl": "Verbo na forma de dicionário + とき (出る とき); は destaca a situação."},
+"x517":{"tr": "Toda noite, depois de jantar, escovo os dentes e durmo.", "rl": "から vem colado ao verbo em forma て que ele encerra."},
+"x518":{"tr": "Eu sempre estudo ouvindo a música de que gosto.", "rl": "A ordem é forçada: adjetivo → substantivo → raiz de ます → ながら."},
+"x519":{"tr": "Eu tomo café todos os dias.", "rl": "〜ています cobre o hábito repetido: のみます ≒ のんで います."},
+"x520":{"tr": "Este quarto não é silencioso.", "rl": "じゃないです e ではありません negam a mesma coisa; ではありません é o registro formal."},
+"x521":{"tr": "Antes de voltar para o meu país, vou encontrar o professor.", "rl": "Encontrar o professor vem ANTES de voltar. Isso é 会ってから 帰ります."},
+"x522":{"tr": "A: Você já almoçou? B: Não, ainda não.", "rl": "まだです ＝ まだ 食べて いません: a ação continua pendente."},
+"x523":{"tr": "Eu sei dirigir carro.", "rl": "A frase original fala da capacidade de dirigir. 車の うんてん significa “o ato de dirigir um carro” e mantém exatamente essa ação."},
+"x524":{"tr": "Esta loja é barata e gostosa.", "rl": "そして entre duas qualidades positivas equivale a 〜くて."},
+"x525":{"tr": "Este trabalho é pesado, mas é interessante.", "rl": "が → けど e forma simples: mesma oposição, registro de conversa."},
+"x526":{"tr": "Este é o bolo que minha mãe fez.", "rl": "Dentro da oração que qualifica o substantivo, が e の são intercambiáveis."},
+"x527":{"tr": "Eu quero beber água gelada.", "rl": "Com 〜たいです o complemento aceita が ou を: みずが 飲みたい ＝ みずを 飲みたい. Só a partícula muda."},
+"x528":{"tr": "Você comeu?", "rl": "Cai を na fala; no registro polido ele volta, e 食べた vira 食べましたか."},
+"x529":{"tr": "Todos os dias estudo kanji por uma hora.", "rl": "漢字の べんきょう — の liga dois substantivos: “estudo DE kanji”."},
+"x530":{"tr": "Professor: \"Amanhã não tem prova.\"", "rl": "は põe テスト como tópico: \"quanto à prova, amanhã não haverá\". Entre as alternativas (を, は, へ, に), só は serve."},
+"x531":{"tr": "Na casa da Yamaguchi, o quintal é grande.", "rl": "家は にわが 広いです — は põe o tema e が aponta a parte que recebe a descrição."},
+"x532":{"tr": "A: Do que você gosta mais, café ou chá preto? B: De café.", "rl": "〜と 〜と どちらが 〜ですか — a escolha entre DOIS itens repete と."},
+"x533":{"tr": "A: Vamos descansar um pouco e beber alguma coisa? B: Boa ideia.", "rl": "何か 飲みませんか — 何か deixa a coisa indeterminada (“algo”); 何を perguntaria qual bebida especificamente."},
+"x534":{"tr": "Minha avó mora com dois gatos.", "rl": "二ひきの ねこ — quando o contador vem antes do substantivo, liga-se a ele com の."},
+"x535":{"tr": "Yamaguchi: \"Você vê filmes?\" 東: \"Sim, às vezes.\"", "rl": "はい ＋ 見ます pede advérbio compatível com afirmativa: ときどき. あまり só funciona com negativa."},
+"x536":{"tr": "Kawaguchi: \"De que é essa revista que você está lendo?\" Tanaka: \"Esta é uma revista de roupas.\"", "rl": "その ざっし — diante de substantivo usa-se この／その／あの; これ・それ・あれ ficam sozinhos."},
+"x537":{"tr": "A: Tem bala, biscoito e chocolate. Qual você quer? B: O biscoito, por favor.", "rl": "どれが いいですか — どれ escolhe entre três ou mais; para apenas dois, どちら."},
+"x538":{"tr": "A: Como você vai para a escola? B: De ônibus.", "rl": "なにで 行きますか — で marca o meio; a resposta バスです confirma que se perguntou COMO, não por quê."},
+"x539":{"tr": "O Yamashita está no telefone agora.", "rl": "電話中です — o sufixo 〜中 (“em curso”) liga-se direto ao substantivo, sem の e sem verbo."},
+"x540":{"tr": "Eu sempre viajo depois que as provas terminam.", "rl": "おわった あとで — a forma た ＋ あとで coloca a segunda ação DEPOIS da primeira."},
+"x541":{"tr": "Nos dias de folga, em casa, ouço música, leio livros etc.", "rl": "聞いたり、読んだりして います — o par 〜たり、〜たり fecha com します／して います."},
+"x542":{"tr": "A: Você já almoçou? B: Ainda não. A: Então vamos almoçar juntos.", "rl": "まだです — resposta curta e natural para “ainda não”; por isso o outro propõe comerem juntos."},
+"x543":{"tr": "No parque há muitos pássaros.", "rl": "に marca o lugar de existência, は o destaca, e quem existe leva が."},
+"x544":{"tr": "Uso todos os dias o chapéu que ganhei do meu irmão no aniversário do ano passado.", "rl": "兄に もらった ぼうし — a oração qualificadora vem antes do substantivo, e o doador leva に."},
+"x545":{"tr": "Jantei num restaurante perto do banco, famoso pelo espaguete.", "rl": "NA-adjetivo diante de substantivo leva な: ゆうめいな レストラン. 銀行の 近くの encadeia a localização."},
+"x546":{"tr": "(Numa loja) A: Que tal esta bolsa? B: Não tem uma menor e de cor mais clara?", "rl": "小さくて 色が 明るいのは — くて soma qualidades, e の substitui かばん, já mencionada."},
+"x547":{"tr": "Hoje as maçãs estavam baratas. As que normalmente custam 100 ienes cada estavam três por 200 ienes.", "rl": "三つで 200円 — で fecha a quantidade sobre a qual o preço vale."},
+"x548":{"tr": "(1) Meu domingo — Kim Sumin. Todo domingo de manhã eu caminho. Sempre acordo às 6 e caminho sozinha. Semana passada andei cerca de uma hora até o rio Sakura. Depois fui a uma cafeteria perto do rio. Tomei café lá e voltei para casa. Esta semana também quero caminhar até o rio Sakura. (2) Meu domingo — Somchai. Aos domingos trabalho num restaurante tailandês. O nome do restaurante é \"Sawadika\". No domingo passado, um amigo japonês veio comer no \"Sawadika\". Depois da refeição, perguntei: \"Como estava a comida?\". Meu amigo disse: \"Estava tudo gostoso\". Fiquei feliz.", "rl": "São dois relatos de domingo: o primeiro descreve rotina, o segundo um episódio passado."},
+"x549":{"tr": "O ramen do Japão é gostoso.", "rl": "日本の ラーメン — の liga dois substantivos: “o ramen do Japão”."},
+"x550":{"tr": "Tenho dois irmãos: um irmão mais novo e uma irmã mais nova.", "rl": "弟と 妹です — と liga substantivos numa lista COMPLETA, coerente com 二人."},
+"x551":{"tr": "Yamashita: \"Tanaka, ontem você saiu para algum lugar?\" Tanaka: \"Não, fiquei em casa.\"", "rl": "田中さんは — は marca o tópico: é sobre ele que se pergunta."},
+"x552":{"tr": "(No táxi) A: Vire à direita na próxima esquina, por favor. B: Certo.", "rl": "右に まがって ください — に marca a direção para a qual se vira."},
+"x553":{"tr": "Ontem fui ver um filme sozinho.", "rl": "ひとりで — で marca o modo/meio; ひとりで 行きました = “fui sozinho”."},
+"x554":{"tr": "Yamashita: \"Hoje tem festa, então venha você também, Tanaka.\" Tanaka: \"Obrigado.\"", "rl": "田中さんも 来て ください — も acrescenta “também” e toma o lugar de は／が."},
+"x555":{"tr": "Tanaka: \"Este chapéu é do Yamada?\" Yamada: \"Sim.\"", "rl": "山田さんのですか — の substitui ぼうし, já mencionada: “é o do Yamada?”."},
+"x556":{"tr": "Minha mãe tem 50 anos. Meu pai tem 55. Minha mãe é 5 anos mais nova que meu pai.", "rl": "より marca a referência da comparação (\"do que o pai\"); 5さい diz a diferença."},
+"x557":{"tr": "Criança: \"Itadakimasu.\" Mãe: \"Ah, antes de comer, vamos lavar as mãos.\"", "rl": "食べる まえに — depois de verbo na forma do dicionário entra まえに direto; の só entra após substantivo."},
+"x558":{"tr": "A: Neva em Tóquio também? B: Sim, neva. Mas no ano passado não nevou muito.", "rl": "あまり ふりませんでした — あまり pede negativa, e きょねん exige o passado."},
+"x559":{"tr": "(No rio) A: Olhe, há muitos peixinhos nadando. B: É verdade. Há uns 30.", "rl": "およいで います — a ação está acontecendo diante dos dois neste momento."},
+"x560":{"tr": "Nakagawa: \"Essa câmera é boa, Yamada. Onde você comprou?\" Yamada: \"Não, ganhei do meu irmão mais velho.\"", "rl": "兄に もらいました — quem RECEBE usa もらいます, e o doador leva に."},
+"x561":{"tr": "Li em algum lugar um jeito bom de preparar pratos com ovo.", "rl": "何かで 読みました: leu em algum material — uma revista, um site, um livro — sem dizer qual. 何 = o quê · 何か = alguma coisa · 何かで = em alguma coisa, por algum meio."},
+"x562":{"tr": "(Numa loja) Tanaka: \"Com licença, onde ficam as frutas?\" Funcionário: \"Por aqui.\"", "rl": "くだものは どこに ありますか — は retoma o tema conhecido e に marca o lugar de existência."},
+"x563":{"tr": "A: E o Yamashita? B: Está treinando violão no quarto ao lado.", "rl": "ギターの れんしゅうを して います — の liga os dois substantivos e を marca o conjunto como objeto."},
+"x564":{"tr": "A: Como você vai para a empresa? B: Vou a pé.", "rl": "会社へは 何で — へ marca o destino, は o destaca, e 何で pergunta o meio."},
+"x565":{"tr": "Yamada: \"John, você terminou toda a lição?\" John: \"Não, ainda não. Até aqui foi fácil, mas a última questão é difícil.\"", "rl": "ここまでは かんたんでしたが — まで delimita o trecho, は o destaca e が abre a oposição formal."},
+"x566":{"tr": "(Numa livraria) Anna: \"Prefiro um livro com japonês um pouco mais fácil.\"", "rl": "日本語が かんたんな 本 — a oração que qualifica 本 traz seu próprio sujeito com が."},
+"x567":{"tr": "Alunos que estudam no Japão escreveram um texto sobre \"a loja de que gosto\" e leram para a turma. (1) Texto do Ken: Eu gosto de sushi. No Japão há muitos restaurantes de sushi, né? No meu país não há, então agora estou muito feliz. Desde que vim para o Japão, comi em vários lugares. O restaurante em frente à escola é barato e gostoso. Quem gosta de sushi, não quer ir comigo? (2) Texto da Minji: Eu gosto da livraria perto da estação. A livraria perto da estação é uma loja grande. Também vende livros estrangeiros. Tem do meu país também. E tem muitos livros de culinária de que eu gosto. Por isso, sempre compro livros na livraria perto da estação.", "rl": "Dois alunos apresentam a loja preferida: o primeiro texto explica desde quando, o segundo descreve a livraria e conclui."},
+"x568":{"tr": "Gosto de frutas como tangerina e maçã.", "rl": "〜や 〜など — や cita alguns exemplos e など fecha a lista deixando claro que há outros."},
+"x569":{"tr": "A: Escreva aqui o nome e a leitura, por favor. B: Escrevo a leitura do nome em hiragana? A: Não, em katakana, por favor.", "rl": "カタカナで おねがいします — depois de dizer COMO deve ser feito, おねがいします formula o pedido de modo polido."},
+"x570":{"tr": "Até a estação, de táxi, fica uns 1000 ienes.", "rl": "1000円ぐらい — ぐらい／くらい marca quantidade aproximada: “uns 1000 ienes”."},
+"x571":{"tr": "A: Tchau. B: Tchau. Até a semana que vem.", "rl": "また 来週 — また ＋ expressão de tempo futuro fecha a despedida indicando o próximo encontro."},
+"x572":{"tr": "(Ao telefone) Honda: \"Alô, aqui é Honda.\" Kitayama: \"Ah, é Hanako Kitayama. Desculpe, poderia chamar a Hiroko?\" Honda: \"Sim, espere um momento.\"", "rl": "ひろこさんを おねがいします — ao telefone, 〜を おねがいします pede para falar com a pessoa."},
+"x573":{"tr": "A: Essa bolsa é cara? B: Não, não é muito cara.", "rl": "I-adjetivo faz a negativa sozinho: たかい → たかくないです."},
+"x574":{"tr": "A: Como vai estar o tempo amanhã? B: Não muito bom.", "rl": "いい conjuga a partir de よい: negativa よくないです."},
+"x575":{"tr": "A: Onde está meu livro? B: Está em cima da mesa.", "rl": "A palavra de posição se liga ao lugar de referência com の: つくえの うえ."},
+"x576":{"tr": "Espero meu amigo em frente à estação.", "rl": "まちます é uma ação feita naquele lugar → で, mesmo depois de uma palavra de posição."},
+"x577":{"tr": "Trabalho das 9 às 5.", "rl": "Intervalo: início ＋ から, fim ＋ まで."},
+"x578":{"tr": "A: Até que horas esta loja fica aberta? B: Até as 9 da noite.", "rl": "A resposta diz até quando a loja funciona, então a pergunta usa なんじまで."},
+"x579":{"tr": "Eu gosto de ver filmes.", "rl": "Verbo na forma る ＋ の vira substantivo, e すき pede が: みるのが すきです."},
+"x580":{"tr": "Eu gosto do calor.", "rl": "I-adjetivo ＋ のが すきです; o な só entra com NA-adjetivo (しずかなのが)."},
+"x581":{"tr": "A: Você gosta de verduras? B: Não, não gosto muito.", "rl": "すき é NA-adjetivo: negativa すきじゃないです. あまり pede negativa."},
+"x582":{"tr": "Este não é o meu guarda-chuva. É o guarda-chuva de um amigo.", "rl": "A primeira frase TERMINA no 。: fecha com じゃないです. じゃなくて só liga as duas partes numa frase só."},
+"x583":{"tr": "Entrego a lição de casa antes da aula.", "rl": "Com substantivo, “antes de” é 〜の まえに: じゅぎょうの まえに."},
+"x584":{"tr": "Depois do filme, vamos jantar.", "rl": "Substantivo ＋ の あとで = depois de: えいがの あとで."},
+"x585":{"tr": "Com licença, é que eu queria usar este telefone um pouco…", "rl": "〜たいんですが… expõe o desejo e deixa a decisão ao outro; o が final é o que suaviza."},
+"x586":{"tr": "Com licença, poderia escrever seu nome aqui?", "rl": "くださいませんか se liga à forma て: かいて くださいませんか."},
+"x587":{"tr": "A escrita do kanji é difícil.", "rl": "〜かた transforma o verbo em substantivo, que se liga a outro substantivo com の: かんじの かきかた."},
+"x588":{"tr": "A: Quantas vezes por dia você toma o remédio? B: Três vezes.", "rl": "Número de vezes → なんかい."},
+"x589":{"tr": "Vou à montanha duas vezes por mês.", "rl": "Período ＋ に ＋ número de vezes: つきに ２かい."},
+"x590":{"tr": "Este bolo é gostoso. Experimente um.", "rl": "Sugerir que o outro experimente: forma て ＋ みて ください."},
+"x591":{"tr": "A: Estou preocupado com a prova de amanhã. B: É bom dormir cedo hoje.", "rl": "Conselho gentil: Vる ＋ と いいですよ."},
+"x592":{"tr": "Não beba demais, viu?", "rl": "のみすぎます → のみすぎない → のみすぎないで ください."},
+"x593":{"tr": "A: O que houve? B: É que estou com um pouco de dor de cabeça.", "rl": "Respondendo a どうしたんですか, explica-se com 〜が いたいんです."},
+"x594":{"tr": "Estou juntando dinheiro para ir ao Japão.", "rl": "Com verbo, ために vem depois da forma de dicionário: いく ために."},
+"x595":{"tr": "Os brasileiros falam português.", "rl": "〜じん forma o gentílico; o idioma leva 〜ご. No Brasil fala-se ポルトガルご."},
+"x596":{"tr": "Estudo cerca de 3 horas todos os dias.", "rl": "Duração aproximada: ３じかんぐらい. ごろ fica com um ponto do relógio (３じごろ)."},
+"x597":{"tr": "A: Quanto tempo leva da estação até a escola? B: Uns 20 minutos.", "rl": "Para perguntar quanto (tempo), mais ou menos: どのくらい."},
+"x598":{"tr": "A: Então, até mais tarde. B: Sim, até mais.", "rl": "また ＋ tempo FUTURO: また あとで = até mais tarde."},
+"x599":{"tr": "A: Como foi a festa de ontem? B: Foi muito divertida.", "rl": "Impressão de algo passado com I-adjetivo: たのしかったです."},
+"x600":{"tr": "A: Como foi a viagem? B: Foi muito boa.", "rl": "どうでしたか pergunta a impressão; a resposta AVALIA a viagem: とても よかったです."},
+"x601":{"tr": "Eu tomo café toda manhã.", "rl": "Rotina presente em registro polido: forma ます, sem です."},
+"x602":{"tr": "A: Você viu televisão ontem? B: Não, não vi.", "rl": "Negativa polida no passado: 〜ませんでした."},
+"x603":{"tr": "Eu quero ser piloto.", "rl": "Querer ser/tornar-se: substantivo ＋ に なりたいです."},
+"x604":{"tr": "(Aviso num museu) Não tire fotos aqui, por favor.", "rl": "Pedir que não se faça: forma ない ＋ で ください. とる → とらない → とらないで."},
+"x605":{"tr": "A: Até a estação, o que é mais rápido, ônibus ou trem? B: De ônibus são 30 minutos; de trem, 15. O trem é mais rápido que o ônibus.", "rl": "A の ほうが B より + adjetivo: A é mais … do que B."},
+"x606":{"tr": "Das frutas, a de que eu mais gosto é maçã.", "rl": "Grupo + の 中で + いちばん: \"dentre…, o mais\"; すきな のは nominaliza \"o que eu gosto\"."},
+"x607":{"tr": "A Lin sabe ler jornal em japonês.", "rl": "Capacidade: verbo na forma de dicionário + ことが できます (よむ ことが)."},
+"x608":{"tr": "Ontem, depois que terminou o trabalho na empresa, fui comer com amigos.", "rl": "Depois de: forma た + あとで (おわった あとで)."},
+"x609":{"tr": "A: Como é a biblioteca nova? B: Acho que é espaçosa e muito silenciosa.", "rl": "Opinião: forma simples + と 思います; adjetivo な leva だ: しずかだと 思います."},
+"x610":{"tr": "A: O Tanaka vem à festa amanhã? B: Não. O Tanaka disse que não vai porque está ocupado no trabalho.", "rl": "Relato de fala: …と 言って いました; o motivo (いそがしいから) vem dentro do que foi dito."},
+"x611":{"tr": "A partir de abril do ano que vem, pretendo estudar numa universidade japonesa.", "rl": "Plano decidido: forma de dicionário + つもりです (べんきょうする つもり)."},
+"x612":{"tr": "Meu irmão mais velho trabalha todos os dias para comprar um carro novo.", "rl": "Finalidade: forma de dicionário + ために (かう ために)."},
+"x613":{"tr": "Professor: Durante a prova, não é permitido olhar as respostas da pessoa ao lado.", "rl": "Proibição: forma て + は いけません (見ては いけません)."},
+"x614":{"tr": "Aqui é uma biblioteca, então não fale alto, por favor.", "rl": "Pedir que não faça: forma ない + で ください (はなさないで ください)."},
+"x615":{"tr": "No futuro, quero ser um professor que ensina inglês a crianças.", "rl": "なりたい pede に: a oração \"que ensina inglês\" qualifica 先生 → 先生に なりたい."},
+"x616":{"tr": "A: O que você faz nos dias de folga? B: Eu gosto de tirar fotos de montanhas.", "rl": "Gostar de uma ação: verbo + の + が すきです (とる のが すき)."},
+"x617":{"tr": "A: Estou com um pouco de febre. B: Então é melhor dormir cedo hoje.", "rl": "Conselho: forma た + ほうが いい (ねた ほうが いい)."},
+"x618":{"tr": "Esta biblioteca fica aberta de segunda a sexta.", "rl": "Intervalo: início + から, fim + まで (げつようびから きんようびまで)."},
+"x619":{"tr": "Em frente à estação há um restaurante chamado \"Sakura\".", "rl": "A という B: o nome (「さくら」) + という + a categoria (名前の レストラン)."},
+"x620":{"tr": "Já faz três anos que vim para o Japão.", "rl": "Contar o tempo desde uma ação: V forma て ＋ período ＋ に なります — にほんに きて ３ねんに なります."},
+"x621":{"tr": "Há três gatos naquele quarto.", "rl": "LOCAL に ＋ ser vivo が ＋ quantidade ＋ います: ねこは animal, então a existência é います."},
+"x622":{"tr": "No sábado da semana que vem, vai ter um jogo de futebol na escola.", "rl": "しあい é um evento: o lugar onde ele acontece leva で, mesmo com あります."},
+"x623":{"tr": "Todas as manhãs, saio de casa às 7 e meia.", "rl": "でます marca com を o lugar de onde se sai: うちを でます."},
+"x624":{"tr": "Quando for à estação, atravesse aquela ponte, por favor.", "rl": "わたります marca com を o lugar que se atravessa: はしを わたります."},
+"x625":{"tr": "Saio do quarto e vou à cozinha.", "rl": "De onde se sai leva を (へやを でて); para onde se vai leva に (だいどころに いきます)."},
+"x627":{"tr": "À noite, liguei para minha mãe.", "rl": "A pessoa para quem se liga leva に; を já marca でんわ."},
+"x628":{"tr": "Mostrei fotos do Japão para minha família.", "rl": "Mostrar algo A alguém: a pessoa leva に e a coisa leva を — かぞくに しゃしんを みせました."},
+"x629":{"tr": "Hoje está mais frio do que ontem.", "rl": "A は B より + adjetivo compara: きょうは きのうより さむいです. より = \"do que\"."},
+"x630":{"tr": "Tóquio é maior do que Osaka.", "rl": "A は B より + adjetivo: とうきょうは おおさかより おおきいです. より = \"do que\"."},
+"x631":{"tr": "A: Como é a vida no Japão? B: É divertida.", "rl": "どう pede avaliação ou impressão: 〜は どうですか → たのしいです."},
+"x632":{"tr": "A: Você sabe o telefone do Tanaka? B: Não, não sei.", "rl": "Para しっていますか, a negativa normal é しりません (“não sei”)."},
+"x633":{"tr": "Todos os dias eu caminho cerca de uma hora.", "rl": "1時間ぐらい — ぐらい aproxima uma DURAÇÃO; ごろ aproxima um momento do relógio."},
+"x634":{"tr": "Este trem chega à estação 花川 às 10 horas.", "rl": "花川駅に 着きます — 着きます marca com に o lugar de chegada."},
+"x635":{"tr": "Meu irmão mais velho é universitário e mora em Quioto.", "rl": "大学生で、京都に 住んで います — substantivo ＋ で liga a primeira informação à seguinte."},
+"x636":{"tr": "中田: \"Yamakawa, amanhã eu e o Hayashi vamos à piscina. Não quer vir também?\" Yamakawa: \"Sim, quero ir.\"", "rl": "山川さんも — も acrescenta 山川さん aos que já vão: “você também não quer ir?”."},
+"x637":{"tr": "A: Você leu este livro? B: Não, ainda não.", "rl": "いいえ、まだです — a resposta curta para “ainda não li”."},
+"x638":{"tr": "(Numa loja de departamentos) Tanaka: \"Quanto custa esse chapéu?\" Vendedor: \"6.000 ienes.\" Tanaka: \"Então, quanto custa aquele azul?\"", "rl": "あの 青いの — の toma o lugar de ぼうし, já mencionado: “aquele azul”."},
+"x639":{"tr": "Quando eu era criança, não gostava de leite.", "rl": "きらいでした — NA-adjetivo faz o passado polido com でした, direto."},
+"x640":{"tr": "(Na empresa) A: Está quente, né? B: É verdade. Quer que eu ligue o ar-condicionado? A: Ah, por favor. Obrigado.", "rl": "つけましょうか — B se oferece para ligar o ar; A aceita a oferta."},
+"x641":{"tr": "No quintal da casa do meu avô há uma cerejeira grande.", "rl": "にわに (lugar) ＋ 大きい さくらの 木が (o que existe) ＋ あります. O adjetivo vem antes do substantivo."},
+"x642":{"tr": "Cozinho todas as noites. Ontem à noite fiz curry.", "rl": "きのうの 夜は — の liga きのう a 夜, e は destaca esse momento."},
+"x643":{"tr": "Meu irmão mais novo sempre usa o chapéu que eu dei.", "rl": "私が あげた ぼうし — o bloco que qualifica vem antes de ぼうし, que recebe を."},
+"x644":{"tr": "Esqueci o guarda-chuva na biblioteca, então depois da aula vou buscá-lo.", "rl": "わすれたから (motivo) ＋ じゅぎょうの あとで (quando) ＋ とりに 行きます (finalidade)."},
+"x645":{"tr": "Os estudantes estrangeiros Guzmán e Tan escreveram redações e leram para a turma. (1) Redação do Guzmán: No sábado passado, joguei futebol com amigos japoneses das 10h ao meio-dia. Depois, almoçamos todos juntos. Enquanto almoçávamos, conversamos sobre várias coisas e rimos muito. Foi muito divertido. (2) Redação do Tan: No sábado e no domingo passados, fui a Tóquio. Fui encontrar um amigo que mora em Tóquio. Em Tóquio, fizemos compras, vimos prédios e pontes famosos etc. No mês que vem, meu amigo vem à minha casa. Quero sair com ele para vários lugares.", "rl": "Dois relatos: o primeiro sobre o sábado passado; o segundo sobre uma viagem e uma visita que vai acontecer."},
+"x646":{"tr": "A Lin é estudante estrangeira da Universidade Sakura.", "rl": "さくら大学の りゅうがくせい — の liga os dois substantivos."},
+"x647":{"tr": "Vim para o Japão no ano passado. Fico no Japão até o mês que vem.", "rl": "来月まで 日本に います — まで marca até quando dura a permanência."},
+"x648":{"tr": "Estas tangerinas custaram 300 ienes as seis.", "rl": "6こで 300円 — で marca o conjunto a que o preço se refere: as seis juntas."},
+"x649":{"tr": "(No táxi) A: Vire à esquerda no próximo cruzamento, por favor. B: Certo, à esquerda, né?", "rl": "左へ まがって — へ marca a direção do movimento."},
+"x650":{"tr": "Ann: \"Taro, quantos anos você tem agora?\" Taro: \"Nove anos.\"", "rl": "9さいです — いくつ perguntado a uma pessoa é a idade, com 〜さい."},
+"x651":{"tr": "(No refeitório) Yamashita: \"Tanaka, a aula vai começar. Vou para a sala, tá?\" Tanaka: \"Ah, espere um pouco. Vamos juntos.\"", "rl": "ちょっと 待って ください — pede um momento, de forma suave."},
+"x652":{"tr": "Comprei o presente que vou dar no aniversário do meu amigo.", "rl": "あげる プレゼント — o presente que eu vou DAR ao amigo."},
+"x653":{"tr": "Aquele filme não foi nada interessante.", "rl": "おもしろくなかったです — I-adjetivo no passado negativo; ぜんぜん pede negativa."},
+"x654":{"tr": "Aoki: \"Onde fica sua casa, Okawa?\" Okawa: \"No bairro de Nakayama.\" Aoki: \"Ah, é? O que fica mais perto, a estação Minami-Nakayama ou a Kita-Nakayama?\"", "rl": "A と B と どちらが ＋ adjetivo ですか: cada opção leva と, e どちら leva が."},
+"x655":{"tr": "Hoje almocei num restaurante em que a pizza é gostosa.", "rl": "ピザが おいしい レストラン — o bloco com が qualifica レストラン, que recebe で."},
+"x656":{"tr": "Todas as manhãs saio de casa às 8 e chego à empresa por volta das 9.", "rl": "家を 出て (saída com を) ＋ 9時ごろ ＋ 会社に 着きます (chegada com に)."},
+"x657":{"tr": "Abaixo estão redações escritas por estudantes estrangeiros. (1) Redação do Lee: Toda noite, depois do banho, tomo sorvete. Costumo comprar o sorvete no supermercado perto de casa. Às vezes compro também na loja de conveniência. A loja de conveniência é um pouco longe, mas tem o sorvete de morango de que eu gosto. Sempre, depois que as aulas terminam, compro sorvete e volto para casa. (2) Redação do Dan: Eu gosto de kanji. Estudo todas as manhãs. De manhã, olho o livro didático e escolho 5 kanji. Depois, escrevo muitas vezes no caderno os kanji escolhidos. Escrevo e leio também palavras com a leitura on e com a leitura kun. Depois, escrevo e leio de novo os kanji que escrevi no caderno em outros dias. Estudar kanji é divertido.", "rl": "Duas rotinas de estudantes, no presente: o sorvete da noite e o estudo diário de kanji."},
+"x658":{"tr": "Pego o metrô na estação Higashi e desço na estação Nishi.", "rl": "ちかてつに 乗って — 乗ります marca com に o veículo em que se entra. Já おります marca com を o veículo de que se desce."},
+"x659":{"tr": "Viajo uma vez por ano, na primavera ou no outono.", "rl": "春か 秋に — entre dois substantivos, か significa “ou”: “na primavera ou no outono”."},
+"x660":{"tr": "Meu pai come sushi com as mãos. Eu uso hashi.", "rl": "手で 食べます — で marca o meio ou instrumento: “come com as mãos”. O contraste é com はし, que a outra pessoa usa."},
+"x661":{"tr": "A biblioteca de Minamimachi é maior que a de Kitamachi.", "rl": "Depois de substantivo, ほうが pede の. より marca a referência (北町としょかん)."},
+"x662":{"tr": "Perto de casa há supermercado, livraria etc.", "rl": "スーパーや 本屋などが あります — や cita exemplos e など fecha a lista: “supermercado, livraria etc.”."},
+"x663":{"tr": "A: Ontem fui à praia com amigos. B: É mesmo? Como foi? A: Foi muito bonito. Havia muitos peixes.", "rl": "どうでしたか pergunta a impressão sobre algo que já passou; a resposta avalia: とても きれいでした."},
+"x664":{"tr": "(Ao telefone) A: Você terminou a lição de casa? B: Não, ainda não.", "rl": "いいえ、まだです = \"não, ainda não\": a lição ainda não terminou."},
+"x665":{"tr": "Quando está frio, não quero sair da cama.", "rl": "I-adjetivo se liga direto a とき, sem の."},
+"x666":{"tr": "(Na escola) Professor: \"Ah, o lugar para deixar a bicicleta é ali. Não deixe a bicicleta aqui, tá?\" Aluno: \"Sim, entendi.\"", "rl": "O professor diz que o lugar é あそこ, então pede que não se estacione ここに."},
+"x667":{"tr": "Eu sempre caminho ouvindo música.", "rl": "おんがくを 聞きながら さんぽして います — ながら se liga à raiz de ます e marca a ação que acompanha a principal."},
+"x668":{"tr": "Ishikawa: \"Hoje é aniversário do Hayashi, né?\" Kiyama: \"Não, o aniversário do Hayashi não é hoje, é no mês que vem.\"", "rl": "今日では なくて 来月です — A では なくて B corrige uma informação: nega A e apresenta B."},
+"x669":{"tr": "Quando eu era criança, queria uma bicicleta azul.", "rl": "子どもの ころ (quando) ＋ 青い じてんしゃが (o que se queria) ＋ ほしかったです. O adjetivo vem antes do substantivo."},
+"x670":{"tr": "Hoje, depois de regar as flores do quintal, limpar o quarto etc., fui fazer compras.", "rl": "やったり、そうじを したり した あとで — o par たり fecha com した, e Vた ＋ あとで coloca as compras depois disso."},
+"x671":{"tr": "Jones e Chin escreveram redações e leram para a turma. (1) Redação do Jones: Semana passada fui pela primeira vez à biblioteca Nishi. Lá havia vários livros e revistas. Havia também livros estrangeiros. Além disso, havia CDs e DVDs. Peguei emprestada uma revista de viagem e um DVD de filme. Quero pegar revistas e DVDs na biblioteca Nishi de novo. (2) Redação da Chin: Moro em Kitamachi. Em Kitamachi há um restaurante de que eu gosto. O nome do restaurante é \"Haru\". Costumo ir comer no \"Haru\". A comida do \"Haru\" é barata e muito gostosa. Ao lado do \"Haru\" há uma sorveteria gostosa. Sempre, depois de comer no \"Haru\", compro sorvete e volto para casa.", "rl": "Dois relatos: uma visita à biblioteca e a rotina em um restaurante do bairro."},
+"x672":{"tr": "Ontem encontrei o professor na escola.", "rl": "に marca a pessoa encontrada com 会う; で marca o lugar do encontro. Com と (先生と 会う), o encontro soa combinado entre os dois."},
+"x673":{"tr": "Do meu apartamento até a escola leva uns 30 minutos.", "rl": "30分くらい かかります — くらい aproxima uma DURAÇÃO: “leva uns 30 minutos”."},
+"x674":{"tr": "Tomo banho de chuveiro todas as manhãs.", "rl": "A ducha é o objeto de あびます e leva を."},
+"x675":{"tr": "A chuva está entrando pela janela. Feche-a, por favor.", "rl": "まどから 入ります — から marca o ponto de onde algo vem ou por onde passa: “a chuva entra pela janela”."},
+"x676":{"tr": "Nakayama: \"Ann, você cozinha?\" Ann: \"Sim. Mas nos dias corridos, não.\"", "rl": "いそがしい 日は しません — は destaca o caso em CONTRASTE: “cozinho, mas nos dias corridos, não”."},
+"x677":{"tr": "A: Com licença, o Tanaka está? B: Não, ele já foi embora.", "rl": "もう ＋ passado afirma que a ação já se completou."},
+"x678":{"tr": "Quando estou livre, leio livros, vejo filmes etc.", "rl": "NA-adjetivo liga-se a とき com な."},
+"x679":{"tr": "A: Amanhã é aniversário do Yamada, né? O que vamos dar? B: Que tal flores? A: Boa ideia.", "rl": "O presente vai PARA Yamada (あげます), e o aniversário é amanhã: não passado."},
+"x680":{"tr": "(No táxi) Taxista: \"Para onde?\" Nishikawa: \"Para a estação de Tóquio, por favor.\" Taxista: \"Certo.\"", "rl": "Destino ＋ まで ＋ おねがいします é o pedido padrão no táxi."},
+"x681":{"tr": "Esta bolsa é leve e resistente, por isso é prática para viagens.", "rl": "かばんは 軽くて じょうぶだから — 軽い vira 軽くて para somar a segunda qualidade; だから dá o motivo; 旅行の とき diz quando é útil."},
+"x682":{"tr": "Há três garrafas de leite dentro da geladeira.", "rl": "れいぞうこの 中に (lugar) ＋ ぎゅうにゅうが (o que existe) ＋ 3本 (quantidade, sem partícula) ＋ あります."},
+"x683":{"tr": "Que tipo de presente você quer no aniversário?", "rl": "どんな プレゼントが ほしいですか — どんな vem colado ao substantivo, e o objeto de desejo de ほしい leva が."},
+"x684":{"tr": "Ontem fui com o Yamashita à casa do Mori.", "rl": "山下さんと いっしょに (companhia) ＋ 森さんの 家に (destino: a casa do Mori). と marca com quem se faz a ação."},
+"x685":{"tr": "Abaixo estão redações escritas por estudantes estrangeiros. (1) Redação do Sanho: Leio livros todas as noites. Sempre pego os livros emprestados na biblioteca. Todos os dias, depois de jantar e fazer a lição de casa, leio. Ontem não tinha lição. Logo depois do jantar, li. Já li todos os livros que peguei na semana passada. Hoje à tarde vou devolvê-los. E vou pegar outros livros. (2) Redação da Joy: Perto da minha casa há o \"Minami Coffee\". O café do \"Minami Coffee\" é barato e gostoso. Por isso, vou lá todas as manhãs. Depois de tomar café no \"Minami Coffee\", vou à escola. Às vezes também tomo café lá à noite.", "rl": "Dois relatos de rotina: a leitura de livros da biblioteca e o café do bairro."},
+"x686":{"tr": "A: Eu fiz este bolo. Sirva-se. B: Obrigado… Nossa, está muito gostoso!", "rl": "とても intensifica o adjetivo (\"muito\"); よく e ときどき falam de frequência, e あまり pede negativa."},
+"x687":{"tr": "A: No sábado da semana que vem vai ter um festival na escola. B: É mesmo? Eu também quero ir.", "rl": "Eventos (festa, prova, festival) \"acontecem\" com あります; o lugar do evento leva で."},
+"x688":{"tr": "(Na casa de um amigo) A: O que você quer beber? B: Qualquer coisa. Café ou chá, por favor.", "rl": "Entre dois substantivos, か apresenta alternativas: B aceita qualquer uma das duas."},
+"x689":{"tr": "(Na padaria) Vendedor: \"Quer que eu coloque num saco?\" Cliente: \"Sim, por favor.\" Vendedor: \"Aqui está.\"", "rl": "〜ましょうか é uma OFERTA (“quer que eu coloque?”). Quem aceita responde はい、おねがいします; quem faz a ação é o vendedor."},
+"x690":{"tr": "No meu aniversário, ganhei um relógio do meu avô.", "rl": "Com もらいます, quem recebe é o sujeito (わたしは) e quem dá leva から (ou に)."},
+"x691":{"tr": "(Ao telefone) A: Alô, Yamada. B: Alô, aqui é o Suzuki. A Hanako está? A: Sim, espere um momento.", "rl": "Ao telefone, pergunta-se pela pessoa com います, o verbo de existência para seres vivos."},
+"x692":{"tr": "Eu gosto de caminhar no parque de manhã.", "rl": "こうえんを あるく (a ação) ＋ の (vira “o ato de caminhar”) ＋ が ＋ すきです. Para gostar de uma AÇÃO, o verbo na forma de dicionário recebe の antes de が."},
+"x693":{"tr": "Hoje está chovendo, então não vou sair para lugar nenhum.", "rl": "あめが ふって いる (a causa) ＋ ので ＋ a consequência. ので vem logo depois do verbo da causa, antes da vírgula."},
+"x694":{"tr": "Nas férias de verão, pretendo ir nadar no mar.", "rl": "およぎに いく = ir nadar (raiz de ます + に + いく). つもりです pede a forma de dicionário: いく つもりです."},
+"x695":{"tr": "A: O que você faz nos dias em que chove? B: Vejo filmes em casa.", "rl": "あめが ふる ＋ ひ: a oração inteira qualifica ひ — “os dias em que chove”. Dentro dela, o sujeito あめ leva が."},
+"x696":{"tr": "Fizemos apresentações pessoais na turma. (1) Apresentação da Maria: Muito prazer, sou a Maria. Vim de São Paulo, no Brasil. Adoro comida japonesa. Daqui em diante, quero comer vários pratos no Japão. (2) Apresentação do Kevin: Sou o Kevin. Vim dos Estados Unidos. Eu gosto de futebol. Por isso, jogo futebol no parque todo sábado. Vamos jogar juntos, pessoal.", "rl": "Duas apresentações: quem fala já chegou, um desejo para o futuro, um motivo e um convite."},
+"x697":{"tr": "A: A reunião de amanhã é a partir de que horas? B: Começa às 2 da tarde.", "rl": "Um horário exato marca o momento da ação com に."},
+"x698":{"tr": "Em cima da mesa há livros, cadernos etc.", "rl": "や cita exemplos e など confirma que há mais coisas."},
+"x699":{"tr": "(Numa cafeteria) Atendente: \"Bem-vindo. O que deseja?\" Cliente: \"Hum… Um suco de laranja, por favor.\"", "rl": "N を ください = “quero N, por favor”: a forma básica de pedir algo numa loja ou café."},
+"x700":{"tr": "No domingo fui ao parque com a família.", "rl": "Depois de pessoa, と marca a companhia."},
+"x701":{"tr": "A: Hoje também tem trabalho de meio período? B: Sim, trabalho das 9 da manhã às 8 da noite.", "rl": "から marca o início e まで o fim do intervalo."},
+"x702":{"tr": "No meu aniversário, minha irmã mais velha me deu um lenço bonitinho.", "rl": "くれます: quem dá ＋ が, quem recebe (eu) ＋ に, a coisa ＋ を. あねが わたしに ハンカチを くれました = “minha irmã me deu um lenço”."},
+"x703":{"tr": "A: Esta é a foto que você tirou? B: Sim, tirei ontem no parque.", "rl": "あなたが とった ＋ しゃしん: a oração “que você tirou” qualifica しゃしん. Dentro dela, o sujeito leva が, não は."},
+"x704":{"tr": "A: Este guarda-chuva é seu? B: Não, o meu é um guarda-chuva azul.", "rl": "この かさは あなたのですか — あなたの ＋ です: o の substitui かさ, que já apareceu (“é seu?”). B usa o mesmo recurso: わたしのは."},
+"x705":{"tr": "A: Qual é o carro do Tanaka? B: É aquele carro branco.", "rl": "どれ escolhe uma coisa entre várias e ocupa o lugar da resposta, antes de ですか."},
+"x706":{"tr": "Escrevemos textos sobre viagens. (1) Texto da Lin: Nas férias de verão fui a Hokkaido. Subi montanhas com amigos, comi peixe gostoso etc. Foi muito divertido. Da próxima vez quero ir no inverno. (2) Texto do Tom: Semana passada fui a um templo em Quioto. Era muito tranquilo e bonito. É melhor vocês irem também. Mas dentro do templo não é permitido tirar fotos. Tomem cuidado.", "rl": "Dois relatos de viagem: o destino, um desejo para a próxima vez, um conselho e uma proibição."},
+"x707":{"tr": "A: Você vai pegar o trem-bala de que horas? B: Vou pegar o trem-bala das 11.", "rl": "の liga o horário ao veículo e diz qual é."},
+"x708":{"tr": "A: Quanto custaram esses sapatos? B: Não lembro bem, mas foram uns 5.000 ienes.", "rl": "くらい／ぐらい aproxima preços, quantidades e durações."},
+"x709":{"tr": "A: Como você vai de casa até a faculdade? B: Vou de bicicleta.", "rl": "どうやって pergunta o modo ou meio; a resposta usa で: じてんしゃで."},
+"x710":{"tr": "A: Você já entregou o relatório? B: Não, ainda não. Entrego amanhã.", "rl": "É a resposta a もう〜ましたか quando a ação está pendente e ainda vai acontecer."},
+"x711":{"tr": "A: Onde você jantou ontem? B: Jantei num restaurante perto da estação.", "rl": "ばんごはんは どこで たべましたか — o lugar onde a AÇÃO acontece leva で; por isso a resposta também traz みせで."},
+"x712":{"tr": "A: O que você faz toda noite antes de dormir? B: Leio livros.", "rl": "ねる まえに = “antes de dormir”: verbo na forma de dicionário ＋ まえ ＋ に. は destaca esse momento como assunto da pergunta: ねる まえには なにを しますか."},
+"x713":{"tr": "A: Onde você mora? B: Moro num lugar a uns 10 minutos a pé da estação.", "rl": "くらい aproxima a duração, e の liga essa medida ao substantivo."},
+"x714":{"tr": "Escrevemos e lemos na turma textos sobre \"meu hobby\". (1) Texto da Ana: Meu hobby é cozinhar. Desde que vim para o Japão, cozinho comida japonesa todos os dias. Agora quero fazer sushi. Pessoal, me indiquem um restaurante de sushi gostoso. (2) Texto do Nick: Meu hobby é escalar montanhas. Eu adoro montanhas, mas meu irmão mais novo não gosta muito. Mesmo assim, no mês que vem pretendo subir o monte Fuji com ele.", "rl": "Dois textos sobre hobbies: quando algo começou, um pedido, um contraste e um plano."},
+"x715":{"tr": "Amanhã volto para o meu país de avião.", "rl": "で marca o meio de transporte."},
+"x716":{"tr": "Na semana passada, comprei bolsa, sapatos etc. na loja de departamentos.", "rl": "や cita exemplos e など fecha a lista aberta."},
+"x717":{"tr": "Todas as manhãs saio de casa por volta das 7.", "rl": "Com 出ます, o lugar de onde se sai leva を."},
+"x718":{"tr": "Ontem encontrei o Tanaka no supermercado.", "rl": "田中さんに 会いました — 会います marca com に a pessoa encontrada."},
+"x719":{"tr": "Foi meu pai que fez a estante lá de casa, no ano passado.", "rl": "ほんだなは é o assunto; が marca quem fez a ação."},
+"x720":{"tr": "Hoje comprei maçãs na quitanda. Estavam cinco por 1.000 ienes.", "rl": "Quantidade ＋ で marca o conjunto ao qual o preço se aplica."},
+"x721":{"tr": "Ontem fez um pouco de frio, mas hoje não está frio.", "rl": "きのうは… 今日は… — は destaca os dois dias em CONTRASTE: “ontem fez um pouco de frio, mas hoje não”."},
+"x722":{"tr": "Minamimachi tem um mar bonito e é tranquila.", "rl": "NA-adjetivo ＋ で liga a primeira qualidade à seguinte."},
+"x723":{"tr": "Maekawa: \"Hayashi, a câmera que está aí é sua?\"", "rl": "そこ é lugar e pode receber に; o lugar fica perto de quem ouve."},
+"x724":{"tr": "A: Semana passada esquiei pela primeira vez. B: É mesmo? Como foi? A: Foi muito divertido.", "rl": "いかがでしたか = “como foi?”, forma polida de どうでしたか. A responde avaliando: とても 楽しかったです."},
+"x725":{"tr": "Mori: \"Ken, as aulas da faculdade já começaram?\" Ken: \"Não, ainda não. Começam semana que vem.\"", "rl": "いいえ、まだです responde a \"já começou?\" quando ainda não aconteceu; as aulas começam na semana que vem."},
+"x726":{"tr": "Meu pai lê o jornal todas as manhãs tomando café.", "rl": "ながら se liga à raiz da forma ます (飲みます → 飲み)."},
+"x727":{"tr": "Quando eu era pequeno, não gostava de nattō.", "rl": "NA-adjetivo: じゃありません ＋ でした forma a negativa polida no passado."},
+"x728":{"tr": "(Numa confeitaria) Atendente: \"Bem-vindo.\" Yamashita: \"Com licença, dois bolos de morango, por favor.\"", "rl": "N を（quantidade）ください é a forma de pedir numa loja."},
+"x729":{"tr": "Lee: \"Domingo vou estudar com a Ann na minha casa. Kim, não quer vir também?\"", "rl": "〜ませんか faz um convite para uma ação futura."},
+"x730":{"tr": "A: Com licença, vire à direita no próximo semáforo, por favor. B: Certo.", "rl": "しんごうを (o ponto por onde se passa ao virar) ＋ 右に (para que lado) ＋ まがって ください."},
+"x731":{"tr": "No domingo saí com o filho do meu irmão mais velho.", "rl": "兄の 子ども (o filho do irmão mais velho) ＋ と いっしょに (junto com). と marca com quem se faz a ação."},
+"x732":{"tr": "O doce que comprei ontem era redondo e de cor bonita.", "rl": "おかしは まるくて 色が きれいでした — まるい vira まるくて para somar a segunda característica; em 色が きれい, が marca a parte que é avaliada."},
+"x733":{"tr": "Comprei uma revista na livraria que fica perto da estação.", "rl": "駅の 近くに ある ＋ 本屋: a oração “que fica perto da estação” qualifica 本屋 e vem antes dele."},
+"x734":{"tr": "O chá preto estrangeiro que ganhei de um amigo na semana passada estava muito gostoso.", "rl": "ともだちに もらった = “que ganhei de um amigo”: com もらいます, quem dá leva に. Essa oração qualifica 外国の こうちゃ."},
+"x735":{"tr": "Nin e Mei escreveram redações sobre \"minha bebida favorita\" e as leem para a turma. (1) Redação da Nin: Minha bebida favorita é suco de fruta. O suco de que mais gosto é o de melancia. No meu país há em várias lojas. Mas no Japão não conheço loja que venda. No Japão, o suco de que gosto é o de maçã. Pessoal, de que suco vocês gostam? Me digam o seu suco favorito. (2) Redação da Mei: Adoro o café que tomo em cafeterias. Semana passada também tomei um café gostoso numa cafeteria. O sábado passado estava com tempo bom. Depois de fazer compras à tarde, entrei numa cafeteria. O nome é \"Hana\". O café do \"Hana\" era barato. Tomei duas xícaras. Semana que vem também vou tomar café no \"Hana\".", "rl": "Dois textos sobre bebidas favoritas: um contraste, um pedido aos colegas, um fato passado e um plano."},
+"x736":{"tr": "Tenho aulas de violão duas vezes por mês.", "rl": "Período ＋ に ＋ número de vezes indica a frequência."},
+"x737":{"tr": "No domingo faço compras, passeio etc.", "rl": "や liga exemplos de atividades."},
+"x738":{"tr": "Minha mãe trabalha num banco.", "rl": "で marca o lugar onde a ação acontece."},
+"x739":{"tr": "Eu quero uma câmera nova.", "rl": "ほしい é adjetivo; a coisa desejada leva が."},
+"x740":{"tr": "Ontem fui à loja de departamentos, mas não comprei nada.", "rl": "何も ＋ verbo negativo nega tudo."},
+"x741":{"tr": "O ramen do refeitório A é muito mais gostoso que o ramen do refeitório da universidade.", "rl": "ずっと intensifica a diferença numa comparação com より."},
+"x742":{"tr": "(Numa loja) A: Quanto custa esta caneta? B: 100 ienes.", "rl": "いくら pergunta o preço; a resposta dá o valor: 100円です."},
+"x743":{"tr": "Ontem à noite, li um livro antes de dormir.", "rl": "前に pede o verbo na forma de dicionário, mesmo numa frase no passado."},
+"x744":{"tr": "Lee: \"Hayashi, você está com muita bagagem. Quer que eu carregue um pouco?\" Hayashi: \"Ah, obrigado. Por favor.\"", "rl": "Vましょうか oferece ajuda; Hayashi aceita com おねがいします."},
+"x745":{"tr": "Uso todos os dias a câmera que meu avô me deu de aniversário.", "rl": "そふが くれた ＋ カメラ: “a câmera que meu avô me deu”. くれます: quem dá a mim leva が. 毎日 vem antes do verbo final."},
+"x746":{"tr": "Neste verão, não vou à praia; vou à montanha.", "rl": "夏は (quando) ＋ 海では なくて 山に — A では なくて B nega A e apresenta B."},
+"x747":{"tr": "Todas as manhãs, limpo o quarto e depois saio de casa.", "rl": "そうじしてから (depois de limpar) ＋ 家を 出ます. Vて ＋ から marca a ação que vem antes."},
+"x748":{"tr": "Os estudantes estrangeiros Brown e Le escreveram redações e leram para a turma. (1) Redação do Brown: No domingo passado, vi um filme num cinema japonês pela primeira vez. Vi num cinema novo perto da estação. O cinema era espaçoso e muito bonito. Quero ir de novo. (2) Redação do Le: No sábado passado, cozinhei com amigos em casa. Fizemos dois pratos. Primeiro, fizemos onigiri. Depois, fizemos missoshiru de verduras. O onigiri foi um pouco difícil. Mas o missoshiru foi fácil. O onigiri e o missoshiru que fizemos com os amigos estavam gostosos.", "rl": "Dois relatos: um cinema novo e um dia de cozinha com amigos."},
+"x749":{"tr": "Toda semana nado na piscina às segundas e quintas.", "rl": "と liga os dois substantivos numa lista completa; に vem depois do último."},
+"x750":{"tr": "A: Amanhã não quer jogar tênis comigo no parque? B: Boa ideia, vamos. A: Então nos encontramos na estação às 10.", "rl": "Para aceitar um convite com 〜ませんか, responde-se com 〜ましょう."},
+"x751":{"tr": "O Yamada disse: \"Amanhã estou ocupado\".", "rl": "と marca o conteúdo daquilo que foi dito (a citação)."},
+"x752":{"tr": "(Em casa) Lá fora está chovendo. Antes de sair, feche a janela, por favor.", "rl": "Vる ＋ まえに: a ação pedida acontece antes da outra."},
+"x753":{"tr": "A: Até que horas o supermercado fica aberto, a partir das 9 da manhã? B: Até as 10 da noite.", "rl": "あさ 9じから (o início, já sabido) ＋ なんじまで (o fim, que se pergunta). B responde com o fim: よる 10じまで."},
+"x754":{"tr": "A: Das frutas, de qual você mais gosta? B: Gosto mais de maçã.", "rl": "くだものの なかで (o grupo) ＋ なにが (o que se pergunta, com が) ＋ いちばん すきですか."},
+"x755":{"tr": "Lemos na turma textos sobre \"minha família\". (1) Texto da Lisa: Minha família tem quatro pessoas. Tenho pai, mãe e um irmão mais velho. Meu irmão faz faculdade em Tóquio, por isso agora não moramos juntos. Mas conversamos por telefone toda noite, então não me sinto muito sozinha. (2) Texto do Tom: Meus avós moram na Inglaterra. No verão do ano que vem, pretendemos ir à Inglaterra em família.", "rl": "Dois textos sobre a família: quem são, um motivo, あまり com negativa e um plano."},
+"x756":{"tr": "A: Qual bolsa é a sua? B: É aquela bolsa preta.", "rl": "Antes de substantivo, o interrogativo de escolha é どの; どれ fica sozinho."},
+"x757":{"tr": "(No hospital) Médico: \"O que houve hoje?\" Homem: \"Estou com dor de barriga.\"", "rl": "いたい é adjetivo; a parte que dói leva が."},
+"x758":{"tr": "A: Do que você gosta mais, carne ou peixe? B: Gosto mais de peixe do que de carne.", "rl": "より marca o termo de comparação; の ほうが, o que vence."},
+"x759":{"tr": "A: Com licença, onde fica a biblioteca? B: Fica ao lado do supermercado. A: Obrigado.", "rl": "O lugar onde algo está leva に, e uma construção existe com あります."},
+"x760":{"tr": "Hoje de manhã o vento estava forte.", "rl": "が marca aquilo que o adjetivo descreve."},
+"x761":{"tr": "A: Todos os dias, como você volta para casa? B: Volto de trem.", "rl": "うちへは (destino, com は) ＋ なんで (com que meio) ＋ かえりますか. Aqui なんで = 何で, “com o quê”; a resposta でんしゃで confirma que se pergunta o meio, não o motivo."},
+"x762":{"tr": "A: Onde está o gato agora? B: Está embaixo da mesa.", "rl": "ねこは (tópico) ＋ いま (quando) ＋ どこに (onde) ＋ いますか. Animal usa います; o lugar leva に."},
+"x763":{"tr": "Escrevemos textos sobre \"minha estação favorita\" e lemos na turma. (1) Texto da Ana: Eu gosto do outono. É porque é fresco e a comida é gostosa. O outono do meu país é mais curto que o outono do Japão. (2) Texto do Ken: Eu gosto da primavera. Na primavera, faço hanami, piquenique etc. no parque. Na primavera do ano que vem, pretendo ir a Quioto com amigos.", "rl": "Dois textos sobre estações: motivo, comparação, lista de exemplos e plano."},
+"x179":{"tr": "Exemplo: わたしは りんごを たべます = Eu como maçã (sujeito – objeto – verbo).", "rl": "O japonês segue a ordem sujeito – objeto – verbo: o verbo fecha a frase."},
+"x328":{"tr": "Eu como maçã.", "rl": "A ordem é sujeito – objeto – verbo: o verbo たべます fecha a frase."},
+"x379":{"tr": "Quero um mais resistente.", "rl": "Em じょうぶなのが, の ocupa o lugar de um objeto já mencionado (\"um resistente\")."},
+"x393":{"tr": "A: Ontem você fez alguma coisa? B: Não, não fiz nada.", "rl": "なにか + pergunta = \"alguma coisa\"; なにも + verbo negativo = \"nada\"."},
+"x394":{"tr": "Forma certa: やすみの ひは なにも しませんでした = No feriado não fiz nada.", "rl": "\"Nada\" é なにも + verbo negativo. なんでも pede verbo afirmativo (\"qualquer coisa\")."},
+"x403":{"tr": "Forma certa: きれいに そうじしました = Fiz uma limpeza caprichada.", "rl": "Antes de verbo, adjetivo な leva に (きれいに); adjetivo い troca い por く (はやく)."},
+"x409":{"tr": "Você comeu? (ごはん、たべた？)", "rl": "Na fala casual, を costuma cair: ごはん（を）たべた？"},
+"x410":{"tr": "Amanhã você está livre? (あした、ひま？)", "rl": "Na fala casual, o は de tópico costuma cair: あした（は）ひま？"},
+"x411":{"tr": "Forma certa: きのう ともだちに あった = Ontem encontrei um amigo.", "rl": "を, は e が podem cair na fala casual, mas に de あう (com quem) não cai."},
+"x427":{"tr": "Comi uma comida chamada nattō.", "rl": "A という B apresenta um nome que o ouvinte não conhece: 「なっとう」という たべもの."},
+"x446":{"tr": "Amanhã você está livre? (entre amigos)", "rl": "Na pergunta casual, caem です e か; para adjetivo な e substantivo, cai também だ: あした、ひま？"},
+"x447":{"tr": "Você vai no domingo? (entre amigos)", "rl": "Pergunta casual: forma simples do verbo + entonação de pergunta, sem か: にちようび、いく？"},
+"x452":{"tr": "Forma certa: ちちが とった しゃしん = a foto que meu pai tirou.", "rl": "Dentro da oração que qualifica o substantivo, o sujeito leva が (ou の), não は."},
+"x460":{"tr": "Aceita um bolo? (oferecendo ao professor)", "rl": "Para oferecer algo com polidez: 〜は いかがですか. Perguntar a vontade (〜たいですか) a um superior soa indelicado."},
+"x461":{"tr": "Desculpe, hoje é que… (fica difícil).", "rl": "A frase interrompida (ちょっと……) recusa sem dizer \"não quero\" diretamente."},
+"x463":{"tr": "Não, obrigado. (recusando uma lembrança)", "rl": "いいえ、けっこうです é a recusa educada padrão."},
+"x464":{"tr": "Aceita um café? (oferecendo ao professor)", "rl": "Para oferecer com polidez: コーヒーは いかがですか. 〜が ほしいですか soa indelicado com um superior."},
+"x471":{"tr": "Com licença, é que eu queria perguntar o caminho…", "rl": "Aqui が não opõe ideias: introduz o assunto e prepara o pedido."},
+"x481":{"tr": "Faço a lição de casa ouvindo música.", "rl": "ながら liga duas ações simultâneas, normalmente da mesma pessoa; a ação principal fica no fim da frase."}
+};
+/* Quadros de formação: aparecem só nos pontos em que a forma muda conforme o
+   tipo de palavra. {…} = parte destacada. Revisados à mão (nov/2026). */
+const FORM_TABLE={
+  naru:{c:'Exemplos no não passado.',r:[
+    ['Adjetivo い','tira o い ＋ {く} ＋ なる','あかる{く} なる（いい → {よく} なる）'],
+    ['Adjetivo な','＋ {に} ＋ なる','きれい{に} なる'],
+    ['Substantivo','＋ {に} ＋ なる','せんせい{に} なる']]},
+  naruSuru:{h:['Mudança','Estrutura','Exemplo'],r:[
+    ['Espontânea (aconteceu)','〜く／〜に ＋ {なる}','へやが あかるく {なりました}'],
+    ['Provocada (alguém fez)','〜く／〜に ＋ {する}','へやを あかるく {しました}']]},
+  adverbial:{c:'Adjetivo dizendo COMO a ação é feita.',r:[
+    ['Adjetivo い','tira o い ＋ {く} ＋ verbo','はや{く} おきます（いい → {よく}）'],
+    ['Adjetivo な','＋ {に} ＋ verbo','しずか{に} はなします']]},
+  toki:{c:'Verbo: forma る = a ação ainda não terminou (いく とき, a caminho); forma た = já terminou (いった とき, depois de chegar).',r:[
+    ['Substantivo','＋ {の} ＋ とき','こども{の} とき'],
+    ['Adjetivo な','＋ {な} ＋ とき','ひま{な} とき'],
+    ['Adjetivo い','direto ＋ とき','いそがしい とき'],
+    ['Verbo','forma simples ＋ とき','いく とき／いった とき']]},
+  node:{c:'Afirmativo, não passado, registro simples. No passado: がくせいだったので, たかかったので, いったので.',r:[
+    ['Substantivo','＋ {な} ＋ ので','がくせい{な}ので'],
+    ['Adjetivo な','＋ {な} ＋ ので','しずか{な}ので'],
+    ['Adjetivo い','direto ＋ ので','たかいので'],
+    ['Verbo','forma simples ＋ ので','いくので']]},
+  kara:{c:'から aceita forma polida ou simples; com substantivo e adjetivo な, a forma simples leva だ.',r:[
+    ['Substantivo','＋ {です／だ} ＋ から','がくせい{です}から／がくせい{だ}から'],
+    ['Adjetivo な','＋ {です／だ} ＋ から','しずか{です}から／しずか{だ}から'],
+    ['Adjetivo い','（＋ です）＋ から','たかいですから／たかいから'],
+    ['Verbo','ます ou forma simples ＋ から','いきますから／いくから']]},
+  omou:{c:'Antes de と おもいます vem sempre a forma simples.',r:[
+    ['Substantivo','＋ {だ} ＋ と おもいます','がくせい{だ}と おもいます'],
+    ['Adjetivo な','＋ {だ} ＋ と おもいます','すき{だ}と おもいます'],
+    ['Adjetivo い','direto ＋ と おもいます','たかいと おもいます'],
+    ['Verbo','forma simples ＋ と おもいます','いくと おもいます']]},
+  ndesu:{r:[
+    ['Substantivo','＋ {な} ＋ んです','がくせい{な}んです'],
+    ['Adjetivo な','＋ {な} ＋ んです','ゆうめい{な}んです'],
+    ['Adjetivo い','direto ＋ んです','いたいんです'],
+    ['Verbo','forma simples ＋ んです','いくんです']]},
+  sukiNoga:{c:'Para gostar de uma ação ou qualidade, a palavra vira substantivo com の.',r:[
+    ['Verbo','forma る ＋ {の}が すきです','みる{の}が すきです'],
+    ['Adjetivo い','direto ＋ {の}が すきです','あつい{の}が すきです'],
+    ['Adjetivo な','＋ {な} ＋ のが すきです','しずか{な}のが すきです'],
+    ['Substantivo','direto ＋ が すきです','なつが すきです']]},
+  rentai:{c:'Dentro da oração que qualifica, o sujeito leva が (ou の), não は.',r:[
+    ['Substantivo','＋ {の} ＋ substantivo','にほん{の} くるま'],
+    ['Adjetivo な','＋ {な} ＋ substantivo','しずか{な} へや'],
+    ['Adjetivo い','direto ＋ substantivo','たかい ビル'],
+    ['Verbo','forma simples ＋ substantivo','ははが つくった ケーキ']]},
+  kute:{c:'Liga qualidades na mesma frase.',r:[
+    ['Adjetivo い','tira o い ＋ {くて}','やす{くて}、べんりです（いい → {よくて}）'],
+    ['Adjetivo な','＋ {で}','にぎやか{で}、おもしろいです'],
+    ['Substantivo','＋ {で}','だいがくせい{で}、…'],
+    ['Negativa (い)','〜く{なくて}','からく{なくて}、おいしいです']]},
+  passado:{c:'Passado em registro polido.',r:[
+    ['Adjetivo い','tira o い ＋ {かったです}','さむ{かったです}（いい → {よかったです}）'],
+    ['Adjetivo な','＋ {でした}','たいへん{でした}'],
+    ['Substantivo','＋ {でした}','あめ{でした}'],
+    ['Negativa い','〜く{なかったです}','おもしろく{なかったです}'],
+    ['Negativa な／subst.','〜{じゃなかったです}','すき{じゃなかったです}']]},
+  negativa:{c:'Negativa polida no presente.',r:[
+    ['Adjetivo い','tira o い ＋ {くないです}','たか{くないです}（いい → {よくないです}）'],
+    ['Adjetivo な','＋ {じゃないです}','しずか{じゃないです}'],
+    ['Substantivo','＋ {じゃないです}','がくせい{じゃないです}'],
+    ['Verbo','〜{ません}','いき{ません}']]},
+  formal:{c:'Registro formal (avisos, textos escritos); mesmo sentido de じゃないです／くないです.',r:[
+    ['Substantivo','＋ {ではありません}','でぐち{ではありません}'],
+    ['Adjetivo な','＋ {ではありません}','しずか{ではありません}'],
+    ['Adjetivo い','tira o い ＋ {くありません}','たか{くありません}（いい → {よくありません}）'],
+    ['Verbo','〜{ません}','いき{ません}']]},
+  sou:{c:'Julgamento pela aparência. Diante de substantivo: 〜そうな ＋ substantivo.',r:[
+    ['Adjetivo い','tira o い ＋ {そう}','おいし{そう}です（いい → {よさそう}）'],
+    ['Adjetivo な','＋ {そう}','べんり{そう}です'],
+    ['Diante de subst.','〜{そうな} ＋ substantivo','おいし{そうな} おべんとう']]},
+  sugiru:{r:[
+    ['Adjetivo い','tira o い ＋ {すぎます}','さむ{すぎます}'],
+    ['Adjetivo な','＋ {すぎます}','しずか{すぎます}'],
+    ['Verbo','raiz de ます ＋ {すぎます}','たべ{すぎます}']]},
+  deshou:{r:[
+    ['Substantivo','＋ {でしょう}','がくせい{でしょう}'],
+    ['Adjetivo な','＋ {でしょう}','しずか{でしょう}'],
+    ['Adjetivo い','direto ＋ でしょう','さむいでしょう'],
+    ['Verbo','forma simples ＋ でしょう','ふるでしょう']]},
+  kedo:{c:'けど é casual; が (ですが／ますが) é a versão formal.',r:[
+    ['Substantivo','＋ {だ} ＋ けど','がくせい{だ}けど'],
+    ['Adjetivo な','＋ {だ} ＋ けど','しずか{だ}けど'],
+    ['Adjetivo い','direto ＋ けど','たのしいけど'],
+    ['Verbo','forma simples ＋ けど','いくけど']]},
+  futsuu:{h:['Tipo','Polida','Simples'],c:'Na pergunta casual, cai か; com substantivo e adjetivo な, cai também だ: ひま？',r:[
+    ['Substantivo','がくせいです','がくせい{だ}'],
+    ['Adjetivo な','ひまです','ひま{だ}'],
+    ['Adjetivo い','たかいです','たかい'],
+    ['Verbo','いきます','{いく}'],
+    ['Verbo negativo','いきません','いか{ない}'],
+    ['Verbo passado','いきました','い{った}']]},
+  maeAto:{h:['Quando','Estrutura','Exemplo'],r:[
+    ['Antes (verbo)','forma {る} ＋ まえに','ね{る} まえに'],
+    ['Antes (subst.)','＋ {の} ＋ まえに','しょくじ{の} まえに'],
+    ['Depois (verbo)','forma {た} ＋ あとで','たべ{た} あとで'],
+    ['Depois (subst.)','＋ {の} ＋ あとで','えいが{の} あとで']]},
+  nominal:{h:['Uso','Estrutura','Exemplo'],r:[
+    ['Verbo como substantivo','forma る ＋ {こと}','しゅみは きく{こと}です'],
+    ['Verbo como substantivo','forma る ＋ {の}','はなす{の}が おもしろいです'],
+    ['Capacidade','forma る ＋ {ことが できます}','はなす{ことが できます}']]},
+  tameni:{r:[
+    ['Verbo','forma る ＋ ために','いく ために'],
+    ['Substantivo','＋ {の} ＋ ために','しけん{の} ために']]}
+};
+/* ponto gramatical → quadro */
+const FORM_OF={naru:'naru',naritai:'naru','naru-suru':'naruSuru','adverbial-ku':'adverbial',toki:'toki',node:'node',
+  'kara-motivo':'kara','to-omoimasu':'omou','n-desu':'ndesu','suki-no-ga':'sukiNoga',rentai:'rentai','naadj-attrib':'rentai',
+  'kute-de':'kute','kute-motivo':'kute','past-iadj':'passado','past-naadj':'passado',iadj:'negativa',naadj:'negativa',
+  'suki-neg':'negativa','dewa-arimasen':'formal','sou-desu':'sou','sou-na':'sou',sugiru:'sugiru',suginaide:'sugiru',
+  deshou:'deshou',kedo:'kedo',futsuukei:'futsuu','mae-ni-v':'maeAto','mae-ni-n':'maeAto',
+  'ato-de-v':'maeAto','ato-de-n':'maeAto','koto-nominal':'nominal','no-nominal':'nominal','koto-ga-dekiru':'nominal',
+  'tame-ni':'tameni'};
+
 function feedbackHtml(x,g){
   const html=feedbackBody(x,g);
   const btn=`<div class="fb-chat" data-nochat><button type="button" class="chat-btn" onclick="askChatGPT()"
       title="Perguntar ao ChatGPT" aria-label="Perguntar ao ChatGPT">${CHAT_ICON}<span>ChatGPT</span></button></div>`;
   return html.replace(/^(\s*<div class="fb [^"]*">)/,'$1'+btn);
 }
+/* Quadro de formação: tabela compacta (vira linhas empilhadas no celular).
+   {…} nos dados = parte destacada; cada pedaço passa pelo furigana. */
+function fmtCell(t){
+  return String(t).split(/(\{[^}]*\})/).map(p=>p.startsWith('{')?`<b class="fk">${jx(p.slice(1,-1),true)}</b>`:jx(p,true)).join('');
+}
+function formTableHtml(gid){
+  const T=FORM_TABLE[FORM_OF[gid]]; if(!T) return '';
+  const H=T.h||['Tipo','Estrutura','Exemplo'];
+  return `<div class="fline fl-form"><span class="fl-t">Formação</span>
+    <table class="ftab"><thead><tr>${H.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+      T.r.map(r=>`<tr>${r.map((c,i)=>`<td data-k="${esc(H[i])}"${i?' class="jp"':''}>${i?fmtCell(c):esc(c)}</td>`).join('')}</tr>`).join('')
+    }</tbody></table>${T.c?`<div class="ftab-c">${jx(T.c,true)}</div>`:''}</div>`;
+}
+/* Frase ★ completa, com o trecho da posição ★ destacado. */
+function starAssembled(x){
+  const ext=isExt(x),op=optsOf(x);
+  const mid=x.ord.map((i,pos)=>pos===x.star?`<mark class="stk">${op[i]}</mark>`:op[i]).join(' ');
+  return `${jv(x.pre||'',ext)}${mid}${jv(x.post||'',ext)}`.replace(/<br\s*\/?>/gi,' ');
+}
+/* Texto do cloze com as lacunas preenchidas pela resposta correta. */
+function clozeFilled(x,P){
+  return jv(esc(x.tx),isExt(x)).replace(/｛(\d+)｝/g,(m,n)=>{
+    const i=n-1,b=x.bl[i],p=P&&P[i]; if(!b) return m;
+    return `<mark class="czf ${p&&!p.ok?'bad':'good'}"><span class="czn">${n}</span>${jans(x,b.o[b.a],b.o)}</mark>`;
+  });
+}
+/* "Ver explicação detalhada": o conteúdo antigo que ainda é útil, recolhido. */
+function detailsHtml(inner){
+  inner=inner.filter(Boolean).join('');
+  return inner?`<details class="fb-more"><summary><span data-nochat>Ver explicação detalhada</span></summary>${inner}</details>`:'';
+}
+const fl=(t,html,cls)=>html?`<div class="fline${cls?' '+cls:''}"><span class="fl-t">${t}</span>${html}</div>`:'';
+
 function feedbackBody(x,g){
   const res=V.graded.res,ok=res==='ok'||res==='guess';
   const cls=(res==='idk'||res==='guess')?'idk':(ok?'good':'bad');
   const head=res==='ok'?'✓ Correto':
              res==='guess'?'✓ Correto<span data-nochat> — você marcou como chute</span>':
              res==='idk'?'Vamos ver juntos':'✗ Ainda não';
-  /* Cloze continua julgando cada lacuna de modo independente. Se tudo foi
-     certo, evita-se a parede de texto; erro/“não sei” abre o detalhe. */
+  const F=FBX[x.id]||{};
+  const gs=primaryGrammars(x,g&&g.id), gid=(gs[0]&&gs[0].id)||(g&&g.id);
+  const tr=F.tr?fl('Tradução',`<span class="fl-tr">${jx(F.tr)}</span>`):'';
+  const idk=res==='idk'?`<div class="fline muted" data-nochat>${idkNote()}</div>`:'';
+
+  /* ---- texto com lacunas ---- */
   if(x.t==='cloze'&&V.graded.parts){
     const P=V.graded.parts,acertos=P.filter(p=>p.ok).length;
-    if(acertos===P.length&&res==='ok')return `<div class="fb good">
-      <div class="verdict">✓ ${acertos} de ${P.length} lacunas corretas</div>
-      ${x.w?`<div class="fline"><span class="fl-t">Ponto-chave</span>${jx(x.w)}</div>`:''}</div>`;
-    const cls2=acertos===P.length?'good':(acertos===0?'bad':'idk');
+    const cls2=res==='idk'?'idk':acertos===P.length?'good':(acertos===0?'bad':'idk');
+    const lac=x.bl.map((b,i)=>{
+      const p=P[i];
+      return `<li><span class="czn">${i+1}</span>
+        <span class="jp ${p.ok?'good':'bad'}">${jans(x,p.expected,b.o)}</span>${
+        !p.ok&&p.chosen?` <span class="muted">(você: <span class="jp">${jans(x,p.chosen,b.o)}</span>)</span>`:''}
+        — ${jx(b.w||'')}</li>`;}).join('');
     return `<div class="fb ${cls2}">
-      <div class="verdict">${acertos} de ${P.length} lacunas corretas</div>
-      ${P.map((p,i)=>{
-        const b=x.bl[i],gb=GMAP[b.g],brule=feedbackRuleHtml(b,gb?[gb]:[],true);
-        return `<div class="czfb ${p.ok?'good':'bad'}">
-          <div class="czfb-h"><span class="czn">${i+1}</span>
-            ${!p.ok&&p.chosen?`<span class="muted">você marcou <span class="jp bad">${jans(x,p.chosen,b.o)}</span> · </span>`:''}
-            ${!p.ok&&!p.chosen?'<span class="muted">em branco · </span>':''}
-            <span class="jp good">${jans(x,p.expected,b.o)}</span></div>
-          <div class="czfb-w">${jx(b.w||'')}</div>
-          ${b.ctx?`<div class="czfb-ctx"><b>No texto:</b> ${jx(b.ctx)}</div>`:''}
-          ${brule?`<div class="muted" style="margin-top:4px">Regra: ${brule}</div>`:''}
-        </div>`;}).join('')}
-      ${x.w?`<div class="fline"><span class="fl-t">Sobre o texto</span>${jx(x.w)}</div>`:''}
-      ${res==='idk'?`<div class="fline muted" data-nochat>${idkNote()}</div>`:''}
-    </div>`;
+      <div class="verdict">${acertos===P.length&&res!=='idk'?'✓ ':''}${acertos} de ${P.length} lacunas corretas</div>
+      ${fl('Texto completo',`<div class="czfull jp">${clozeFilled(x,P)}</div>`)}
+      ${tr}
+      ${fl('Cada lacuna',`<ol class="czlist">${lac}</ol>`)}
+      ${detailsHtml([
+        x.bl.some(b=>b.ctx)?fl('No texto',x.bl.map((b,i)=>b.ctx?`<div><span class="czn">${i+1}</span> ${jx(b.ctx)}</div>`:'').join('')):'',
+        x.w?fl('Sobre o texto',jx(x.w)):''])}
+      ${idk}</div>`;
   }
-  const gs=primaryGrammars(x,g&&g.id),point=feedbackPoint(x,gs),ct=feedbackContrast(x);
+
+  /* ---- múltipla escolha e ★ ---- */
   const exp=x.t==='star'?x.tk[x.ord[x.star]]:expectedText(x);
   const chosen=V.graded.chosen;
   let reason='';
   if(res==='bad'&&x.t==='mc'&&chosen&&x.wr&&x.wr[chosen])reason=x.wr[chosen];
   else if(res==='bad'&&x.t==='mc'&&chosen&&PART_WHY[chosen])reason=PART_WHY[chosen];
+  /* ★: a frase montada já mostra a ordem; só entra um porquê específico */
+  else if(res==='bad'&&x.t==='star')reason=answerWhy(x,chosen);
   else if(res==='bad')reason=(x.t==='mc'?'':answerWhy(x,chosen))||genericWrongWhy(x);
-  const rules=feedbackRuleHtml(x,gs,false);
-  const starOrder=x.t==='star'&&(res==='bad'||res==='idk')?`
-    <div class="fline"><span class="fl-t">Ordem correta</span><span class="jp">${x.ord.map((i,pos)=>
-      `<span class="stfrag${pos===x.star?' on':''}">${optsOf(x)[i]}</span>`).join('<span class="starrow">→</span>')}</span></div>
-    <div class="fline"><span class="fl-t">Frase montada</span><span class="jp good" style="font-size:16px">${jx(starSentence(x),isExt(x))}</span></div>`:'';
-  if(res==='ok'){
-    /* `okfb` (opcional) separa o acerto em blocos curtos: tradução (só a que
-       já existe escrita na atividade), ponto-chave e forma. Sem `okfb`, o
-       acerto continua com o ponto-chave único de sempre. Erro, “Não sei” e
-       chute não usam este campo. */
-    const ok=x.okfb;
-    if(ok&&(ok.tr||ok.pt||ok.fm)){
-      const bloco=(t,v)=>v?`<div class="fline"><span class="fl-t">${t}</span><span class="fl-tr">${jx(v).replace(/\n/g,'<br>')}</span></div>`:'';
-      return `<div class="fb good"><div class="verdict">${head}</div>
-        ${bloco('Tradução',ok.tr)}${bloco('Ponto-chave',ok.pt)}${bloco('Forma',ok.fm)}</div>`;
-    }
-    return `<div class="fb good"><div class="verdict">${head}</div>
-    ${point?`<div class="fline"><span class="fl-t">Ponto-chave</span>${jx(point)}</div>`:''}</div>`;
-  }
+  const rule=F.rl||feedbackPoint(x,gs);
+  const ans=res==='bad'&&chosen
+    ?fl('Sua resposta',`<span class="jp bad">${jans(x,chosen)}</span><span class="fl-sep">→</span><span class="fl-t2">${x.t==='star'?'correta em ★':'correta'}</span><span class="jp good">${jans(x,exp)}</span>`,'fl-ans')
+    :(res==='idk'?fl(x.t==='star'?'Fragmento correto em ★':'Resposta correta',`<span class="jp good">${jans(x,exp)}</span>`):'');
+  const star=x.t==='star'?fl('Frase montada',`<span class="jp stfull">${starAssembled(x)}</span>`):'';
+  const point=feedbackPoint(x,gs), rules=feedbackRuleHtml(x,gs,false), ct=feedbackContrast(x);
+  const okfb=x.okfb||{};
   return `<div class="fb ${cls}">
     <div class="verdict">${head}</div>
-    ${res==='bad'&&chosen?`<div class="fline"><span class="fl-t">Você marcou</span><span class="jp bad">${jans(x,chosen)}</span></div>`:''}
-    ${res==='bad'||res==='idk'?`<div class="fline"><span class="fl-t">${x.t==='star'?'Fragmento correto em ★':'Resposta correta'}</span><span class="jp good" style="font-size:16px">${jans(x,exp)}</span></div>`:''}
-    ${res==='bad'?`<div class="fline"><span class="fl-t">${x.t==='mc'?'Por que sua escolha não é a resposta':'Por que esta resposta não atende ao pedido'}</span>${jx(reason)}</div>`:''}
-    ${point?`<div class="fline"><span class="fl-t">Ponto-chave</span>${jx(point)}</div>`:''}
-    ${rules?`<div class="fline"><span class="fl-t">Regra utilizada</span>${rules}</div>`:''}
-    ${starOrder}
-    ${x.ne?`<div class="fline"><span class="fl-t">Outro exemplo da mesma regra</span>
-      <span class="jp" style="font-size:16px">${jx(x.ne[0])}</span><br><span class="muted">${esc(x.ne[1])}</span></div>`:''}
-    ${ct?`<div class="fline"><span class="fl-t">Contraste útil aqui</span><span class="jp">${jx(ct.t)}</span> — ${jx(ct.note)}</div>`:''}
-    ${res==='idk'?`<div class="fline muted" data-nochat>${idkNote()}</div>`:''}
+    ${ans}
+    ${res==='bad'&&reason?fl('Por que não',jx(reason)):''}
+    ${star}
+    ${tr}
+    ${fl('Regra',jx(rule))}
+    ${formTableHtml(gid)}
+    ${detailsHtml([
+      point&&point!==rule?fl('Ponto-chave',jx(point)):'',
+      okfb.fm?fl('Forma',jx(okfb.fm).replace(/\n/g,'<br>')):'',
+      rules?fl('Regra do ponto gramatical',rules):'',
+      x.ne?fl('Outro exemplo da mesma regra',`<span class="jp">${jx(x.ne[0])}</span><br><span class="muted">${esc(x.ne[1])}</span>`):'',
+      ct?fl('Contraste útil aqui',`<span class="jp">${jx(ct.t)}</span> — ${jx(ct.note)}`):''])}
+    ${idk}
   </div>`;
 }
 
@@ -12158,14 +12940,9 @@ function renderConfig(){
     <p class="lead">Marque as fontes e defina até onde as atividades podem alcançar. A revisão nunca cobra conteúdo que você não liberou.</p>
     <div class="h-sec">Fontes e alcance</div>
     ${blocks}
-    <div class="h-sec">Preferências</div>
-    <div class="card pad">
-      <div class="optrow" style="padding-top:0">
-        <div class="lbl"><b>Aceitar romaji quando previsto</b>
-          <span>Compatibilidade com a revisão inicial. O foco continua sendo kana e kanji.</span></div>
-        ${tglHtml(S.cfg.romaji,'S.cfg.romaji=!S.cfg.romaji;save();render()')}
-      </div>
-    </div>
+    <!-- A opção "Aceitar romaji" saiu em nov/2026: só afetava respostas
+         escritas, que já não entram na prática. cfg.romaji continua no
+         estado salvo, por compatibilidade, e não muda nada na correção. -->
     <div class="h-sec">Aparência</div>
     ${appearanceCard()}
     ${acctSettings()}
@@ -12323,9 +13100,11 @@ function takoOpen(){ return !!(V.tako&&V.tako.run===V.run&&V.tako.i===V.i); }
 function toggleTako(ev){
   if(ev) ev.stopPropagation();
   const pop=document.getElementById('takobox'), btn=document.querySelector('.tako-btn');
+  const tabs=on=>{ if(pop&&pop.querySelectorAll) pop.querySelectorAll('input,button').forEach(e=>e.setAttribute('tabindex',on?'0':'-1')); };
   if(takoOpen()){
     V.tako=null;
     if(pop&&pop.classList) pop.classList.remove('open');
+    tabs(false);
     if(btn){ btn.setAttribute('aria-expanded','false'); if(pop&&pop.contains&&pop.contains(document.activeElement)) btn.focus(); }
     return;
   }
@@ -12333,6 +13112,7 @@ function toggleTako(ev){
   if(!pop||!pop.classList){ render(); return; }
   const inp=document.getElementById('takoq'); if(inp) inp.value='';
   pop.classList.add('open');
+  tabs(true);
   if(btn) btn.setAttribute('aria-expanded','true');
   if(inp) inp.focus({preventScroll:true});
 }
@@ -12369,6 +13149,8 @@ function visibleText(html){
     .replace(/<span class="stfrag on">([^<]*)<\/span>/g,'$1 (★)')
     .replace(/<span class="fl-t">([^<]*)<\/span>/g,'\n$1:\n')
     .replace(/<span class="czn">([^<]*)<\/span>/g,'$1. ')
+    .replace(/<\/t[dh]>/gi,' | ').replace(/<\/tr>/gi,'\n')
+    .replace(/<mark class="stk">/g,'[★ ').replace(/<mark\b[^>]*>/g,'[').replace(/<\/mark>/g,']')
     .replace(/<br\s*\/?>/gi,'\n')
     .replace(/<\/?(div|p)\b[^>]*>/gi,'\n')
     .replace(/<[^>]+>/g,'')

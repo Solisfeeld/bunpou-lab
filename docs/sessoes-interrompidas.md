@@ -71,6 +71,6 @@ A sessão interrompida é local ao dispositivo em que foi iniciada. Se o login t
 
 ## Testes
 
-`tests/retomada.py`: navegador real com perfil persistente, 32 verificações. Cobre fechar e reabrir o navegador e a aba, atualizar a página, retomar antes e depois de responder e durante o feedback, tesoura, ordem, fila de reforço, cronômetro (23:15 após 3 dias), página oculta sem pausa, reconciliação de 10 min de timers suspensos, duas abas, descarte com confirmação, conclusão normal de uma sessão retomada e ausência de dupla contagem no SRS.
+`tests/retomada.py`: navegador real com perfil persistente, 31 verificações. Cobre fechar e reabrir o navegador e a aba, atualizar a página, retomar antes e depois de responder e durante o feedback, tesoura, ordem, fila de reforço, cronômetro (23:15 após 3 dias), página oculta sem pausa, reconciliação de 10 min de timers suspensos, duas abas, descarte com confirmação, conclusão normal de uma sessão retomada e ausência de dupla contagem no SRS.
 
 `tests/cronometro.py`: tempos medidos com espera real. Cobre 2 min com outra aba na frente (página oculta e timers congelados), 1 min de navegador minimizado (timers congelados), 30 s com outro aplicativo à frente, 90 s com a aba fechada, retomada, recarga da página e estabilidade da barra de rolagem.

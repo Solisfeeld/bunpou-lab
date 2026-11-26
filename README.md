@@ -22,7 +22,11 @@ Aplicação web para estudar e praticar gramática japonesa do JLPT N5. O conte�
 
 **Correção e revisão**
 
-- Feedback depois de cada resposta: a resposta correta, por que a alternativa escolhida não serve, o ponto-chave, a regra usada e outro exemplo. Quando faz sentido, também mostra um contraste com uma estrutura parecida.
+- Feedback curto depois de cada resposta: veredito, a resposta correta, por que a alternativa escolhida não serve, a tradução natural da frase e a regra em uma ou duas frases.
+  - Nos pontos de formação (なる, とき, ので, 〜くて…), uma tabela mostra como se monta cada tipo de palavra, com as exceções (いい → よく).
+  - Na ordenação ★, aparece a frase montada com o fragmento ★ destacado; nos textos com lacunas, o texto completo preenchido e uma linha por lacuna.
+  - O ponto-chave, outro exemplo e o contraste ficam em **Ver explicação detalhada**, recolhido.
+  - Todas as 521 atividades praticáveis foram revisadas. Ver [docs/feedback.md](docs/feedback.md).
 - Botão "Não sei", que mostra a explicação e marca o ponto para revisão.
 - Botão "Chutei", para registrar um acerto feito sem certeza.
 - Revisão espaçada: cada ponto gramatical tem um estado (novo, em aprendizagem, fraco, consolidando, forte, consolidado), e o que foi errado volta nas próximas sessões.
@@ -37,10 +41,14 @@ Aplicação web para estudar e praticar gramática japonesa do JLPT N5. O conte�
 - Kanji com furigana em todo o conteúdo pedagógico, restrito ao conjunto de kanji estudados (ver [docs/furigana.md](docs/furigana.md)).
 - **Sessões interrompidas:** fechar a aba, o navegador ou atualizar a página salva a prática exatamente onde parou: atividade, escolha, tesoura, feedback, fila de reforço e tempo de sessão. A tela inicial oferece **Continuar sessão anterior** ou **Descartar** (com confirmação), e nada é retomado sozinho. O cronômetro conta o tempo da sessão aberta: trocar de aba ou minimizar o navegador não pausa; só fechar ou atualizar a página interrompe, e esse período não é somado. Ver [docs/sessoes-interrompidas.md](docs/sessoes-interrompidas.md).
 - Cartão do **Katsuyou Lab** (conjugação) na seção Ferramentas da tela inicial, que abre em nova guia. Login, progresso e armazenamento dos dois apps continuam separados.
+- Ferramentas da questão:
+  - **tesoura** à esquerda de cada alternativa, para eliminar a alternativa sem marcá-la;
+  - **Takoboto** no canto inferior direito do cartão: a busca abre para a esquerda e pesquisa a palavra em nova aba;
+  - **ChatGPT**, depois da correção.
 - Atalhos de teclado:
   - `1`–`4` escolhem a alternativa;
   - `Enter` responde e, depois da correção, avança;
-  - `Esc` fecha painéis.
+  - `Esc` fecha a busca do Takoboto ou um painel; sem nada aberto, abre **Sair da sessão?** (Sair já selecionado, setas alternam, `Enter` confirma, `Esc` cancela).
 - O progresso fica salvo no navegador. Login com Google é opcional e serve para sincronizar o progresso entre dispositivos.
 
 ## Fontes de estudo
@@ -57,7 +65,7 @@ O conteúdo tem três origens diferentes, e cada atividade indica a sua:
 
 - **Autoral**: explicações, feedbacks e exercícios escritos para o Bunpou Lab. Não são conteúdo oficial do JLPT nem dos materiais citados.
 - **Adaptado ou baseado em materiais de estudo**: exercícios ligados às lições do Rikai, do Nihongo no Kotsu e do TRY! N5.
-- **Practice Workbook e provas**: questões de gramática do Practice Workbook e de provas JLPT N5. Mantêm o enunciado, as alternativas e o gabarito originais e indicam o conjunto e o número da questão. As explicações que acompanham essas questões são do Bunpou Lab.
+- **Prática JLPT**: questões de gramática do Practice Workbook e de provas JLPT N5, agrupadas na interface como "Prática JLPT" (conjuntos 2013/07, Coleção 1, 2018, 2021/12, 2023/07, 2024/07, 2025/07 e 2025/12). Mantêm o enunciado, as alternativas e o gabarito originais. A origem exata (por exemplo, "Prova JLPT N5 — julho de 2013" ou "JLPT Official Practice Workbook — N5 (2012)") e o número da questão ficam no detalhe de origem da atividade. As explicações que acompanham essas questões são do Bunpou Lab.
 - **Referência Bunpro — Simulados N5**: exercícios autorais do Bunpou Lab, escritos a partir das estruturas de gramática cobradas nos simulados N5 1 a 5 do Bunpro. Não reproduzem as questões do Bunpro e não são provas oficiais; cada atividade indica o simulado e a questão de referência.
 
 ## Tecnologias
@@ -131,7 +139,7 @@ bunpou-lab/
 
 - `index.html`: a aplicação inteira (interface, conteúdo gramatical, exercícios e lógica de prática e revisão).
 - `src/auth-sync.js`: login com Google e sincronização do progresso com a conta.
-- `docs/`: algoritmo de seleção, correções pedagógicas, furigana, sistema visual, testes e limitações.
+- `docs/`: algoritmo de seleção, feedback, correções pedagógicas, furigana, sistema visual, testes e limitações.
 - `tests/funcional.py` e `tests/retomada.py`: testes em navegador real (funcional e sessões interrompidas).
 - `tools/simulacao/`: simulador de uso usado para comparar o algoritmo antes e depois.
 - `netlify/functions/progress.mts`: função que lê e grava o progresso do usuário autenticado.
@@ -144,6 +152,7 @@ bunpou-lab/
 
 - [Algoritmo de seleção](docs/algoritmo-de-selecao.md): diagnóstico, regras, cotas e simulações antes × depois.
 - [Sessões interrompidas](docs/sessoes-interrompidas.md): salvar, pausar, retomar e descartar.
+- [Feedback das atividades](docs/feedback.md): o que aparece depois de responder, as tabelas de formação e a revisão das 521 atividades.
 - [Correções pedagógicas](docs/correcoes-pedagogicas.md): 友だちに会いました, x481, x336 e o bloco "Contexto".
 - [Kanji e furigana](docs/furigana.md): regras, cobertura e exceções.
 - [Sistema visual](docs/design-system.md): tokens, componentes, acessibilidade e responsividade.

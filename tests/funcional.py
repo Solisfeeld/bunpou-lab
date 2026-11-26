@@ -124,11 +124,36 @@ with sync_playwright() as p:
     pg.evaluate("""()=>{const x=EX.find(e=>e.t==='mc'&&!e.gen);V.run={items:[{stage:1,ex:x,gid:primaryGids(x)[0]},{stage:1,ex:EX[0],gid:'desu'}],mode:'sessao'};V.i=0;V.ans=null;V.graded=null;V.sessionLog=[];V.requeue=[];V.stageStarted={};V.stageVisited={};go('run');}""")
     pg.wait_for_timeout(200)
     tb = pg.locator('.tako-btn').bounding_box(); qc = pg.locator('.qcard').bounding_box()
-    check('Takoboto acima do cartão, à direita', tb and qc and tb['y']+tb['height'] <= qc['y']+2 and tb['x']+tb['width'] > qc['x']+qc['width']*0.7, f'tako={tb} card={qc}')
+    rb = pg.locator('.qa-main .btn-primary').bounding_box()
+    check('Takoboto no canto inferior direito do cartão, na linha de Responder',
+          tb and qc and rb and tb['y'] >= qc['y'] and tb['y']+tb['height'] <= qc['y']+qc['height']
+          and tb['x']+tb['width'] > qc['x']+qc['width']*0.85 and abs((tb['y']+tb['height']/2)-(rb['y']+rb['height']/2)) < 4
+          and pg.locator('.qactions .tako-btn').count()==1, f'tako={tb} card={qc} resp={rb}')
+    hq = pg.evaluate("document.querySelector('.qcard').offsetHeight")
     pg.click('.tako-btn'); pg.wait_for_timeout(350)
-    check('Takoboto abre', pg.locator('#takobox.open').count()==1)
-    pg.click('.tako-btn'); pg.wait_for_timeout(350)
-    check('Takoboto fecha', pg.locator('#takobox.open').count()==0)
+    tb2 = pg.locator('.tako-btn').bounding_box(); rb2 = pg.locator('.qa-main .btn-primary').bounding_box()
+    pp = pg.locator('#takobox').bounding_box()
+    check('Takoboto abre com foco no campo', pg.locator('#takobox.open').count()==1 and pg.evaluate("document.activeElement.id")=='takoq')
+    check('busca cresce para a esquerda; ícone e Responder parados; cartão sem mudar de altura',
+          abs(tb2['x']-tb['x']) < 1 and abs(rb2['x']-rb['x']) < 1 and pp['x']+pp['width'] <= tb2['x']+1
+          and pg.evaluate("document.querySelector('.qcard').offsetHeight")==hq
+          and pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'pop={pp} tako={tb2}')
+    pg.evaluate("()=>{ window.__opened=[]; window.open=(u)=>{window.__opened.push(u); return null;}; }")
+    pg.fill('#takoq', '食べる'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
+    pg.click('#takobox .btn'); pg.wait_for_timeout(100)
+    op = pg.evaluate("window.__opened")
+    check('Enter e GO abrem o Takoboto (lang=por) em nova aba', len(op)==2 and all('takoboto.jp/?q=' in u and 'lang=por' in u for u in op), str(op))
+    pg.focus('#takoq'); pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+    check('Esc fecha primeiro a busca, sem abrir a saída', pg.locator('#takobox.open').count()==0 and pg.locator('#overlay.show').count()==0 and pg.evaluate("V.view")=='run')
+    pg.click('.tako-btn'); pg.wait_for_timeout(300); pg.click('.tako-btn'); pg.wait_for_timeout(300)
+    check('Takoboto fecha pelo ícone', pg.locator('#takobox.open').count()==0)
+    pos = pg.evaluate("""()=>{ const w=document.querySelector('.optw'); const c=w.querySelector('.cutb'), o=w.querySelector('.opt');
+        return {cutFirst: w.firstElementChild===c, left: c.getBoundingClientRect().right <= o.getBoundingClientRect().left+1}; }""")
+    check('tesoura à esquerda da alternativa', pos['cutFirst'] and pos['left'], str(pos))
+    pg.locator('.optw .cutb').first.click(); pg.wait_for_timeout(150)
+    sel = pg.evaluate("()=>({ans:V.ans, cut:cutOn(Object.keys(cur().ex.o||{})[0]||'1')})")
+    check('clicar na tesoura não seleciona a alternativa', sel['ans'] in (None, '') , str(sel))
+    pg.locator('.optw .cutb').first.click(); pg.wait_for_timeout(150)
     cut = pg.evaluate("()=>{ toggleCut({preventDefault(){},stopPropagation(){}},'1'); const before=V.ans; pick(1); return {cut:cutOn('1'),blocked:V.ans===before}; }")
     check('tesoura elimina e bloqueia a alternativa', cut['cut'] and cut['blocked'])
     pg.evaluate("toggleCut({preventDefault(){},stopPropagation(){}},'1')")
@@ -144,6 +169,25 @@ with sync_playwright() as p:
     check('Esc fecha o modal sem sair', pg.locator('#overlay.show').count()==0 and pg.evaluate("V.view")=='run')
     pg.evaluate("confirmQuit()"); pg.wait_for_timeout(200); pg.click('#mOk'); pg.wait_for_timeout(200)
     check('confirmar sai para a home', pg.evaluate("V.view")=='home')
+
+    # ---------- Ajustes: sem a opção de romaji ----------
+    pg.evaluate("go('config')"); pg.wait_for_timeout(200)
+    check('Ajustes sem a opção de romaji', 'romaji' not in pg.evaluate("document.querySelector('main, #app, body').innerText").lower())
+    pg.evaluate("go('home')")
+
+    # ---------- diálogo: Continuar secundário, Sair destrutivo, seleção = hover ----------
+    pg.evaluate("""()=>{const x=EX.find(e=>e.t==='mc'&&!e.gen);V.run={items:[{stage:1,ex:x,gid:primaryGids(x)[0]}],mode:'sessao'};V.i=0;V.ans=null;V.graded=null;V.sessionLog=[];V.requeue=[];V.stageStarted={};V.stageVisited={};go('run');}""")
+    pg.wait_for_timeout(150); pg.mouse.move(2, 2); pg.evaluate("confirmQuit()"); pg.wait_for_timeout(250)
+    st = pg.evaluate("""()=>{ const g=id=>{const c=getComputedStyle(document.getElementById(id));return {bg:c.backgroundColor,sh:c.boxShadow,ol:c.outlineStyle+' '+c.outlineWidth,w:document.getElementById(id).offsetWidth,op:c.opacity};}; return {ok:g('mOk'),cancel:g('mCancel'),cls:document.getElementById('mOk').className}; }""")
+    pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(150)
+    st2 = pg.evaluate("""()=>{ const g=id=>{const c=getComputedStyle(document.getElementById(id));return {bg:c.backgroundColor,sh:c.boxShadow,w:document.getElementById(id).offsetWidth};}; return {ok:g('mOk'),cancel:g('mCancel')}; }""")
+    check('diálogo: Sair selecionado de início, sem anel nem brilho', 'msel' in st['cls'] and st['ok']['sh']=='none' and st['cancel']['sh']=='none' and st['ok']['ol'].startswith('none') and st['cancel']['op']=='1', str(st))
+    check('diálogo: setas trocam a seleção sem mudar tamanho', st2['cancel']['bg']!=st['cancel']['bg'] and st2['ok']['bg']!=st['ok']['bg'] and st2['ok']['w']==st['ok']['w'] and st2['cancel']['w']==st['cancel']['w'] and st2['cancel']['sh']=='none', str(st2))
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+    check('Enter com Continuar selecionado mantém a sessão', pg.locator('#overlay.show').count()==0 and pg.evaluate("V.view")=='run')
+    pg.evaluate("confirmQuit()"); pg.wait_for_timeout(250); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+    check('Enter com Sair selecionado encerra', pg.evaluate("V.view")!='run')
+    pg.evaluate("go('home')")
 
     # ---------- filtros de fonte ----------
     f = pg.evaluate("()=>{ const sid=SRC_ORDER[2]; const a=practiceGrammar().length; toggleSrc(sid); const b=practiceGrammar().length; toggleSrc(sid); const c=practiceGrammar().length; return {a,b,c}; }")
