@@ -121,30 +121,40 @@ with sync_playwright() as p:
     pg.evaluate("go('home')")
 
     # ---------- ferramentas da questão ----------
-    pg.evaluate("""()=>{const x=EX.find(e=>e.t==='mc'&&!e.gen);V.run={items:[{stage:1,ex:x,gid:primaryGids(x)[0]},{stage:1,ex:EX[0],gid:'desu'}],mode:'sessao'};V.i=0;V.ans=null;V.graded=null;V.sessionLog=[];V.requeue=[];V.stageStarted={};V.stageVisited={};go('run');}""")
+    pg.evaluate("""()=>{const xs=EX.filter(e=>e.t==='mc'&&!e.gen&&isPracticable(e)),x=xs[0],y=xs[1];V.run={items:[{stage:1,ex:x,gid:primaryGids(x)[0]},{stage:1,ex:y,gid:primaryGids(y)[0]}],mode:'sessao'};V.i=0;V.ans=null;V.graded=null;V.sessionLog=[];V.requeue=[];V.stageStarted={};V.stageVisited={};go('run');}""")
     pg.wait_for_timeout(200)
-    tb = pg.locator('.tako-btn').bounding_box(); qc = pg.locator('.qcard').bounding_box()
+    tb = pg.locator('.qa-tako').bounding_box(); qc = pg.locator('.qcard').bounding_box()
     rb = pg.locator('.qa-main .btn-primary').bounding_box()
     check('Takoboto no canto inferior direito do cartão, na linha de Responder',
           tb and qc and rb and tb['y'] >= qc['y'] and tb['y']+tb['height'] <= qc['y']+qc['height']
           and tb['x']+tb['width'] > qc['x']+qc['width']*0.85 and abs((tb['y']+tb['height']/2)-(rb['y']+rb['height']/2)) < 4
           and pg.locator('.qactions .tako-btn').count()==1, f'tako={tb} card={qc} resp={rb}')
     hq = pg.evaluate("document.querySelector('.qcard').offsetHeight")
-    pg.click('.tako-btn'); pg.wait_for_timeout(350)
-    tb2 = pg.locator('.tako-btn').bounding_box(); rb2 = pg.locator('.qa-main .btn-primary').bounding_box()
+    closed = pg.evaluate("()=>{const c=getComputedStyle(document.getElementById('takobox'));return {op:c.opacity,vis:c.visibility,tf:c.transform,dur:c.transitionDuration};}")
+    pg.click('.tako-btn'); pg.wait_for_timeout(400)
+    tb2 = pg.locator('.qa-tako').bounding_box(); rb2 = pg.locator('.qa-main .btn-primary').bounding_box()
     pp = pg.locator('#takobox').bounding_box()
-    check('Takoboto abre com foco no campo', pg.locator('#takobox.open').count()==1 and pg.evaluate("document.activeElement.id")=='takoq')
-    check('busca cresce para a esquerda; ícone e Responder parados; cartão sem mudar de altura',
-          abs(tb2['x']-tb['x']) < 1 and abs(rb2['x']-rb['x']) < 1 and pp['x']+pp['width'] <= tb2['x']+1
+    opened = pg.evaluate("()=>{const c=getComputedStyle(document.getElementById('takobox'));return {op:c.opacity,vis:c.visibility,tf:c.transform};}")
+    check('Takoboto abre o balão com foco no campo', pg.locator('#takobox.open').count()==1 and pg.evaluate("document.activeElement.id")=='takoq')
+    check('balão sai do ícone, acima dele; ícone e Responder parados; cartão sem mudar de altura',
+          abs(tb2['x']-tb['x']) < 1 and abs(rb2['x']-rb['x']) < 1 and pp['y']+pp['height'] <= tb2['y']
+          and pp['x'] < tb2['x'] and pp['x']+pp['width'] >= tb2['x']+tb2['width'] and pp['x'] >= 0
           and pg.evaluate("document.querySelector('.qcard').offsetHeight")==hq
           and pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'pop={pp} tako={tb2}')
-    pg.evaluate("()=>{ window.__opened=[]; window.open=(u)=>{window.__opened.push(u); return null;}; }")
+    check('animação: fechado invisível e reduzido, aberto opaco e no tamanho real',
+          closed['op']=='0' and closed['vis']=='hidden' and closed['tf']!='none' and closed['dur']!='0s'
+          and opened['op']=='1' and opened['vis']=='visible' and opened['tf']=='none', f'{closed} {opened}')
+    pg.evaluate("()=>{ window.__opened=[]; window.open=(u,t,f)=>{window.__opened.push([u,t,f]); return null;}; }")
     pg.fill('#takoq', '食べる'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
-    pg.click('#takobox .btn'); pg.wait_for_timeout(100)
+    pg.fill('#takoq', 'a&b?c #d'); pg.click('#takobox .tp-go'); pg.wait_for_timeout(100)
     op = pg.evaluate("window.__opened")
-    check('Enter e GO abrem o Takoboto (lang=por) em nova aba', len(op)==2 and all('takoboto.jp/?q=' in u and 'lang=por' in u for u in op), str(op))
+    check('Enter e GO abrem o Takoboto (lang=por) em nova aba, com a busca codificada',
+          len(op)==2 and op[0][0]=='https://takoboto.jp/?q=%E9%A3%9F%E3%81%B9%E3%82%8B&lang=por'
+          and op[1][0]=='https://takoboto.jp/?q=a%26b%3Fc%20%23d&lang=por' and all(o[1]=='_blank' and 'noopener' in (o[2] or '') for o in op), str(op))
     pg.focus('#takoq'); pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
-    check('Esc fecha primeiro a busca, sem abrir a saída', pg.locator('#takobox.open').count()==0 and pg.locator('#overlay.show').count()==0 and pg.evaluate("V.view")=='run')
+    check('Esc fecha primeiro o balão, sem abrir a saída', pg.locator('#takobox.open').count()==0 and pg.locator('#overlay.show').count()==0 and pg.evaluate("V.view")=='run')
+    pg.click('.tako-btn'); pg.wait_for_timeout(300); pg.click('.qprompt'); pg.wait_for_timeout(300)
+    check('clicar fora fecha o balão', pg.locator('#takobox.open').count()==0)
     pg.click('.tako-btn'); pg.wait_for_timeout(300); pg.click('.tako-btn'); pg.wait_for_timeout(300)
     check('Takoboto fecha pelo ícone', pg.locator('#takobox.open').count()==0)
     pos = pg.evaluate("""()=>{ const w=document.querySelector('.optw'); const c=w.querySelector('.cutb'), o=w.querySelector('.opt');
@@ -163,6 +173,13 @@ with sync_playwright() as p:
     pg.evaluate("()=>{V.ans=cur().ex.a; submit();}")
     payload = pg.evaluate("chatPayload()")
     check('ChatGPT: texto sem furigana/markup', payload and '<' not in payload and 'rt' not in payload.split('QUESTÃO')[1][:5], payload[:120].replace('\n', ' | '))
+    pg.click('.tako-btn'); pg.wait_for_timeout(350); pg.fill('#takoq', 'あう')
+    check('depois de responder, o balão abre na linha de Continuar e guarda o texto',
+          pg.locator('.qactions #ctaNext').count()==1 and pg.locator('#takobox.open').count()==1 and pg.evaluate("V.tako&&V.tako.q")=='あう')
+    pg.evaluate("next()"); pg.wait_for_timeout(300)
+    check('ao avançar de questão o balão fecha e o campo volta vazio',
+          pg.evaluate("V.view")=='run' and pg.evaluate("V.i")==1 and pg.locator('#takobox.open').count()==0
+          and pg.evaluate("document.getElementById('takoq').value")=='' and not pg.evaluate("takoOpen()"))
     pg.evaluate("confirmQuit()"); pg.wait_for_timeout(250)
     check('modal de saída abre', pg.locator('#overlay.show').count()==1)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
@@ -173,6 +190,14 @@ with sync_playwright() as p:
     # ---------- Ajustes: sem a opção de romaji ----------
     pg.evaluate("go('config')"); pg.wait_for_timeout(200)
     check('Ajustes sem a opção de romaji', 'romaji' not in pg.evaluate("document.querySelector('main, #app, body').innerText").lower())
+    jl = pg.evaluate("""()=>{ const txt=document.body.innerText; const btn=[...document.querySelectorAll('.pvbtn')].find(b=>b.textContent.trim()==='2012');
+        const sid=SRC_PROVAS; const was=unitOn(sid,2); const n0=practiceGrammar().length; const q0=EX.filter(x=>x.sx===sid&&x.su===2&&isPracticable(x)).length;
+        if(btn) btn.click(); const off=!unitOn(sid,2); const b2=[...document.querySelectorAll('.pvbtn')].find(b=>b.textContent.trim()==='2012'); if(b2) b2.click();
+        const x=EX.find(e=>e.sx===sid&&e.su===2&&isPracticable(e)); const oi=x?exOriginInfo(x):null;
+        return {colecao:/Cole[cç][aã]o 1/.test(txt), has2012:!!btn, was, off, back:unitOn(sid,2)===was, q0, label:oi&&oi.label, name:oi&&oi.name}; }""")
+    check('Prática JLPT: "Coleção 1" virou "2012" nos Ajustes, com o mesmo conjunto (liga/desliga) e origem preservada',
+          not jl['colecao'] and jl['has2012'] and jl['off']==jl['was'] and jl['back'] and jl['q0']>0
+          and jl['label']=='Prática JLPT · 2012' and 'Workbook' in (jl['name'] or ''), str(jl))
     pg.evaluate("go('home')")
 
     # ---------- diálogo: Continuar secundário, Sair destrutivo, seleção = hover ----------

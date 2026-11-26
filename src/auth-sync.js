@@ -138,18 +138,35 @@ function setStatus(next) {
 }
 
 function choiceModal(title, body, buttons) {
+  /* Layout (nov/2026): título forte, texto e as ESCOLHAS lado a lado, com a
+     mesma largura (secundária à esquerda, principal à direita). Com três
+     botões, o "Cancelar" fica sozinho numa linha abaixo, à
+     direita, como na referência aprovada. No celular as escolhas empilham,
+     com a principal em cima. Só a apresentação mudou: os rótulos, a ordem
+     lógica e cada `run` são os mesmos. */
   const ov = document.createElement('div');
   ov.className = 'overlay show';
   ov.innerHTML =
-    `<div class="modal"><h3></h3><p></p>
-       <div class="row" style="justify-content:flex-end"></div></div>`;
+    `<div class="modal modal-choice" role="alertdialog" aria-modal="true"><h3></h3><p></p>
+       <div class="mc-main"></div><div class="mc-foot"></div></div>`;
   ov.querySelector('h3').textContent = title;
   ov.querySelector('p').textContent = body;
-  const row = ov.querySelector('.row');
+  const main = ov.querySelector('.mc-main'), foot = ov.querySelector('.mc-foot');
+  const isCancel = b => b.label === 'Cancelar';
+  let cancelEl = null;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey, true); };
+  /* Esc = clicar em Cancelar (com a mesma ação dele), quando existe. */
+  const onKey = e => {
+    if (e.key !== 'Escape' || !cancelEl || !document.body.contains(ov)) return;
+    e.preventDefault(); e.stopPropagation(); cancelEl.click();
+  };
   buttons.forEach(b => {
     const el = document.createElement('button');
-    el.className = 'btn ' + (b.kind || 'btn-ghost');
+    el.type = 'button';
+    el.className = 'btn ' + (b.kind || '');
+    if (b.kind) el.classList.add('mc-pri');
     el.textContent = b.label;
+    if (isCancel(b)) cancelEl = el;
     /* O relógio de sessão fica pausado enquanto existe um `.overlay.show`.
        Ao fechar, a reconciliação tem de ser síncrona: um botão sem `run`
        (Cancelar) não dispara setStatus, e mesmo os que disparam só renderizam
@@ -164,12 +181,14 @@ function choiceModal(title, body, buttons) {
        Não chamamos clockPulse() daqui: render() já começa por ele, e assim
        esta camada continua sem conhecer o relógio. */
     el.onclick = () => {
-      ov.remove();
+      close();
       try { b.run && b.run(); } catch (e) { console.error(e); }
       try { App().render(); } catch {}
     };
-    row.appendChild(el);
+    (isCancel(b) && buttons.length >= 3 ? foot : main).appendChild(el);
   });
+  if (!foot.children.length) foot.remove();
+  document.addEventListener('keydown', onKey, true);
   document.body.appendChild(ov);
 }
 

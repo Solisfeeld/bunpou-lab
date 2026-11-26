@@ -43,12 +43,12 @@ Aplicação web para estudar e praticar gramática japonesa do JLPT N5. O conte�
 - Cartão do **Katsuyou Lab** (conjugação) na seção Ferramentas da tela inicial, que abre em nova guia. Login, progresso e armazenamento dos dois apps continuam separados.
 - Ferramentas da questão:
   - **tesoura** à esquerda de cada alternativa, para eliminar a alternativa sem marcá-la;
-  - **Takoboto** no canto inferior direito do cartão: a busca abre para a esquerda e pesquisa a palavra em nova aba;
+  - **Takoboto** no canto inferior direito do cartão: o ícone abre um balão para digitar a palavra, e Enter ou GO pesquisam em nova aba;
   - **ChatGPT**, depois da correção.
 - Atalhos de teclado:
   - `1`–`4` escolhem a alternativa;
   - `Enter` responde e, depois da correção, avança;
-  - `Esc` fecha a busca do Takoboto ou um painel; sem nada aberto, abre **Sair da sessão?** (Sair já selecionado, setas alternam, `Enter` confirma, `Esc` cancela).
+  - `Esc` fecha o balão do Takoboto ou um painel; sem nada aberto, abre **Sair da sessão?** (Sair já selecionado, setas alternam, `Enter` confirma, `Esc` cancela).
 - O progresso fica salvo no navegador. Login com Google é opcional e serve para sincronizar o progresso entre dispositivos.
 
 ## Fontes de estudo
@@ -65,7 +65,7 @@ O conteúdo tem três origens diferentes, e cada atividade indica a sua:
 
 - **Autoral**: explicações, feedbacks e exercícios escritos para o Bunpou Lab. Não são conteúdo oficial do JLPT nem dos materiais citados.
 - **Adaptado ou baseado em materiais de estudo**: exercícios ligados às lições do Rikai, do Nihongo no Kotsu e do TRY! N5.
-- **Prática JLPT**: questões de gramática do Practice Workbook e de provas JLPT N5, agrupadas na interface como "Prática JLPT" (conjuntos 2013/07, Coleção 1, 2018, 2021/12, 2023/07, 2024/07, 2025/07 e 2025/12). Mantêm o enunciado, as alternativas e o gabarito originais. A origem exata (por exemplo, "Prova JLPT N5 — julho de 2013" ou "JLPT Official Practice Workbook — N5 (2012)") e o número da questão ficam no detalhe de origem da atividade. As explicações que acompanham essas questões são do Bunpou Lab.
+- **Prática JLPT**: questões de gramática do Practice Workbook e de provas JLPT N5, agrupadas na interface como "Prática JLPT" (conjuntos 2012, 2013/07, 2018, 2021/12, 2023/07, 2024/07, 2025/07 e 2025/12). Mantêm o enunciado, as alternativas e o gabarito originais. A origem exata (por exemplo, "Prova JLPT N5 — julho de 2013" ou "JLPT Official Practice Workbook — N5 (2012)") e o número da questão ficam no detalhe de origem da atividade. As explicações que acompanham essas questões são do Bunpou Lab.
 - **Referência Bunpro — Simulados N5**: exercícios autorais do Bunpou Lab, escritos a partir das estruturas de gramática cobradas nos simulados N5 1 a 5 do Bunpro. Não reproduzem as questões do Bunpro e não são provas oficiais; cada atividade indica o simulado e a questão de referência.
 
 ## Tecnologias

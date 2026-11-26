@@ -12,7 +12,7 @@ python tests/funcional.py http://127.0.0.1:8765/index.html
 
 Para usar outro navegador Chromium, defina `BROWSER_PATH`.
 
-**O que verifica (53 itens)**
+**O que verifica (58 itens)**
 
 - **Home e navegação:** a home renderiza; a barra superior não tem navegação entre laboratórios; o cartão do Katsuyou na home aponta para `https://katsuyou-lab.netlify.app/` e abre em nova guia (`target="_blank"`, `rel="noopener"`); "Mini JLPT" não aparece em nenhuma tela.
 - **Sessões de 15, 30, 45 e 60 min:** montam, são jogadas até o fim com acertos, erros, "não sei" e "Chutei", e chegam ao resultado sem nenhuma atividade repetida por ID.
@@ -20,9 +20,11 @@ Para usar outro navegador Chromium, defina `BROWSER_PATH`.
 - **Outros modos:** prática rápida de 5 e 10 min, revisão mista, pontos fracos e praticar ponto (ながら), lição e fonte. Todos completam sem duplicata.
 - **Ferramentas da questão:**
   - Takoboto no canto inferior direito do cartão, na linha de Responder;
-  - ao abrir: foco no campo, a busca cresce para a esquerda, o ícone e Responder não se movem e o cartão não muda de altura;
-  - `Enter` e GO abrem o Takoboto com `lang=por` em nova aba;
-  - `Esc` fecha primeiro a busca, sem abrir a saída;
+  - o clique abre o balão com foco no campo; o balão fica acima do ícone e cobre a largura dele; o ícone e Responder não se movem; o cartão não muda de altura;
+  - animação: fechado, o balão está invisível e reduzido; aberto, opaco e no tamanho real;
+  - `Enter` e GO abrem o Takoboto com `lang=por` em nova aba (`noopener`), com a busca codificada (`a&b?c #d` → `a%26b%3Fc%20%23d`);
+  - `Esc` fecha primeiro o balão, sem abrir a saída; clicar fora fecha; o ícone abre e fecha;
+  - depois de responder, o balão abre na linha de Continuar e guarda o texto; ao avançar, fecha e o campo volta vazio;
   - a tesoura fica à esquerda da alternativa, clicar nela não marca a alternativa, e ela elimina, bloqueia e restaura;
   - os botões ficam dentro do cartão;
   - o texto para o ChatGPT sai sem furigana nem markup.
@@ -31,7 +33,11 @@ Para usar outro navegador Chromium, defina `BROWSER_PATH`.
   - Sair começa selecionado, sem sombra nem contorno;
   - as setas trocam a seleção, a cor muda e a largura não;
   - `Enter` com Continuar mantém a sessão, e com Sair encerra.
-- **Ajustes:** não há opção de romaji.
+- **Ajustes:**
+  - não há opção de romaji;
+  - em Prática JLPT, "Coleção 1" não aparece mais;
+  - o conjunto **2012** liga e desliga o mesmo conjunto de antes (22 questões);
+  - a origem continua "JLPT Official Practice Workbook — N5 (2012)".
 - **Filtros:** desligar uma fonte reduz o conteúdo e religá-la restaura.
 - **Dados:**
   - a migração preserva o histórico por ponto, não inventa histórico por atividade e é idempotente;

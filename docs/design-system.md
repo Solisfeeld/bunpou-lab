@@ -95,6 +95,13 @@ Definidos em `:root` e em `html[data-theme="dark"]`, **idênticos nos dois apps*
   - Trio de ações de tamanho idêntico (`.btn-trio`): Exportar, Importar e Resetar progresso. Empilhado no celular; Resetar mantém a cor de alerta e a confirmação.
   - Campos numéricos (`.numin`).
   - Diálogo de confirmação (`.overlay`/`.modal`/`.modal-act`), com ações empilhadas abaixo de 420 px. O Katsuyou passou a usar o mesmo diálogo do Bunpou, em vez do `confirm()` do navegador.
+  - **Diálogos de sincronização do Bunpou** (`choiceModal` em `src/auth-sync.js`, classe `.modal-choice`). São três: conflito entre dispositivo e nuvem, confirmação de substituir a nuvem e importação do perfil sem login.
+    - Título forte em Mincho (23 px) e texto de 14,5 px.
+    - As escolhas ficam lado a lado, com a mesma largura: secundária à esquerda e principal (primária ou destrutiva) à direita.
+    - **Cancelar** fica sozinho abaixo, à direita.
+    - Abaixo de 480 px as escolhas empilham com a principal em cima, e Cancelar vira um botão fantasma de largura total, por último.
+    - `Esc` equivale a clicar em Cancelar.
+    - Rótulos, ordem lógica e ações são os mesmos de antes.
   - **Teclado, igual nos dois:** o diálogo abre com a ação (Sair, Descartar…) selecionada; setas e Tab alternam; Enter confirma o **selecionado**; Esc cancela; os atalhos da tela por baixo ficam bloqueados.
   - **Mesmos botões da seção Dados dos Ajustes:** Continuar é **secundário** (como Exportar e Importar progresso) e Sair é **destrutivo** (como Resetar progresso).
   - **Selecionado pelo teclado = hover do mouse.** A classe `.msel` reutiliza exatamente as regras de `:hover` (`.btn:hover,.modal .btn.msel{…}`): o fundo escurece (Sair `#BF4A33 → #9E3824`; Continuar `card → #EEE6DC`; no escuro `#EC7E67 → #D2654F` e `card → #2C2D37`).
@@ -107,7 +114,13 @@ Definidos em `:root` e em `html[data-theme="dark"]`, **idênticos nos dois apps*
   - O botão de avançar se chama **Continuar** nos dois apps ("Ver resultado" na última questão).
   - **Bunpou:**
     - alternativas com a **tesoura à esquerda**, antes da letra (`[✂][A][texto]`), como no Qconcursos. É um controle independente: clicar nela não marca a alternativa. A alternativa eliminada fica esmaecida, e o ícone, em 朱. Depois da correção, um espaço do mesmo tamanho ocupa o lugar da tesoura, para nada mudar de posição;
-    - **Takoboto no canto inferior direito do cartão**, na mesma linha de Responder/Não sei (ou Continuar/Chutei). A busca abre para a esquerda: `[Buscar palavra][GO][ícone]`, com o ícone parado. Não há modal nem sobreposição, os botões de resposta não se movem e o cartão não muda de altura. Abaixo de 600 px o ícone fica numa segunda linha reservada, à direita. `Enter` ou GO abrem `takoboto.jp/?q=…&lang=por` em nova aba; `Esc` fecha primeiro a busca e só o `Esc` seguinte abre a saída. A busca fecha ao avançar;
+    - **Takoboto:** o ícone fica no canto inferior direito do cartão, na mesma linha de Responder/Não sei (ou Continuar/Chutei), **também no celular**.
+      - O clique abre um **balão** que nasce do ícone, com cabeçalho (ícone, "Takoboto", "dicionário · abre em nova aba"), campo, GO e a dica `Enter`/`Esc` (escondida em telas de toque). Uma seta aponta para o ícone.
+      - O balão abre com uma escala curta a partir da seta (0,26 s, com leve "pulo") e fecha ao contrário (0,2 s). Com `prefers-reduced-motion`, só aparece e some.
+      - O balão flutua **sobre** as alternativas (ou o feedback) e abre para cima, deixando o enunciado à vista. Se não houver espaço acima do ícone na tela, abre para baixo. Nada na linha das ações se move, e o cartão não muda de altura.
+      - `Enter` ou GO abrem `takoboto.jp/?q=…&lang=por` em nova aba. `Esc`, um clique fora ou um novo clique no ícone fecham. O primeiro `Esc` fecha o balão, e só o seguinte abre a saída. Ao avançar de questão, o balão fecha e o campo volta vazio.
+      - **Posição avaliada (26/11/2026):** o ícone centralizado no cabeçalho do cartão foi testado e descartado. No celular ele colide com as etiquetas, e o balão cobria justamente o enunciado onde está a palavra a pesquisar. No centro da linha das ações não cabe: no celular, Responder e Não sei já passam do meio do cartão.
+      - Abaixo de 360 px os botões da linha ficam um pouco mais estreitos (14 px de margem interna; 12 px abaixo de 340 px), para Responder, Não sei e o ícone, ou "Ver resultado", Chutei e o ícone, caberem numa linha só, inclusive em 320 px;
     - ChatGPT, tags e Chutei.
   - **Katsuyou:** composição **centralizada**: o grupo como etiqueta no topo; o verbo grande em Mincho com furigana (38 px no celular, até 54 px), a tradução logo abaixo, o rótulo **Forma pedida** com a forma numa pílula, e o campo `.tin` centralizado. Responder (primário) com Dica e Não sei (fantasmas) centralizados. O feedback continua em linhas rotuladas ("Sua resposta", "Resposta correta", "Como chegar", "Regra utilizada"…). A identidade visual é a mesma do Bunpou, mas as telas não são cópias: cada uma serve ao seu tipo de exercício.
   - **Erros recentes (Katsuyou):** cabeçalho fixo, só a lista rola (`.err-scroll`), e **Revisar todos** e **Voltar** ficam sempre visíveis no rodapé (`.err-actions`).
@@ -129,7 +142,7 @@ Verificado com capturas reais (Chromium/Brave headless) em 320, 360, 390, 430, 7
 |---|---|
 | ≤ 760 px | o ramo sai; os cartões de modo ficam em coluna |
 | ≤ 640 px | Ajustes vira ⚙ na barra; o subtítulo do nome some |
-| ≤ 600 px (Bunpou, cartão da questão) | o Takoboto passa para uma segunda linha reservada, à direita, abaixo das ações |
+| ≤ 360 px (Bunpou, cartão da questão) | botões da linha de ações com margem interna menor, para o ícone do Takoboto caber na mesma linha |
 | ≤ 560 px | os números do acompanhamento viram grade de 3 colunas; Tema e Dados empilham; cartões de configuração com 16 px de margem interna |
 | ≤ 430 px (Bunpou, durante a sessão) | o nome cede espaço ao relógio; o selo fica |
 
@@ -137,6 +150,6 @@ Barra superior verificada também por medição automática em 320, 390, 768, 12
 
 Rodada de 26/11/2026, medida em 320, 360, 390, 768, 1024, 1280 e 1440 px, claro e escuro, nos dois apps:
 - sem rolagem horizontal;
-- Takoboto dentro do cartão, na linha das ações, com o ícone e Responder parados ao abrir e a altura do cartão inalterada;
+- Takoboto dentro do cartão, na linha das ações, com o ícone e Responder parados ao abrir e a altura do cartão inalterada. Desde a mesma data, o balão fica dentro da tela e a seta aponta para o ícone, antes e depois de responder;
 - verbo do Katsuyou, campo e cartão no mesmo eixo central;
 - diálogos sem sombra nem contorno, com a mesma largura nos dois estados.
