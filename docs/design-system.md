@@ -115,7 +115,7 @@ Definidos em `:root` e em `html[data-theme="dark"]`, **idênticos nos dois apps*
   - **Bunpou:**
     - alternativas com a **tesoura à esquerda**, antes da letra (`[✂][A][texto]`), como no Qconcursos. É um controle independente: clicar nela não marca a alternativa. A alternativa eliminada fica esmaecida, e o ícone, em 朱. Depois da correção, um espaço do mesmo tamanho ocupa o lugar da tesoura, para nada mudar de posição;
     - **Takoboto:** o ícone fica no canto inferior direito do cartão, na mesma linha de Responder/Não sei (ou Continuar/Chutei), **também no celular**.
-      - O clique abre um **balão** que nasce do ícone, com cabeçalho (ícone, "Takoboto", "dicionário · abre em nova aba"), campo, GO e a dica `Enter`/`Esc` (escondida em telas de toque). Uma seta aponta para o ícone.
+      - O clique abre um **balão** compacto que nasce do ícone, só com o campo ("Palavra em japonês") e o GO à direita, centralizados na vertical, com 10 px de margem interna uniforme. Uma seta aponta para o ícone. Não há título, ícone, dica de teclado nem linha decorativa dentro do balão.
       - O balão abre com uma escala curta a partir da seta (0,26 s, com leve "pulo") e fecha ao contrário (0,2 s). Com `prefers-reduced-motion`, só aparece e some.
       - O balão flutua **sobre** as alternativas (ou o feedback) e abre para cima, deixando o enunciado à vista. Se não houver espaço acima do ícone na tela, abre para baixo. Nada na linha das ações se move, e o cartão não muda de altura.
       - `Enter` ou GO abrem `takoboto.jp/?q=…&lang=por` em nova aba. `Esc`, um clique fora ou um novo clique no ícone fecham. O primeiro `Esc` fecha o balão, e só o seguinte abre a saída. Ao avançar de questão, o balão fecha e o campo volta vazio.

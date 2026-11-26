@@ -1091,7 +1091,7 @@ html[data-theme="dark"] .ftab .fk{color:var(--sakura-deep);}
 .qa-tako .tako-btn:hover{border-color:var(--sakura);background:var(--btn-sec-hover);}
 .qa-tako .tako-btn[aria-expanded="true"]{border-color:var(--sakura);background:var(--sel-bg);transform:scale(.94);}
 .qa-tako .tako-pop{position:absolute;top:auto;left:auto;right:-10px;bottom:calc(100% + 14px);z-index:40;
-  width:min(330px,calc(100vw - 40px));height:auto;display:block;padding:14px 14px 11px;overflow:visible;
+  width:min(300px,calc(100vw - 40px));height:auto;display:block;padding:10px;overflow:visible;
   background:var(--card);border:1px solid var(--line-strong);border-radius:18px;
   box-shadow:0 18px 40px -12px rgba(38,34,30,.35),0 4px 12px -4px rgba(38,34,30,.18);
   clip-path:none;opacity:0;visibility:hidden;pointer-events:none;
@@ -1103,28 +1103,16 @@ html[data-theme="dark"] .ftab .fk{color:var(--sakura-deep);}
 .qa-tako .tako-pop::after{content:'';position:absolute;right:23px;bottom:-7px;width:13px;height:13px;
   background:var(--card);border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);
   transform:rotate(45deg);border-bottom-right-radius:3px;}
-.qa-tako .tako-pop::before{content:'';position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,var(--sakura),transparent 80%);}
 .qa-tako .tako-pop.below{bottom:auto;top:calc(100% + 14px);transform-origin:calc(100% - 30px) -14px;transform:translateY(-10px) scale(.86);}
 .qa-tako .tako-pop.below.open{transform:none;}
 .qa-tako .tako-pop.below::after{bottom:auto;top:-7px;transform:rotate(225deg);}
-.tp-head{display:flex;align-items:center;gap:9px;margin:0 2px 10px;}
-.tp-ico{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sakura-wash);flex:none;}
-.tp-ico svg{width:20px;height:20px;}
-.tp-tt{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
-.tp-tt b{font-size:14px;color:var(--ink);}
-.tp-tt span{font-size:11.5px;color:var(--ink-faint);}
 .tp-row{display:flex;gap:8px;align-items:center;}
 .qa-tako .tako-pop input{flex:1;min-width:0;height:42px;border:1.5px solid var(--line-strong);background:var(--card-2);color:var(--ink);
   border-radius:12px;padding:0 12px;font-size:16px;font-family:inherit;}
 .qa-tako .tako-pop input:focus{outline:none;border-color:var(--sakura);background:var(--card);box-shadow:0 0 0 3px var(--sakura-wash);}
 .qa-tako .tako-pop input::placeholder{color:var(--ink-faint);}
 .qa-tako .tako-pop .tp-go{height:42px;min-height:42px;padding:0 16px;font-size:14px;border-radius:12px;flex:none;}
-.tp-hint{margin:8px 2px 0;font-size:11.5px;color:var(--ink-faint);}
-.tp-hint kbd{font:inherit;font-size:10.5px;padding:1px 5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;background:var(--card-2);color:var(--ink-soft);}
 html[data-theme="dark"] .qa-tako .tako-pop{box-shadow:0 18px 44px -10px rgba(0,0,0,.7),0 4px 12px -4px rgba(0,0,0,.5);}
-html[data-theme="dark"] .tp-ico{background:rgba(234,151,169,.14);}
-@media (hover:none){ .tp-hint{display:none;} }
 /* 320–360 px: Responder + Não sei + ícone cabem numa linha só */
 @media (max-width:360px){ .qactions{gap:8px;} .qa-main{gap:8px;} .qa-main .btn{padding-left:14px;padding-right:14px;} }
 @media (max-width:340px){ .qa-main .btn{padding-left:12px;padding-right:12px;} }
@@ -13141,14 +13129,11 @@ function takoToolHtml(){
       <button type="button" class="tako-btn" onclick="toggleTako(event)" aria-expanded="${op}" aria-controls="takobox"
         aria-haspopup="dialog" title="Pesquisar palavra no Takoboto" aria-label="Pesquisar palavra no Takoboto">${TAKO_ICON}</button>
       <div class="tako-pop${op?' open':''}${op&&V.tako.below?' below':''}" id="takobox" role="dialog" aria-label="Buscar no Takoboto" onclick="event.stopPropagation()">
-        <div class="tp-head"><span class="tp-ico" aria-hidden="true">${TAKO_ICON}</span>
-          <span class="tp-tt"><b>Takoboto</b><span>dicionário · abre em nova aba</span></span></div>
         <div class="tp-row">
           <input id="takoq" type="search" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
             placeholder="Palavra em japonês" aria-label="Palavra para buscar no Takoboto" tabindex="${op?0:-1}"
             value="${esc(op?V.tako.q:'')}" oninput="if(V.tako)V.tako.q=this.value" onkeydown="takoKey(event)">
           <button type="button" class="btn btn-primary tp-go" tabindex="${op?0:-1}" onclick="takoGo()">GO</button></div>
-        <div class="tp-hint" aria-hidden="true"><kbd>Enter</kbd> pesquisa · <kbd>Esc</kbd> fecha</div>
       </div></div>`;
 }
 /* Clique fora do balão fecha (o clique segue normalmente para o alvo). */
