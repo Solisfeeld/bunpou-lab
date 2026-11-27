@@ -138,12 +138,11 @@ function setStatus(next) {
 }
 
 function choiceModal(title, body, buttons) {
-  /* Layout (nov/2026): título forte, texto e as ESCOLHAS lado a lado, com a
-     mesma largura (secundária à esquerda, principal à direita). Com três
-     botões, o "Cancelar" fica sozinho numa linha abaixo, à
-     direita, como na referência aprovada. No celular as escolhas empilham,
-     com a principal em cima. Só a apresentação mudou: os rótulos, a ordem
-     lógica e cada `run` são os mesmos. */
+  /* O diálogo compacto de sempre (.modal). Só os botões ganharam
+     organização: as ESCOLHAS lado a lado, com a mesma largura (secundária à
+     esquerda, principal à direita) e, com três botões, "Cancelar" sozinho
+     numa linha abaixo, à direita. No celular as escolhas empilham, com a
+     principal em cima. Rótulos, ordem lógica e cada `run` são os mesmos. */
   const ov = document.createElement('div');
   ov.className = 'overlay show';
   ov.innerHTML =
@@ -163,7 +162,7 @@ function choiceModal(title, body, buttons) {
   buttons.forEach(b => {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'btn ' + (b.kind || '');
+    el.className = 'btn ' + (b.kind || 'btn-ghost');
     if (b.kind) el.classList.add('mc-pri');
     el.textContent = b.label;
     if (isCancel(b)) cancelEl = el;
