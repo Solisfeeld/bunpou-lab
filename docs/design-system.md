@@ -95,14 +95,23 @@ Definidos em `:root` e em `html[data-theme="dark"]`, **idênticos nos dois apps*
   - Trio de ações de tamanho idêntico (`.btn-trio`): Exportar, Importar e Resetar progresso. Empilhado no celular; Resetar mantém a cor de alerta e a confirmação.
   - Campos numéricos (`.numin`).
   - Diálogo de confirmação (`.overlay`/`.modal`/`.modal-act`), com ações empilhadas abaixo de 420 px. O Katsuyou passou a usar o mesmo diálogo do Bunpou, em vez do `confirm()` do navegador.
-  - **Diálogos de sincronização do Bunpou** (`choiceModal` em `src/auth-sync.js`, classe `.modal-choice`). São três: conflito entre dispositivo e nuvem, confirmação de substituir a nuvem e importação do perfil sem login.
-    - Título forte em Mincho (23 px) e texto de 14,5 px.
+  - **Janela de escolha da sincronização (os dois apps):** mesma marcação (`.modal.modal-choice`, `.mc-main`, `.mc-foot`), mesmo CSS (no bloco compartilhado), mesmos textos e mesmo comportamento.
+    - **Bunpou:** `choiceModal` em `src/auth-sync.js`. Três janelas: conflito entre dispositivo e nuvem, confirmação de substituir a nuvem e importação do perfil sem login.
+    - **Katsuyou:** `askChoice`/`openConflict` em `src/ui/app.js`, sobre as funções existentes `keepLocal` e `keepRemote` de `src/auth-sync.js`. Duas janelas: conflito e confirmação de substituir a nuvem. A importação do perfil sem login não existe no Katsuyou.
+    - **Conflito, nos dois:**
+      - a janela "Há mudanças mais recentes em outro dispositivo" abre sozinha quando o conflito surge, com a revisão real da nuvem no texto (sem número, se a revisão não for conhecida);
+      - **Resolver conflito**, no controle da conta e em Ajustes › Conta, a reabre sobre a tela atual, sem navegar, enquanto o conflito estiver pendente;
+      - "Manter deste dispositivo" passa pela confirmação "Substituir a versão da nuvem?";
+      - "Usar versão da nuvem" adota a nuvem;
+      - Cancelar e `Esc` fecham sem resolver nem descartar nada.
+    - O fundo é o mesmo `.overlay` dos outros diálogos (escurecido com desfoque de 3 px). Não há animação de entrada, nos dois apps.
+    - Com a janela aberta, o relógio da sessão pausa (Bunpou: `.overlay.show`; Katsuyou: `this.dialog`).
+    - Título forte em Mincho (23 px, espaçamento entre letras normal) e texto de 14,5 px.
     - As escolhas ficam lado a lado, com a mesma largura: secundária à esquerda e principal (primária ou destrutiva) à direita.
     - **Cancelar** fica sozinho abaixo, à direita.
     - Abaixo de 480 px as escolhas empilham com a principal em cima, e Cancelar vira um botão fantasma de largura total, por último.
-    - `Esc` equivale a clicar em Cancelar.
-    - Rótulos, ordem lógica e ações são os mesmos de antes.
-  - **Teclado, igual nos dois:** o diálogo abre com a ação (Sair, Descartar…) selecionada; setas e Tab alternam; Enter confirma o **selecionado**; Esc cancela; os atalhos da tela por baixo ficam bloqueados.
+    - `Esc` equivale a clicar em Cancelar. Setas e Enter não alternam a seleção aqui; isso é só do diálogo de confirmação abaixo.
+  - **Diálogo de confirmação, teclado igual nos dois:** o diálogo abre com a ação (Sair, Descartar…) selecionada; setas e Tab alternam; Enter confirma o **selecionado**; Esc cancela; os atalhos da tela por baixo ficam bloqueados.
   - **Mesmos botões da seção Dados dos Ajustes:** Continuar é **secundário** (como Exportar e Importar progresso) e Sair é **destrutivo** (como Resetar progresso).
   - **Selecionado pelo teclado = hover do mouse.** A classe `.msel` reutiliza exatamente as regras de `:hover` (`.btn:hover,.modal .btn.msel{…}`): o fundo escurece (Sair `#BF4A33 → #9E3824`; Continuar `card → #EEE6DC`; no escuro `#EC7E67 → #D2654F` e `card → #2C2D37`).
   - Sem contorno, anel de foco, brilho, sombra luminosa, borda dupla ou mudança de tamanho (`outline:none; box-shadow:none` medidos nos dois apps). Os dois botões ficam com opacidade 1.
