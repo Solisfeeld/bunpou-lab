@@ -191,6 +191,107 @@ function choiceModal(title, body, buttons) {
   document.body.appendChild(ov);
 }
 
+/* Janela de sincronização (definitiva, nov/2026) — "Conflito de
+   sincronização" e "Substituir a versão da nuvem?". Mesmo componente do
+   Katsuyou Lab (askSync em katsuyou-lab/src/ui/app.js): mesma marcação e o
+   CSS .sc-modal do bloco compartilhado.
+   - cards: escolhas em cartões iguais (o cartão inteiro é o botão);
+   - note: aviso de segurança no rodapé (direita);
+   - confirm: ação tradicional no rodapé (direita), ex.: Substituir.
+   Cancelar fica sempre à esquerda e começa com o foco (Enter acidental não
+   escolhe versão nenhuma). Setas/Tab percorrem as opções, Enter ativa a
+   selecionada, Esc = Cancelar. Hover e seleção pelo teclado têm a mesma
+   aparência (.msel): mover o mouse sobre uma opção também a seleciona. Ao ativar:
+   fecha, roda a ação e redesenha o app — nessa ordem (ver choiceModal). */
+const SC_SVG = inner => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+const SC_ICON = {
+  device: SC_SVG('<path d="M14 15H4.5A1.5 1.5 0 0 1 3 13.5v-8A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5V9"/>' +
+                 '<path d="M7.5 19H12M9.75 15v4"/><rect x="15" y="11" width="6" height="9" rx="1.3"/>'),
+  cloud:  SC_SVG('<path d="M7 18.5h10.25a3.75 3.75 0 0 0 .4-7.48A5.5 5.5 0 0 0 7.1 9.6 4.45 4.45 0 0 0 7 18.5z"/>'),
+  shield: SC_SVG('<path d="M12 3.2 18.5 6v5.2c0 4.1-2.7 7.4-6.5 9.3-3.8-1.9-6.5-5.2-6.5-9.3V6z"/><path d="m9.2 12 2 2 3.6-3.8"/>')
+};
+function syncDialog({ title, body, cards, note, confirm, onCancel }) {
+  const ov = document.createElement('div');
+  ov.className = 'overlay show';
+  const m = document.createElement('div');
+  m.className = 'modal sc-modal';
+  m.setAttribute('role', 'alertdialog');
+  m.setAttribute('aria-modal', 'true');
+  m.setAttribute('aria-labelledby', 'sc-t');
+  m.setAttribute('aria-describedby', 'sc-d');
+  const h = document.createElement('h3'); h.id = 'sc-t'; h.textContent = title;
+  const p = document.createElement('p'); p.id = 'sc-d'; p.textContent = body;
+  m.append(h, p);
+  const items = [];
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey, true); };
+  const act = run => {
+    close();
+    try { run && run(); } catch (e) { console.error(e); }
+    try { App().render(); } catch {}
+  };
+  const mk = (cls, label, run, kind) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.dataset.sc = kind;
+    if (label) b.textContent = label;
+    b.onclick = () => act(run);
+    items.push(b);
+    return b;
+  };
+  if (cards) {
+    const grid = document.createElement('div'); grid.className = 'sc-cards';
+    cards.forEach(c => {
+      const b = mk('sc-card', '', c.run, 'card');
+      b.innerHTML = SC_ICON[c.icon] + '<b></b><span></span>';
+      b.querySelector('b').textContent = c.title;
+      b.querySelector('span').textContent = c.desc;
+      grid.appendChild(b);
+    });
+    m.appendChild(grid);
+  }
+  const foot = document.createElement('div'); foot.className = 'sc-foot';
+  const cancel = mk('btn', 'Cancelar', onCancel, 'cancel');
+  foot.appendChild(cancel);
+  if (note) {
+    const n = document.createElement('span'); n.className = 'sc-safe';
+    n.innerHTML = SC_ICON.shield + '<span></span>';
+    n.lastChild.textContent = note;
+    foot.appendChild(n);
+  }
+  if (confirm) foot.appendChild(mk('btn ' + (confirm.kind || ''), confirm.label, confirm.run, 'confirm'));
+  m.appendChild(foot);
+  ov.appendChild(m);
+  const select = el => items.forEach(i => i.classList.toggle('msel', i === el));
+  items.forEach(el => {
+    el.addEventListener('focus', () => select(el));
+    /* só com movimento real do mouse (um ponteiro parado sobre onde a janela
+       surgiu não seleciona nada: o foco inicial fica em Cancelar) */
+    el.addEventListener('mousemove', e => {
+      if ((e.movementX || e.movementY) && document.activeElement !== el) { try { el.focus({ preventScroll: true }); } catch {} }
+    });
+  });
+  function onKey(e) {
+    if (!document.body.contains(ov) || e.isComposing || e.keyCode === 229) return;
+    const nav = ['Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel.click(); return; }
+    if (nav.includes(e.key)) {
+      e.preventDefault(); e.stopPropagation();
+      const i = items.indexOf(document.activeElement);
+      const back = e.key === 'ArrowLeft' || e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey);
+      const from = i < 0 ? items.indexOf(cancel) : i;
+      items[(from + (back ? -1 : 1) + items.length) % items.length].focus({ preventScroll: true });
+      return;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault(); e.stopPropagation();
+      if (!e.repeat) (items.includes(document.activeElement) ? document.activeElement : cancel).click();
+    }
+  }
+  document.addEventListener('keydown', onKey, true);
+  document.body.appendChild(ov);
+  try { cancel.focus({ preventScroll: true }); } catch {}
+}
+
 /* ---------------- transporte ---------------- */
 async function getRemote() {
   const res = await fetch(ENDPOINT, { method: 'GET', credentials: 'same-origin' });
@@ -275,16 +376,16 @@ function enterConflict(remote) {
   conflictSnapshot = remote || null;
   setStatus('conflict');
   const rev = remote && remote.revision;
-  choiceModal(
-    'Há mudanças mais recentes em outro dispositivo',
-    'Este dispositivo tem alterações que não foram enviadas, e a nuvem já mudou' +
-    (rev ? ` (revisão ${rev})` : '') + '. Nada foi descartado — escolha qual versão manter.',
-    [
-      { label: 'Cancelar' },
-      { label: 'Manter deste dispositivo', run: keepLocal },
-      { label: 'Usar versão da nuvem', kind: 'btn-primary', run: adoptConflictRemote }
-    ]
-  );
+  syncDialog({
+    title: 'Conflito de sincronização',
+    body: 'Há alterações neste dispositivo e na nuvem' + (rev ? ` (revisão ${rev})` : '') +
+      '. Escolha qual versão deseja manter.',
+    cards: [
+      { icon: 'device', title: 'Dispositivo', desc: 'Manter progresso local', run: keepLocal },
+      { icon: 'cloud', title: 'Nuvem', desc: 'Usar progresso da conta', run: adoptConflictRemote }
+    ],
+    note: 'Nenhum dado descartado.'
+  });
 }
 function adoptConflictRemote() {
   const id = sync.user && sync.user.id;
@@ -297,15 +398,16 @@ function adoptConflictRemote() {
 function keepLocal() {
   const id = sync.user && sync.user.id;
   if (!conflictSnapshot || !id) return;
-  choiceModal('Substituir a versão da nuvem?',
-    'O progresso do outro dispositivo será substituído pelo deste. Isso não pode ser desfeito.',
-    [{ label: 'Cancelar' },
-     { label: 'Substituir', kind: 'btn-shu', run: () => {
-        const base = conflictSnapshot.revision;
-        conflictSnapshot = null;
-        sync.status = 'dirty';           // sai do bloqueio de conflito
-        push(base);
-     } }]);
+  syncDialog({
+    title: 'Substituir a versão da nuvem?',
+    body: 'O progresso do outro dispositivo será substituído pelo deste. Isso não pode ser desfeito.',
+    confirm: { label: 'Substituir', kind: 'btn-shu', run: () => {
+      const base = conflictSnapshot.revision;
+      conflictSnapshot = null;
+      sync.status = 'dirty';           // sai do bloqueio de conflito
+      push(base);
+    } }
+  });
 }
 
 /* ---------------- reconciliação de entrada ---------------- */
