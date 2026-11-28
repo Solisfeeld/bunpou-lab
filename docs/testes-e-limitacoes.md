@@ -101,7 +101,7 @@ Para o "antes", sirva a versão anterior (`git worktree add ../antes 31d2d44`) e
 
 | Largura | Letra sozinha | Quebras evitáveis dentro de palavra | Violações de 禁則 |
 |---|---|---|---|
-| 320 px | 556 → 0 | 2303 → 227 | 88 → 12 |
+| 320 px | 556 → 0 | 2303 → 227 | 88 → 0 |
 | 360 px | 257 → 0 | 1649 → 167 | 77 → 0 |
 | 390 px | 158 → 0 | 1282 → 147 | 59 → 0 |
 | 412 px | 130 → 0 | 1083 → 137 | 47 → 0 |
@@ -112,10 +112,10 @@ Para o "antes", sirva a versão anterior (`git worktree add ../antes 31d2d44`) e
 - As restantes ficam quase todas no texto do feedback (fórmulas como 〜くて／〜で) e em número + contador (２０人).
 - Rolagem horizontal, transbordo e erros de JavaScript: zero em todas as larguras.
 
-**Limitação conhecida:**
-- Em 320 px, três alternativas (`x461`, `x520`, `x522`) têm uma palavra mais larga que a coluna, como 行きたくないです。.
-- A quebra de emergência do navegador não aplica o 禁則 e deixa o 。 abrir a linha.
-- O CSS não tem uma forma portátil de evitar isso: `word-break: auto-phrase` só existe no Chromium e exige `lang="ja"`.
+**Caso de 320 px (corrigido em 27/11/2026):**
+- Em 320 px, três alternativas (`x461`, `x520`, `x522`) tinham um trecho sem espaço 1 a 2 px mais largo que a coluna, como 行きたくないです。.
+- A quebra de emergência do navegador não aplica o 禁則 e deixava o 。 abrir a linha (12 casos).
+- Até 340 px, a alternativa usa margem interna e espaço da letra um pouco menores, o que dá 8 px a mais à coluna sem mudar a fonte. Resultado: 0 violações em 320 px.
 
 ## Build e deploy
 
