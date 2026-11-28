@@ -25,7 +25,6 @@ Aplicação web para estudar e praticar gramática japonesa do JLPT N5. O conte�
 - Feedback curto depois de cada resposta: veredito, a resposta correta, por que a alternativa escolhida não serve, a tradução natural da frase e a regra em uma ou duas frases.
   - Nos pontos de formação (なる, とき, ので, 〜くて…), uma tabela mostra como se monta cada tipo de palavra, com as exceções (いい → よく).
   - Na ordenação ★, aparece a frase montada com o fragmento ★ destacado; nos textos com lacunas, o texto completo preenchido e uma linha por lacuna.
-  - O ponto-chave, outro exemplo e o contraste ficam em **Ver explicação detalhada**, recolhido.
   - Todas as 521 atividades praticáveis foram revisadas. Ver [docs/feedback.md](docs/feedback.md).
 - Botão "Não sei", que mostra a explicação e marca o ponto para revisão.
 - Botão "Chutei", para registrar um acerto feito sem certeza.

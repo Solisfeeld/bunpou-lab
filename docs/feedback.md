@@ -1,6 +1,6 @@
 # Feedback das atividades
 
-Revisão de 26/11/2026. Depois de responder, o aluno vê primeiro **o essencial**: está certo ou não, qual é a resposta, o que a frase quer dizer e a regra em uma ou duas frases. O resto fica num bloco recolhido, **Ver explicação detalhada**.
+Revisão de 26/11/2026. Depois de responder, o aluno vê primeiro **o essencial**: está certo ou não, qual é a resposta, o que a frase quer dizer e a regra em uma ou duas frases. Não há seção recolhida: a seção "Ver explicação detalhada" foi removida em 27/11/2026, sem passar o conteúdo dela para a explicação principal.
 
 Código: `feedbackBody` em `index.html`, com os dados em `FBX`, `FORM_TABLE` e `FORM_OF` (logo antes de `feedbackHtml`).
 
@@ -14,7 +14,6 @@ Código: `feedbackBody` em `index.html`, com os dados em `FBX`, `FORM_TABLE` e `
 4. **Tradução** natural da frase em português.
 5. **Regra:** uma ou duas frases.
 6. **Formação**, quando o ponto depende de como se monta a forma (ver a lista abaixo).
-7. **Ver explicação detalhada** (recolhido): ponto-chave, resumo do ponto gramatical, outro exemplo e o contraste com uma estrutura parecida, quando existem.
 
 **Ordenação ★**
 
@@ -30,8 +29,7 @@ Código: `feedbackBody` em `index.html`, com os dados em `FBX`, `FORM_TABLE` e `
 
 O botão do ChatGPT continua lendo o feedback **renderizado**:
 - as tabelas viram linhas `a | b | c`;
-- os destaques viram `[★ …]` e `[…]`;
-- o texto "Ver explicação detalhada" não entra.
+- os destaques viram `[★ …]` e `[…]`.
 
 ## Números
 
@@ -45,7 +43,7 @@ O botão do ChatGPT continua lendo o feedback **renderizado**:
 
 As 3 atividades fora da prática (`x182`, `x341`, `x626`) não foram revisadas. Elas continuam no banco, mas não aparecem.
 
-Tamanho do feedback de erro visível (sem o bloco recolhido), mediana em caracteres: múltipla escolha ≈ 244, ★ ≈ 270. Nos textos com lacunas, ≈ 1 080, porque o texto completo e a tradução já ocupam a maior parte.
+Tamanho do feedback de erro visível, mediana em caracteres: múltipla escolha ≈ 244, ★ ≈ 270. Nos textos com lacunas, ≈ 1 080, porque o texto completo e a tradução já ocupam a maior parte.
 
 ## Tabelas de formação
 

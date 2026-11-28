@@ -1121,14 +1121,6 @@ html[data-theme="dark"] .ftab .fk{color:var(--sakura-deep);}
   .ftab td{border:0;padding:1px 0;}
   .ftab td:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);}
 }
-/* explicação detalhada (opcional, recolhida) */
-.fb .fb-more{margin-top:10px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--line-strong) 70%,transparent);}
-.fb .fb-more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-faint);list-style:none;display:inline-flex;align-items:center;gap:6px;}
-.fb .fb-more summary::-webkit-details-marker{display:none;}
-.fb .fb-more summary::before{content:'▸';font-size:11px;transition:transform .15s var(--ease);}
-.fb .fb-more[open] summary::before{transform:rotate(90deg);}
-.fb .fb-more summary:hover{color:var(--ink-soft);}
-.fb .fb-more .fline:first-of-type{border-top:0;}
 
 /* ---- Takoboto: ícone + balão (nov/2026) ----
    O ícone fica na linha das ações (à direita, também no celular). O balão
@@ -11973,9 +11965,8 @@ const CHAT_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
    tr = tradução natural da frase completa (ou do texto, no cloze; nas
         questões "qual está ERRADA", da forma corrigida);
    rl = regra essencial em uma ou duas frases.
-   Revisados à mão para todas as 521 atividades praticáveis. O conteúdo
-   antigo (ponto-chave, regra do ponto, exemplo extra, contraste) continua
-   disponível em "Ver explicação detalhada".
+   Revisados à mão para todas as 521 atividades praticáveis. O feedback
+   não tem seção recolhida ("Ver explicação detalhada" foi removida).
    =================================================================== */
 const FBX={
 "x0":{"tr": "Toda manhã, tomo café numa cafeteria.", "rl": "のみます é uma ação, e a cafeteria é o lugar onde ela acontece → で."},
@@ -12658,11 +12649,6 @@ function clozeFilled(x,P){
     return `<mark class="czf ${p&&!p.ok?'bad':'good'}"><span class="czn">${n}</span>${jans(x,b.o[b.a],b.o)}</mark>`;
   });
 }
-/* "Ver explicação detalhada": o conteúdo antigo que ainda é útil, recolhido. */
-function detailsHtml(inner){
-  inner=inner.filter(Boolean).join('');
-  return inner?`<details class="fb-more"><summary><span data-nochat>Ver explicação detalhada</span></summary>${inner}</details>`:'';
-}
 const fl=(t,html,cls)=>html?`<div class="fline${cls?' '+cls:''}"><span class="fl-t">${t}</span>${html}</div>`:'';
 
 function feedbackBody(x,g){
@@ -12691,9 +12677,6 @@ function feedbackBody(x,g){
       ${fl('Texto completo',`<div class="czfull jp">${clozeFilled(x,P)}</div>`)}
       ${tr}
       ${fl('Cada lacuna',`<ol class="czlist">${lac}</ol>`)}
-      ${detailsHtml([
-        x.bl.some(b=>b.ctx)?fl('No texto',x.bl.map((b,i)=>b.ctx?`<div><span class="czn">${i+1}</span> ${jx(b.ctx)}</div>`:'').join('')):'',
-        x.w?fl('Sobre o texto',jx(x.w)):''])}
       ${idk}</div>`;
   }
 
@@ -12711,8 +12694,6 @@ function feedbackBody(x,g){
     ?fl('Sua resposta',`<span class="jp bad">${jans(x,chosen)}</span><span class="fl-sep">→</span><span class="fl-t2">${x.t==='star'?'correta em ★':'correta'}</span><span class="jp good">${jans(x,exp)}</span>`,'fl-ans')
     :(res==='idk'?fl(x.t==='star'?'Fragmento correto em ★':'Resposta correta',`<span class="jp good">${jans(x,exp)}</span>`):'');
   const star=x.t==='star'?fl('Frase montada',`<span class="jp stfull">${starAssembled(x)}</span>`):'';
-  const point=feedbackPoint(x,gs), rules=feedbackRuleHtml(x,gs,false), ct=feedbackContrast(x);
-  const okfb=x.okfb||{};
   return `<div class="fb ${cls}">
     <div class="verdict">${head}</div>
     ${ans}
@@ -12721,12 +12702,6 @@ function feedbackBody(x,g){
     ${tr}
     ${fl('Regra',jx(rule))}
     ${formTableHtml(gid)}
-    ${detailsHtml([
-      point&&point!==rule?fl('Ponto-chave',jx(point)):'',
-      okfb.fm?fl('Forma',jx(okfb.fm).replace(/\n/g,'<br>')):'',
-      rules?fl('Regra do ponto gramatical',rules):'',
-      x.ne?fl('Outro exemplo da mesma regra',`<span class="jp">${jx(x.ne[0])}</span><br><span class="muted">${esc(x.ne[1])}</span>`):'',
-      ct?fl('Contraste útil aqui',`<span class="jp">${jx(ct.t)}</span> — ${jx(ct.note)}`):''])}
     ${idk}
   </div>`;
 }
