@@ -87,6 +87,36 @@ Para o "antes", sirva a versão anterior (`git worktree add ../antes 31d2d44`) e
 
 `tools/auditoria-furigana.py` renderiza cada atividade praticável em quatro estados (antes de responder, acerto, erro e "não sei") e todas as fichas de pontos, e lista os kanji sem furigana. Resultado atual: 32 ocorrências, todas em quatro nomes próprios de prova com leitura ambígua (ver [furigana.md](furigana.md)).
 
+## Quebra de linha do japonês e alternativas no celular
+
+**Regras (CSS em `index.html`, bloco "alternativas e quebra de linha do japonês"):**
+- A letra da alternativa e o início da frase ficam na mesma linha em todas as larguras. A continuação da frase alinha com o início dela, não com a letra.
+- O japonês do enunciado, das alternativas, dos textos com lacunas e do feedback quebra nos espaços que as questões já têm entre as palavras (`word-break: keep-all`). Assim, です, ました, たいです etc. não se partem, e o texto da questão não muda.
+- `line-break: strict` aplica o 禁則処理: nenhuma linha começa com kana pequeno, ー, 。, 、, ）, 」 e nenhuma termina com （ ou 「.
+- Um trecho sem espaço maior que a linha ainda quebra (`overflow-wrap: anywhere`), então nada transborda. Não há `nowrap` na frase.
+- Nas lacunas, a pontuação colada à lacuna fica junto dela (`czGlue`). Sem isso, "4。" podia deixar o 。 sozinho no começo da linha.
+- Os avisos temporários (toast) têm a largura do conteúdo, limitada às margens da tela. Antes ficavam presos à metade da tela.
+
+**Auditoria (navegador real, 521 atividades praticáveis em três estados: antes de responder, com tesoura e seleção, e corrigida):**
+
+| Largura | Letra sozinha | Quebras evitáveis dentro de palavra | Violações de 禁則 |
+|---|---|---|---|
+| 320 px | 556 → 0 | 2303 → 227 | 88 → 12 |
+| 360 px | 257 → 0 | 1649 → 167 | 77 → 0 |
+| 390 px | 158 → 0 | 1282 → 147 | 59 → 0 |
+| 412 px | 130 → 0 | 1083 → 137 | 47 → 0 |
+| 768 px | 0 → 0 | 234 → 60 | 8 → 0 |
+| 1280 px | 0 → 0 | 128 → 27 | 7 → 0 |
+
+- "Evitável" é uma quebra no meio de um trecho sem espaço que não começava a linha, ou seja, que poderia ter ido inteiro para a linha seguinte.
+- As restantes ficam quase todas no texto do feedback (fórmulas como 〜くて／〜で) e em número + contador (２０人).
+- Rolagem horizontal, transbordo e erros de JavaScript: zero em todas as larguras.
+
+**Limitação conhecida:**
+- Em 320 px, três alternativas (`x461`, `x520`, `x522`) têm uma palavra mais larga que a coluna, como 行きたくないです。.
+- A quebra de emergência do navegador não aplica o 禁則 e deixa o 。 abrir a linha.
+- O CSS não tem uma forma portátil de evitar isso: `word-break: auto-phrase` só existe no Chromium e exige `lang="ja"`.
+
 ## Build e deploy
 
 ```bash

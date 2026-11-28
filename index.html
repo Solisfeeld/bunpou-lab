@@ -1176,6 +1176,28 @@ html[data-theme="dark"] .qa-tako .tako-pop{box-shadow:0 18px 44px -10px rgba(0,0
   .qa-tako .tako-btn{transition:none;}
 }
 
+/* ---- alternativas e quebra de linha do japonês (nov/2026) ----
+   1) Letra e frase na MESMA linha, também no celular. Abaixo de 520 px o
+      .opt vira flex-wrap (a marca "✓ Correta" desce para uma linha própria);
+      com flex-basis auto, a frase tentava ocupar a largura inteira de uma
+      linha só e caía inteira para baixo da letra. Com base 0 ela fica ao lado
+      da letra e quebra dentro da própria coluna, alinhada ao início da frase.
+      A letra acompanha a PRIMEIRA linha da frase (baseline), não o centro.
+   2) Japonês quebra nos espaços que as questões já têm entre as palavras
+      (keep-all): です／ました／たいです… não se partem e o texto não muda.
+      Um trecho sem espaço maior que a linha ainda quebra (anywhere), então
+      nada transborda. Não é nowrap: frases longas continuam quebrando.
+      line-break:strict aplica o kinsoku: nenhuma linha começa com kana
+      pequeno (ゃ, っ…), ー, 。、）」 nem termina com （「. */
+.opt{align-items:baseline;}
+.opt .jp{flex:1 1 0%;min-width:0;}
+.qprompt,.cztext,.qcard .jp{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}
+/* aviso temporário: largura do conteúdo, limitada às margens da tela (com
+   left:50% o navegador limitava a largura automática à metade da tela) */
+.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;text-wrap:balance;}
+.cz-glue{white-space:nowrap;}
+.cz-glue mark.czf{white-space:normal;}
+
 /* ---- tesourinha à esquerda da alternativa (nov/2026) ---- */
 .optw{display:flex;align-items:center;gap:8px;}
 .optw > .opt{flex:1 1 auto;min-width:0;}
@@ -11383,7 +11405,7 @@ function renderRun(){
     const a=V.ans||[];
     const parts=V.graded&&V.graded.parts;
     /* o texto: cada ｛n｝ vira um marcador numerado que mostra a escolha atual */
-    const txt=jv(esc(x.tx),isExt(x)).replace(/\n/g,'<br>').replace(/｛(\d+)｝/g,(m,n)=>{
+    const txt=czGlue(jv(esc(x.tx),isExt(x)).replace(/\n/g,'<br>'),(m,n)=>{
       const i=+n-1, sel=a[i];
       const st=parts?(parts[i].ok?'cz-ok':'cz-bad'):(sel!=null?'cz-set':'');
       return `<b class="czslot ${st}" data-b="${i}">${n}<span>${sel!=null?jans(x,x.bl[i].o[sel],x.bl[i].o):'　　'}</span></b>`;
@@ -12620,8 +12642,18 @@ function starAssembled(x){
   return `${jv(x.pre||'',ext)}${mid}${jv(x.post||'',ext)}`.replace(/<br\s*\/?>/gi,' ');
 }
 /* Texto do cloze com as lacunas preenchidas pela resposta correta. */
+/* Lacunas e 禁則: a lacuna é uma caixa atômica, e o navegador deixava quebrar
+   entre ela e a pontuação vizinha (。 ou 、 abrindo linha, 「 fechando linha).
+   Aqui a pontuação COLADA à lacuna fica junto dela (só esse grupinho é
+   nowrap); o texto da questão não muda. */
+function czGlue(html,slot){
+  return html.replace(/([（「『]?)｛(\d+)｝([、。，．）」』！？]*)/g,(m,pre,n,post)=>{
+    const s=slot(m.slice(pre.length,m.length-post.length),n);
+    return pre||post?`<span class="cz-glue">${pre}${s}${post}</span>`:s;
+  });
+}
 function clozeFilled(x,P){
-  return jv(esc(x.tx),isExt(x)).replace(/｛(\d+)｝/g,(m,n)=>{
+  return czGlue(jv(esc(x.tx),isExt(x)),(m,n)=>{
     const i=n-1,b=x.bl[i],p=P&&P[i]; if(!b) return m;
     return `<mark class="czf ${p&&!p.ok?'bad':'good'}"><span class="czn">${n}</span>${jans(x,b.o[b.a],b.o)}</mark>`;
   });
