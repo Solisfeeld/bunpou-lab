@@ -395,7 +395,6 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
 .qprompt .qnote{display:block;margin-top:3px;padding-left:9px;border-left:2px solid var(--sakura-soft);
   font-size:13px;line-height:1.6;color:var(--ink-soft);}
 .qprompt .qnote-lead{margin:0 0 6px;}
-.qprompt .qnote-register{display:inline-block;max-width:100%;margin:0;padding:0;border:0;vertical-align:baseline;}
 /* Contexto da situação (não é fala de ninguém nem parte da frase a completar):
    linha própria, menor, cor secundária e rótulo discreto. */
 .qprompt .qctx{display:block;font-size:.88em;line-height:1.75;color:var(--ink-soft);margin:0 0 10px;padding:1px 0 1px 11px;border-left:2px solid var(--line-strong);}
@@ -11380,10 +11379,6 @@ function optState(i,correct){
    depois do furigana, para preservar a grafia e as quebras da própria frase. */
 function questionPromptHtml(x){
   const glosses=[],notes=[];
-  function noteHtml(text){
-    const register=/\b(registro|formal|informal|polid[oa]|educad[oa]|respeitos[oa])\b/i.test(text);
-    return register?` <span class="qnote qnote-register">${text}</span>`:`<span class="qnote">${text}</span>`;
-  }
   function addGloss(body){
     const [words,...comments]=body.split(' — ');
     /* Nas listas de tradução o ponto separa entradas. Em “andar · Grupo 1”
@@ -11420,7 +11415,7 @@ function questionPromptHtml(x){
   for(const [word,meaning] of Object.entries(x.gl||{})){
     glosses.push(`${jx(word,isExt(x))} = ${esc(meaning)}`);
   }
-  const question=prompt+notes.map(noteHtml).join('');
+  const question=prompt+notes.map(text=>`<span class="qnote">${text}</span>`).join('');
   if(!glosses.length) return question;
   const tag=x.gl||notes.length?'div':'span';
   return question+` <${tag} class="qvocab">(${glosses.join(', ')})</${tag}>`;
