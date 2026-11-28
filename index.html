@@ -1087,11 +1087,6 @@ html[data-theme="dark"] .opt.sel:not(.right):not(.wrong) .k{color:#18171C;}
 }
 
 /* ---- feedback resumido (nov/2026) ---- */
-.fb .fl-ans{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;}
-.fb .fl-ans .fl-t{flex-basis:100%;}
-.fb .fl-ans .jp{font-size:16px;}
-.fb .fl-sep{color:var(--ink-faint);}
-.fb .fl-t2{font-size:12px;font-weight:700;color:var(--ink-faint);}
 .fb .stfull{font-size:16px;line-height:2.1;}
 .fb mark.stk{background:color-mix(in srgb,var(--gold) 22%,transparent);color:inherit;border-radius:5px;padding:1px 4px;
   box-shadow:inset 0 -2px 0 var(--gold);}
@@ -12698,9 +12693,7 @@ function feedbackBody(x,g){
   else if(res==='bad'&&x.t==='star')reason=answerWhy(x,chosen);
   else if(res==='bad')reason=(x.t==='mc'?'':answerWhy(x,chosen))||genericWrongWhy(x);
   const rule=F.rl||feedbackPoint(x,gs);
-  const ans=res==='bad'&&chosen
-    ?fl('Sua resposta',`<span class="jp bad">${jans(x,chosen)}</span><span class="fl-sep">→</span><span class="fl-t2">${x.t==='star'?'correta em ★':'correta'}</span><span class="jp good">${jans(x,exp)}</span>`,'fl-ans')
-    :(res==='idk'?fl(x.t==='star'?'Fragmento correto em ★':'Resposta correta',`<span class="jp good">${jans(x,exp)}</span>`):'');
+  const ans=res==='idk'?fl(x.t==='star'?'Fragmento correto em ★':'Resposta correta',`<span class="jp good">${jans(x,exp)}</span>`):'';
   const star=x.t==='star'?fl('Frase montada',`<span class="jp stfull">${starAssembled(x)}</span>`):'';
   return `<div class="fb ${cls}">
     <div class="verdict">${head}</div>
