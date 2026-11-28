@@ -392,7 +392,10 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:22px 24px;}
 .qtop{display:flex;align-items:flex-start;gap:9px;}
 .qprompt{font-size:17px;line-height:1.65;margin-bottom:6px;}
-.qprompt .muted{display:block;}   /* nota em português sempre em linha própria, nunca grudada na frase japonesa */
+.qprompt .qnote{display:block;margin-top:3px;padding-left:9px;border-left:2px solid var(--sakura-soft);
+  font-size:13px;line-height:1.6;color:var(--ink-soft);}
+.qprompt .qnote-lead{margin:0 0 6px;}
+.qprompt .qnote-register{display:inline-block;max-width:100%;margin:0;padding:0;border:0;vertical-align:baseline;}
 /* Contexto da situação (não é fala de ninguém nem parte da frase a completar):
    linha própria, menor, cor secundária e rótulo discreto. */
 .qprompt .qctx{display:block;font-size:.88em;line-height:1.75;color:var(--ink-soft);margin:0 0 10px;padding:1px 0 1px 11px;border-left:2px solid var(--line-strong);}
@@ -402,8 +405,7 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
   display:inline-block;min-width:56px;border-bottom:2.5px solid var(--shu);
   text-align:center;font-weight:800;color:var(--shu);
 }
-.gloss{font-size:12.5px;color:var(--ink-faint);margin-top:8px;}
-.gloss code{background:var(--card-2);border-radius:4px;padding:1px 5px;font-family:inherit;font-weight:700;color:var(--ink-soft);}
+.qvocab{font-size:13px;line-height:1.75;color:var(--ink-soft);}
 .opts{display:grid;gap:9px;margin-top:16px;}
 /* furigana: fina e menor que o kanji, sem herdar negrito; fora da seleção para
    a cópia de texto continuar japonês normal */
@@ -11373,6 +11375,57 @@ function optState(i,correct){
   return {cls:'',mark:''};
 }
 
+/* Os enunciados antigos guardam os apoios em .muted ou, na produção,
+   entre parênteses depois do alvo em negrito. Separamos só esses campos,
+   depois do furigana, para preservar a grafia e as quebras da própria frase. */
+function questionPromptHtml(x){
+  const glosses=[],notes=[];
+  function noteHtml(text){
+    const register=/\b(registro|formal|informal|polid[oa]|educad[oa]|respeitos[oa])\b/i.test(text);
+    return register?` <span class="qnote qnote-register">${text}</span>`:`<span class="qnote">${text}</span>`;
+  }
+  function addGloss(body){
+    const [words,...comments]=body.split(' — ');
+    /* Nas listas de tradução o ponto separa entradas. Em “andar · Grupo 1”
+       ele relaciona o verbo ao grupo de conjugação. */
+    glosses.push(/[=＝]/.test(words)?words.replaceAll(' · ', ', '):words);
+    if(comments.length) notes.push(comments.join(' — '));
+  }
+  let prompt=jv(x.p,isExt(x)).replace(/(?:<br>)?<span class="muted">(.*?)<\/span>(?:<br>)?/g,(match,text,offset)=>{
+    if(offset===0) return `<span class="qnote qnote-lead">${text}</span>`;
+    const aside=text.match(/^(.*?)\s*[(（](.*)[)）]\s*(.*?)$/);
+    if(aside){
+      const [,before,body,after]=aside;
+      if(before) notes.push(before);
+      addGloss(body);
+      if(after) notes.push(after);
+    }else{
+      /* Listas como “registro formal · たかい” terminam no termo de apoio. */
+      const i=text.lastIndexOf(' · ');
+      if(i>=0 && /^[ぁ-ヿ一-鿿々ー]+$/.test(noRuby(text.slice(i+3)))){
+        glosses.push(text.slice(i+3));
+        notes.push(text.slice(0,i));
+      }else notes.push(text);
+    }
+    return '';
+  });
+  if(x.t==='prod'){
+    prompt=prompt.trimEnd().replace(/(<\/b>\.?)\s+（([^（）]+)）(?:\s+—\s+(.+))?$/,(match,end,body,after)=>{
+      if(/[ぁ-ヿ一-鿿]/.test(body)) addGloss(body);
+      else notes.unshift('（'+body+'）');
+      if(after) notes.push(after);
+      return end;
+    });
+  }
+  for(const [word,meaning] of Object.entries(x.gl||{})){
+    glosses.push(`${jx(word,isExt(x))} = ${esc(meaning)}`);
+  }
+  const question=prompt+notes.map(noteHtml).join('');
+  if(!glosses.length) return question;
+  const tag=x.gl||notes.length?'div':'span';
+  return question+` <${tag} class="qvocab">(${glosses.join(', ')})</${tag}>`;
+}
+
 /* ---- render de uma atividade ---- */
 function renderRun(){
   const it=cur();
@@ -11380,8 +11433,6 @@ function renderRun(){
   if(it.placeholder){ fillStage5(); return renderRun(); }
   markStageStart(it);
   const x=it.ex,g=primaryGrammars(x,it.gid)[0]||GMAP[it.gid];
-  const gl=x.gl?`<div class="gloss">${Object.entries(x.gl).map(([k,v])=>
-      `<code class="jp">${jx(k,isExt(x))}</code> = ${esc(v)}`).join(' · ')}</div>`:'';
   let body='';
   if(x.t==='mc'){
     const ov=optsOf(x);
@@ -11470,8 +11521,7 @@ function renderRun(){
           ${V.graded?`<span class="chip src-${(g&&g.src[0][0])||'intro'}">${jx(g?g.t:'',true)}</span>`:''}
         </div>
       </div>
-      <div class="qprompt jp">${jv(x.p,isExt(x))}</div>
-      ${gl}
+      <div class="qprompt jp">${questionPromptHtml(x)}</div>
       ${body}
       ${V.graded?feedbackHtml(x,g):''}
       ${V.graded?`<div class="qactions"><div class="qa-main">
