@@ -11374,72 +11374,16 @@ function optState(i,correct){
   return {cls:'',mark:''};
 }
 
-/* Contexto exibido antes da resposta. Um valor nulo omite a observação.
-   Após a correção, o cartão volta a mostrar o texto original. */
-const PRE_ANSWER_NOTES={
-  x18:null, x19:null, x33:null, x43:null, x60:null, x64:null, x68:null, x74:null, x81:null,
-  x82:null, x83:null, x84:null, x86:null, x107:null, x108:null, x109:null, x110:null, x126:null,
-  x129:null, x142:null, x146:null, x153:null, x157:null, x158:null, x163:null, x165:null, x166:null,
-  x168:null, x169:null, x170:null, x193:null, x195:null, x201:null, x202:null, x214:null, x223:null,
-  x225:null, x228:null, x232:null, x243:null, x252:null, x264:null, x302:null, x329:null, x330:null,
-  x335:null, x339:null, x340:null, x341:null, x354:null, x355:null, x356:null, x392:null, x397:null,
-  x417:null, x418:null, x429:null, x459:null, x487:null, x491:null, x577:null, x580:null, x592:null,
-  x598:null, x603:null, x620:null, x629:null,
-  x59:"O cartão na caixa traz o seu nome e a assinatura do seu irmão.",
-  x79:"Você descreve o parque que vê da janela neste momento.",
-  x93:"Você conta o que fez ao instalar uma lâmpada mais forte.",
-  x94:"O sol acaba de sair de trás das nuvens.",
-  x98:"Você recomenda o parque a uma amiga que tem pouco dinheiro para o passeio.",
-  x100:"Trecho de um relatório de trabalho.",
-  x102:"O mapa do bairro também mostra um museu e uma estação.",
-  x103:"O café da manhã é em casa.",
-  x105:"Você está registrando a ordem das atividades no diário.",
-  x112:"Na recepção, você confere a lista de presença da reunião em andamento.",
-  x123:"O fax está ocupado, e quem pergunta é um cliente.",
-  x124:"Você mostra seu passaporte antigo e já não viaja há anos.",
-  x132:"A pesquisa trata dos hábitos dos estudantes.",
-  x133:"Na pesquisa sobre consumo de álcool, dezesseis mulheres marcaram “nunca”.",
-  x145:"A agenda de quem responde está livre a semana toda.",
-  x149:"Você conhece a faca só pela foto do catálogo.",
-  x156:"Na secretaria, uma atendente confere os dados da sua matrícula.",
-  x159:"Na foto do plantão, você está ao telefone, com a xícara nos lábios.",
-  x172:"Você combina uma visita sem marcar o minuto exato.",
-  x173:"O cronômetro marcou duas horas e cinquenta e oito minutos.",
-  x174:"Você confirma os preparativos que fez para a chegada de um tufão.",
-  x175:"Você descreve o que vê numa foto, sem saber o que aconteceu antes.",
-  x178:"Seu colega está com febre e o último ônibus sai em dez minutos.",
-  x192:"Você mostra a um visitante um prédio específico do outro lado da praça.",
-  x197:"Ao telefone, você descreve a cena que está vendo na entrada do parque.",
-  x212:"O encontro está confirmado na sua agenda.",
-  x217:"O despertador está programado para 7h30 em ponto.",
-  x226:"A resposta do seu amigo é “jazz”.",
-  x230:"Num mês típico, você vai ao cinema quatro ou cinco vezes por semana.",
-  x231:"Você faz o turno de encerramento. A loja fecha às cinco.",
-  x238:"O café está marcado para as sete e o expediente começa às oito.",
-  x244:"Você quase desistiu do filme por causa da duração.",
-  x248:"O recibo da compra tem apenas dois itens.",
-  x265:"O objeto está na mão da pessoa a quem você faz o pedido.",
-  x299:"Vocês já estão conversando sobre seu irmão.",
-  x311:"Você explica sua decisão ao livreiro que recomendou o livro.",
-  x320:"Você acrescenta um nome à lista de presenças já confirmadas.",
-  x326:"Na festa, cada criança pode pegar dois doces para que sobre para todos.",
-  x332:"Na votação, cada aluno só pode escolher uma estação.",
-  x338:"Você confere o estoque da frutaria.",
-  x345:"A sessão começa às seis da tarde e o jantar está reservado para as nove.",
-  x352:"Você acaba de chegar à festa com os doces que os anfitriões encomendaram.",
-  x364:"O diário registra a última página às 21h30 e as luzes apagadas às 22h.",
-  x367:"Você acaba de conhecer a pessoa e só tem o uniforme e a mochila como referência.",
-  x372:"Atendimento formal.",
-  x428:"É a primeira vez que seu interlocutor ouve esse nome.",
-  x472:"Ao entrar no quarto, você não encontra espaço para abrir a mala.",
-  x474:"O pedido de B ainda está na cozinha.",
-  x475:"O garçom oferece a sobremesa. Você pede que volte mais tarde.",
-  x479:"À mesa, ninguém tira os olhos da transmissão do jogo.",
-  x485:"O horário divulgado para a reunião é provisório.",
-  x486:"O relógio marca 7h05. O prazo terminava às sete.",
-  x584:"A sessão é às 17h e a mesa no restaurante está reservada para as 20h.",
-  x630:"No mapa, Tóquio ocupa dez quadrículas e Osaka, seis.",
-};
+/* Observações do banco que ficam visíveis só depois da correção. */
+const HIDDEN_PRE_ANSWER_NOTES=new Set([
+  'x18','x19','x33','x43','x60','x64','x68','x74','x81','x82',
+  'x83','x84','x86','x107','x108','x109','x110','x126','x129','x142',
+  'x146','x153','x157','x158','x163','x165','x166','x168','x169','x170',
+  'x193','x195','x201','x202','x214','x223','x225','x228','x232','x243',
+  'x252','x264','x302','x329','x330','x335','x339','x340','x341','x354',
+  'x355','x356','x392','x397','x417','x418','x429','x459','x487','x491',
+  'x577','x580','x592','x598','x603','x620','x629',
+]);
 
 /* Os enunciados antigos guardam os apoios em .muted ou, na produção,
    entre parênteses depois do alvo em negrito. Separamos só esses campos,
@@ -11447,10 +11391,13 @@ const PRE_ANSWER_NOTES={
 function questionPromptHtml(x,graded){
   const glosses=[],notes=[];
   const beforeAnswer=!graded&&!isExt(x);
-  const context=beforeAnswer?PRE_ANSWER_NOTES[x.id]:undefined;
   function noteHtml(text,lead=false){
-    const html=context===undefined?text:esc(context||'');
-    return html?`<span class="qnote${lead?' qnote-lead':''}">${html}</span>`:'';
+    if(beforeAnswer){
+      if(HIDDEN_PRE_ANSWER_NOTES.has(x.id)) return '';
+      text=text.replace(/^\p{Ll}/u,ch=>ch.toLocaleUpperCase('pt-BR'));
+      if(!/[.!?…。！？]$/.test(text)) text+='.';
+    }
+    return `<span class="qnote${lead?' qnote-lead':''}">${text}</span>`;
   }
   function addGloss(body){
     let [words,...comments]=body.split(' — ');
@@ -11486,7 +11433,7 @@ function questionPromptHtml(x,graded){
   if(x.t==='prod'){
     prompt=prompt.trimEnd().replace(/(<\/b>\.?)\s+（([^（）]+)）(?:\s+—\s+(.+))?$/,(match,end,body,after)=>{
       if(/[ぁ-ヿ一-鿿]/.test(body)) addGloss(body);
-      else notes.unshift('（'+body+'）');
+      else notes.unshift(beforeAnswer?body:'（'+body+'）');
       if(after) notes.push(after);
       return end;
     });
