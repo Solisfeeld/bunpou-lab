@@ -11374,15 +11374,9 @@ function optState(i,correct){
   return {cls:'',mark:''};
 }
 
-/* Observações do banco que ficam visíveis só depois da correção. */
-const HIDDEN_PRE_ANSWER_NOTES=new Set([
-  'x18','x19','x33','x43','x60','x64','x68','x74','x81','x82',
-  'x83','x84','x86','x107','x108','x109','x110','x126','x129','x142',
-  'x146','x153','x157','x158','x163','x165','x166','x168','x169','x170',
-  'x193','x195','x201','x202','x214','x223','x225','x228','x232','x243',
-  'x252','x264','x302','x329','x330','x335','x339','x340','x341','x354',
-  'x355','x356','x392','x397','x417','x418','x429','x459','x487','x491',
-  'x577','x580','x592','x598','x603','x620','x629',
+/* Observações originais necessárias para situar a questão antes da resposta. */
+const PRE_ANSWER_CONTEXT_IDS=new Set([
+  'x65','x100','x123','x192','x234','x265','x372','x423','x428','x474','x601',
 ]);
 
 /* Os enunciados antigos guardam os apoios em .muted ou, na produção,
@@ -11393,7 +11387,8 @@ function questionPromptHtml(x,graded){
   const beforeAnswer=!graded&&!isExt(x);
   function noteHtml(text,lead=false){
     if(beforeAnswer){
-      if(HIDDEN_PRE_ANSWER_NOTES.has(x.id)) return '';
+      if(!PRE_ANSWER_CONTEXT_IDS.has(x.id)) return '';
+      if(x.id==='x192') text=text.replace(/, seguido de substantivo\.$/,'');
       text=text.replace(/^\p{Ll}/u,ch=>ch.toLocaleUpperCase('pt-BR'));
       if(!/[.!?…。！？]$/.test(text)) text+='.';
     }
@@ -11412,7 +11407,9 @@ function questionPromptHtml(x,graded){
     glosses.push(/[=＝]/.test(words)?words.replaceAll(' · ', ', '):words);
     if(comments.length) notes.push(comments.join(' — '));
   }
-  let prompt=jv(x.p,isExt(x)).replace(/(?:<br>)?<span class="muted">(.*?)<\/span>(?:<br>)?/g,(match,text,offset)=>{
+  let prompt=jv(x.p,isExt(x));
+  if(beforeAnswer) prompt=prompt.replace(/<span class="qctx-pt">.*?<\/span>/g,'');
+  prompt=prompt.replace(/(?:<br>)?<span class="muted">(.*?)<\/span>(?:<br>)?/g,(match,text,offset)=>{
     if(offset===0) return noteHtml(text,true);
     const aside=text.match(/^(.*?)\s*[(（](.*)[)）]\s*(.*?)$/);
     if(aside){
