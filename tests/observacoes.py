@@ -44,6 +44,23 @@ with sync_playwright() as p:
     assert contexto.locator('.qctx-pt').count() == 0
     cartao.get_by_role('button', name='Não sei', exact=True).click()
     assert contexto.locator('.qctx-pt').is_visible()
+    # Contexto original que precisa aparecer antes da resposta.
+    for id_questao, contexto in [
+        ('x18', 'Escolha o par correto.'),
+        ('x417', 'Registro formal.'),
+        ('x109', 'Registro neutro.'),
+        ('x472', 'Contexto: você reservou um quarto achando que seria espaçoso. Ao chegar, viu que a realidade era outra.'),
+    ]:
+        abrir_questao(page, id_questao)
+        assert notas.all_inner_texts() == [contexto], (id_questao, notas.all_inner_texts())
+    # Apoio que entrega a resposta só depois dela.
+    for id_questao in ['x474', 'x93', 'x340']:
+        abrir_questao(page, id_questao)
+        assert notas.count() == 0, id_questao
+    # Rótulo de classe gramatical não aparece na glossa antes da resposta.
+    abrir_questao(page, 'x136')
+    assert 'NA-adjetivo' not in cartao.inner_text()
+    assert 'ゆうめい = famoso' in cartao.locator('.qvocab').inner_text().replace('\n', '')
     abrir_questao(page, 'x305')
     assert 'É melhor voltar logo.' in cartao.locator('.qprompt').inner_text()
     browser.close()

@@ -11374,40 +11374,78 @@ function optState(i,correct){
   return {cls:'',mark:''};
 }
 
-/* Observações originais necessárias para situar a questão antes da resposta. */
-const PRE_ANSWER_CONTEXT_IDS=new Set([
-  'x65','x100','x123','x192','x234','x265','x372','x423','x428','x474','x601',
+/* Observações do enunciado (nov/2026).
+   O banco guarda no mesmo <span class="muted"> dois tipos de observação:
+   - contexto: registro, cena, interlocutores, instrução neutra da tarefa;
+   - apoio: tradução da frase, sentido da resposta, explicação da estrutura.
+   Antes da correção só aparece o contexto. Depois dela, todas as observações
+   originais. A classificação fica só aqui, pelo texto original (sem furigana):
+   observação que não está nesta tabela é apoio. O valor é o texto exibido
+   antes da resposta; quando difere do original, só foi retirado o trecho que
+   antecipava a resposta. */
+const PRE_ANSWER_NOTES=new Map([
+  ['Escolha o par correto.',0],
+  ['O livro está perto de você, que fala.',0],
+  ['Apontando um objeto perto de você.',0],
+  ['Contexto de trabalho, registro formal e escrito.',0],
+  ['Registro neutro, causa apresentada de forma objetiva.','Registro neutro.'],
+  ['Recusa educada.',0],
+  ['Confirmando um fato sobre si mesmo.',0],
+  ['Registro neutro.',0],
+  ['Apontando um prédio distante, seguido de substantivo.','Apontando um prédio distante.'],
+  ['Forma negativa.',0],
+  ['Forma negativa polida.',0],
+  ['Ação futura, registro polido.','Registro polido.'],
+  ['Relatório escrito, registro formal.',0],
+  ['atendimento formal',0],
+  ['o livro está aqui comigo',0],
+  ['registro formal',0],
+  ['formal · passado','Formal, passado.'],
+  ['Você está conversando com um amigo, de maneira informal.',0],
+  ['Contexto: você reservou um quarto achando que seria espaçoso. Ao chegar, viu que a realidade era outra.',0],
+  ['Rotina de agora.',0],
+  /* produção e lacunas fora da prática atual */
+  ['algo perto do interlocutor',0],
+  ['apontando um objeto perto de você',0],
+  ['o livro está perto de você',0],
+  ['seu interlocutor não conhece essa pessoa',0],
 ]);
+/* Rótulo de classe gramatical dentro da glossa (“ゆうめい = famoso, NA-adjetivo”,
+   “しずか = NA-adjetivo”) e grupo do verbo nas atividades geradas são apoio. */
+const GLOSS_CLASS_LABEL=/(?:,\s*|=\s*)(?:NA|I)-adjetivo$| · Grupo [123]$/;
 
-/* Os enunciados antigos guardam os apoios em .muted ou, na produção,
-   entre parênteses depois do alvo em negrito. Separamos só esses campos,
-   depois do furigana, para preservar a grafia e as quebras da própria frase. */
+function noteText(text){
+  text=text.trim().replace(/^\p{Ll}/u,ch=>ch.toLocaleUpperCase('pt-BR'));
+  return /[.!?…。！？]$/.test(text)?text:text+'.';
+}
+
+/* Os enunciados guardam os apoios em .muted ou, na produção, entre parênteses
+   depois do alvo em negrito. Separamos só esses campos, depois do furigana,
+   para preservar a grafia e as quebras da própria frase. */
 function questionPromptHtml(x,graded){
   const glosses=[],notes=[];
   const beforeAnswer=!graded&&!isExt(x);
   function noteHtml(text,lead=false){
     if(beforeAnswer){
-      if(!PRE_ANSWER_CONTEXT_IDS.has(x.id)) return '';
-      if(x.id==='x192') text=text.replace(/, seguido de substantivo\.$/,'');
-      text=text.replace(/^\p{Ll}/u,ch=>ch.toLocaleUpperCase('pt-BR'));
-      if(!/[.!?…。！？]$/.test(text)) text+='.';
+      const pre=PRE_ANSWER_NOTES.get(noRuby(text).trim());
+      if(pre===undefined) return '';
+      if(pre) text=pre;
     }
-    return `<span class="qnote${lead?' qnote-lead':''}">${text}</span>`;
+    return `<span class="qnote${lead?' qnote-lead':''}">${noteText(text)}</span>`;
   }
   function addGloss(body){
     let [words,...comments]=body.split(' — ');
-    if(beforeAnswer){
-      /* Em x340 a suposta definição apenas classifica a palavra do enunciado. */
-      if(x.id==='x340') return;
-      words=words.replace(/, NA-adjetivo$/,'');
-      if(x.gen) words=words.replace(/ · Grupo [123]$/,'');
+    if(beforeAnswer&&GLOSS_CLASS_LABEL.test(words)){
+      words=words.replace(GLOSS_CLASS_LABEL,'').replace(/\s*=\s*$/,'');
+      if(!/[=＝]/.test(words)&&!x.gen) words='';
     }
     /* Nas listas de tradução o ponto separa entradas. Em “andar · Grupo 1”
        ele relaciona o verbo ao grupo de conjugação. */
-    glosses.push(/[=＝]/.test(words)?words.replaceAll(' · ', ', '):words);
+    if(words) glosses.push(/[=＝]/.test(words)?words.replaceAll(' · ', ', '):words);
     if(comments.length) notes.push(comments.join(' — '));
   }
   let prompt=jv(x.p,isExt(x));
+  /* A tradução do contexto japonês só aparece depois da resposta. */
   if(beforeAnswer) prompt=prompt.replace(/<span class="qctx-pt">.*?<\/span>/g,'');
   prompt=prompt.replace(/(?:<br>)?<span class="muted">(.*?)<\/span>(?:<br>)?/g,(match,text,offset)=>{
     if(offset===0) return noteHtml(text,true);
@@ -11430,7 +11468,7 @@ function questionPromptHtml(x,graded){
   if(x.t==='prod'){
     prompt=prompt.trimEnd().replace(/(<\/b>\.?)\s+（([^（）]+)）(?:\s+—\s+(.+))?$/,(match,end,body,after)=>{
       if(/[ぁ-ヿ一-鿿]/.test(body)) addGloss(body);
-      else notes.unshift(beforeAnswer?body:'（'+body+'）');
+      else notes.unshift(body);
       if(after) notes.push(after);
       return end;
     });
