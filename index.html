@@ -11378,11 +11378,12 @@ function optState(i,correct){
    O banco guarda no mesmo <span class="muted"> dois tipos de observação:
    - contexto: registro, cena, interlocutores, instrução neutra da tarefa;
    - apoio: tradução da frase, sentido da resposta, explicação da estrutura.
-   Antes da correção só aparece o contexto. Depois dela, todas as observações
-   originais. A classificação fica só aqui, pelo texto original (sem furigana):
-   observação que não está nesta tabela é apoio. O valor é o texto exibido
-   antes da resposta; quando difere do original, só foi retirado o trecho que
-   antecipava a resposta. */
+   Só o contexto aparece no enunciado, antes e depois da correção; o apoio não
+   é exibido (a tradução e a regra do feedback já cobrem esse conteúdo).
+   A classificação fica só aqui, pelo texto original (sem furigana):
+   observação que não está nesta tabela é apoio. O valor é o texto exibido;
+   quando difere do original, só foi retirado o trecho que antecipava a
+   resposta. */
 const PRE_ANSWER_NOTES=new Map([
   ['Escolha o par correto.',0],
   ['O livro está perto de você, que fala.',0],
@@ -11426,10 +11427,10 @@ function questionPromptHtml(x,graded){
   const glosses=[],notes=[];
   const beforeAnswer=!graded&&!isExt(x);
   function noteHtml(text,lead=false){
-    if(beforeAnswer){
-      const pre=PRE_ANSWER_NOTES.get(noRuby(text).trim());
-      if(pre===undefined) return '';
-      if(pre) text=pre;
+    if(!isExt(x)){
+      const shown=PRE_ANSWER_NOTES.get(noRuby(text).trim());
+      if(shown===undefined) return '';
+      if(shown) text=shown;
     }
     return `<span class="qnote${lead?' qnote-lead':''}">${noteText(text)}</span>`;
   }

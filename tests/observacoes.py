@@ -27,12 +27,15 @@ with sync_playwright() as p:
         ('x584', 'Primeiro o filme; depois, o jantar.'),
         ('x159', 'As duas ações ao mesmo tempo, pela mesma pessoa.'),
         ('x479', 'As duas ações ao mesmo tempo.'),
+        ('x105', 'Só depois de terminar a leitura é que dormiu.'),
     ]:
         abrir_questao(page, id_questao)
         frase = dica.casefold().rstrip('.')
         assert frase not in cartao.inner_text().casefold(), id_questao
         cartao.get_by_role('button', name='Não sei', exact=True).click()
-        assert notas.inner_text().casefold().rstrip('.') == frase, id_questao
+        # A dica não volta ao enunciado depois da resposta; o feedback continua.
+        assert notas.count() == 0, id_questao
+        assert cartao.locator('.fb .fl-tr').count() == 1, id_questao
 
     abrir_questao(page, 'x100')
     assert notas.inner_text() == 'Contexto de trabalho, registro formal e escrito.'
@@ -53,7 +56,7 @@ with sync_playwright() as p:
     ]:
         abrir_questao(page, id_questao)
         assert notas.all_inner_texts() == [contexto], (id_questao, notas.all_inner_texts())
-    # Apoio que entrega a resposta só depois dela.
+    # Apoio que entrega a resposta não aparece no enunciado.
     for id_questao in ['x474', 'x93', 'x340']:
         abrir_questao(page, id_questao)
         assert notas.count() == 0, id_questao
