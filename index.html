@@ -3749,7 +3749,7 @@ X('suki','mc','dif',{p:'Você acabou de assistir a um filme e quer dizer que foi
  h:['すきです fala de gosto duradouro, não de reação a algo pontual.','Comente a impressão que o filme deixou.'],
  fbRule:'past-reaction',
  w:'Para reagir a algo pontual o material recomenda おもしろかったです／よかったです, não すきでした.',
- wr:{'すきでした':'すきです não se usa para impressão momentânea sobre algo já visto.'},
+ wr:{'すきでした':'すきでした diz que você gostava de algo, um gosto que durou um tempo. Para comentar a impressão de um filme que acabou de ver, o natural é avaliá-lo com um adjetivo no passado: おもしろかったです.'},
  ne:['プレゼントは よかったです。','O presente foi bom.']});
 X('suki-neg','fill','man',{og:'basico',p:'Complete com o advérbio que suaviza a negação:<br>やまは（　）すきじゃないです。',short:true,acc:['あまり'],
  h:['Esse advérbio só aparece em frases negativas.','Significa “não muito”.'],
@@ -3810,7 +3810,7 @@ X('te-aru','mc','dif',{og:'nnk',p:'てがみに かんじが（　）。<br><spa
  h:['てがみに = na carta · かんじが = aquilo que está escrito.','Alguém escreveu e aquilo continua escrito: forma て ＋ あります.'],
  fbRule:'tearu-state',
  w:'かいてあります: alguém escreveu o kanji e ele continua ali na carta. Repare no が de かんじが: neste padrão, aquilo cujo estado se descreve normalmente aparece com が.',
- wr:{'かいています':'かいています descreve alguém escrevendo neste momento. Para dizer que o texto ficou escrito depois que alguém o escreveu, usa-se かいてあります.',
+ wr:{'かいています':'かく é transitivo: aquilo que se escreve leva を, como かんじを かいています, “alguém está escrevendo kanji”. Com かんじが, para dizer que o texto ficou escrito, usa-se かいてあります.',
      'かきました':'かきました conta a ação passada (“escreveu”), mas não diz que o texto continua ali.',
      'かきます':'かきます é “escreve / vai escrever”; não descreve como a carta está agora.'},
  ne:['エアコンが つけてあります。','O ar-condicionado está ligado — alguém ligou e deixou assim.']});
@@ -3985,7 +3985,7 @@ X('mou-mada','mc','dif',{pg:'mou-mada',p:'A: もう さくらを みに いき�
  o:['まだ いきませんでした','まだです','もう いきません','まだ いきます'],a:1,
  h:['A resposta diz que a visita ainda não aconteceu, mas continua possível.','Na resposta curta negativa a もう〜ましたか, indique que a ação continua pendente sem repetir o verbo.'],
  w:'A resposta natural é いいえ、まだです。',
- wr:{'まだ いきませんでした':'まだ não combina com 〜ませんでした, que fecharia a possibilidade.'},
+ wr:{'まだ いきませんでした':'Para dizer “ainda não”, o N5 usa まだです ou まだ 〜ていません. 〜ませんでした relata o passado como encerrado e não responde bem a もう〜ましたか.'},
  ne:['A: もう たべましたか。B: いいえ、まだです。','A: Já comeu? B: Ainda não.']});
 X('mada-teimasen','mc','dif',{og:'nnk',p:'マリアさんは まだ（　）。<br><span class="muted">Ela ainda não chegou, mas pode chegar.</span>',
  o:['きませんでした','きていません','きません','きました'],a:1,
@@ -4300,7 +4300,7 @@ X('dekiru','mc','dif',{og:'nnk',pg:'dekimasu',p:'わたしは にほんご（　
  o:['が','を','ことが','に'],a:0,
  h:['にほんご é uma coisa, não uma ação.','Com substantivo não há nada para nominalizar antes de できます.'],
  w:'Substantivo → N ＋ が できます. Ação → V forma る ＋ ことが できます.',
- wr:{'ことが':'こと transforma um verbo em substantivo, como はなす ことが できます. にほんご já é substantivo e se liga a できます só com が.',
+ wr:{'ことが':'こと transforma um verbo em substantivo, como はなす ことが できます. にほんご já é substantivo e não precisa de こと: にほんごが できます.',
      'を':'を marca o objeto de uma ação. Com できます, aquilo que se sabe fazer leva が: にほんごが できます.',
      'に':'に marca lugar, destino ou momento. Com できます, aquilo que se sabe fazer leva が.'},
  ne:['ピアノが できます。','Sei tocar piano.']});
@@ -4323,7 +4323,7 @@ X('sufixos','mc','dif',{og:'nnk',p:'３じ（　）いきます。<br><span clas
  h:['Momento aproximado e duração aproximada usam sufixos diferentes.','Ponto no tempo → ?'],
  fbRule:'suffix-time-approx',
  w:'ごろ marca momento aproximado.',
- wr:{'まで':'まで marca o limite, “até as 3”. Para dizer “por volta das 3”, um momento aproximado, usa-se ごろ.','ぐらい':'ぐらい é para quantidade/duração, não para um ponto no tempo.'},
+ wr:{'まで':'まで marca o limite, “até as 3”. Para dizer “por volta das 3”, um momento aproximado, usa-se ごろ.','ぐらい':'ぐらい aproxima sobretudo quantidades e durações. Com horário, ele aparece com に (３じぐらいに); sem に, o horário aproximado é ３じごろ.'},
  ne:['ひるごろ、あめに なりました。','Por volta do meio-dia começou a chover.']});
 X('sufixos','mc','dif',{og:'nnk',p:'３じかん（　）べんきょうしました。<br><span class="muted">Cerca de 3 horas — uma DURAÇÃO.</span>',
  o:['ごろ','ぐらい','まで','ごと'],a:1,
@@ -4634,7 +4634,7 @@ X('freq-adv','correct','man',{p:'Corrija a frase mantendo o sentido <b>“Não g
  h:['あまり impõe uma exigência ao verbo/adjetivo.','あまり pede negativa.'],
  wr:{'すきです':'Apagar あまり conserta a gramática, mas muda o sentido para “gosto”. O enunciado pede “não gosto muito”, e あまり exige a negativa.'},
  w:'あまり só funciona com forma negativa.',ne:['ぜんぜん わかりません。','Não entendo nada.']});
-X('freq-adv','mc','dif',{p:'（　）えいがを みます。<br><span class="muted">Com frequência, mas não sempre.</span>',wr:{'とても':'とても intensifica adjetivos, como とても おもしろい, e não indica com que frequência se faz uma ação. Para frequência, usa-se よく.','あまり':'あまり com o sentido de “não muito” pede verbo negativo: あまり みません. Com みます afirmativo, a frequência é よく.','ぜんぜん':'ぜんぜん acompanha normalmente uma negativa e significa “nunca/de modo algum”.'},
+X('freq-adv','mc','dif',{p:'（　）えいがを みます。<br><span class="muted">Com frequência, mas não sempre.</span>',wr:{'とても':'とても intensifica adjetivos, como とても おもしろい, e não indica com que frequência se faz uma ação. Para frequência, usa-se よく.','あまり':'あまり com o sentido de “não muito” pede verbo negativo: あまり みません. Com みます afirmativo, a frequência é よく.','ぜんぜん':'ぜんぜん, no N5, acompanha uma negativa e significa “nem um pouco, de jeito nenhum”: ぜんぜん みません. Com みます afirmativo, a frequência é よく.'},
  o:['とても','よく','あまり','ぜんぜん'],a:1,
  h:['A escala vai de “sempre” até “nunca”.','Entre いつも e ときどき há um nível.'],
  w:'よく = com frequência. いつも seria sempre; ときどき, às vezes.',
@@ -4690,7 +4690,7 @@ X('tain-desu-ga','mc','dif',{p:'Durante um passeio, você quer pedir um desvio: 
  o:['かいたいです','かいたいんですが','かって ください','かいましょう'],a:1,
  h:['Você quer soar delicado e deixar a decisão ao outro.','A frase fica propositalmente inacabada.'],
  w:'〜たいんですが… manifesta o desejo sem impor, deixando a frase em aberto.',
- wr:{'かって ください':'Isso seria uma ordem dirigida ao interlocutor.'},
+ wr:{'かって ください':'かって ください pede que a outra pessoa compre a água. Aqui é você quem quer comprar, e 〜たいんですが apresenta esse desejo com delicadeza.'},
  ne:['あのう、トイレに いきたいんですが…。','Ahn, eu queria ir ao banheiro…']});
 X('tain-desu-ga','trans','man',{p:'Transforme num pedido indireto e delicado （〜たいんですが…）:<br><span class="jpq">みずを かいたいです。</span>',
  acc:['みずを かいたいんですが','みずが かいたいんですが','みずを かいたいんですが…','みずを かいたいんですが…。'],
@@ -5570,7 +5570,7 @@ X('particulas-omitidas','mc','dif',{p:'<span class="jpq">「あした、ひま�
  o:['は','を','に','へ'],a:0,
  h:['あした é o assunto da pergunta.','Qual partícula marca o tópico?'],
  w:'あした（は）ひま？ O は de tópico cai facilmente na fala.',
- wr:{'を':'を marca o objeto de uma ação, e ひま é adjetivo, não ação. あした é o tema da pergunta, e o は de tema foi o que caiu.','に':'に marcaria momento pontual, mas あした já é referência ampla.','へ':'へ marca a direção de um movimento, e não há movimento na frase. あした é o tema da pergunta, e o は foi o que caiu.'},
+ wr:{'を':'を marca o objeto de uma ação, e ひま é adjetivo, não ação. あした é o tema da pergunta, e o は de tema foi o que caiu.','に':'Palavras como あした, ligadas ao dia de hoje, não levam に. Na pergunta casual, o que caiu foi o は de tema: あした（は）ひま？','へ':'へ marca a direção de um movimento, e não há movimento na frase. あした é o tema da pergunta, e o は foi o que caiu.'},
  ne:['きょう、いそがしい？','Você está ocupado hoje?']});
 X('particulas-omitidas','mc','dif',{p:'Qual destas falas casuais está ERRADA?',
  o:['きのう ともだち あった。','コーヒー のむ？','どこ いくの？','この ほん よんだ？'],a:0,
@@ -5703,7 +5703,7 @@ X('dake','mc','rec',{p:'<span class="qctx">にほんごは まだ よく わか�
  o:['だけ','も','は','が'],a:0,
  h:['Só o hiragana, mais nada.','Que palavra limita a lista?'],
  w:'ひらがなだけ わかります = “só entendo hiragana”.',
- wr:{'も':'も significa “também”: ひらがなも わかります seria “entendo hiragana também”. A frase quer limitar, “só hiragana”, e isso é だけ.','は':'は faria de ひらがな o tema, sem limitar. Para dizer que é só hiragana, usa-se だけ.','が':'が marcaria o que se entende, sem excluir o resto.'},
+ wr:{'も':'も significa “também”: ひらがなも わかります seria “entendo hiragana também”, o que não combina com まだ よく わかりません. だけ limita: “só hiragana”.','は':'ひらがなは わかります também é natural: は destaca o hiragana em contraste com o resto do japonês. だけ diz de forma explícita que é só o hiragana.','が':'ひらがなが わかります também é gramatical: diz que se entende o hiragana, sem destacar o contraste. だけ diz de forma explícita que é só ele.'},
  ne:['カタカナだけ かけます。','Só sei escrever katakana.']});
 X('dake','mc','dif',{p:'<span class="qctx">パーティーに １０にん よびました。９にん きました。</span><span class="jpq">ひとり（　）きませんでした。</span>',
  o:['だけ','も','でも','か'],a:0,
@@ -5959,7 +5959,7 @@ X('ga-contraste','mc','dif',{p:'Nesta frase, para que serve が?<br><span class=
  h:['Não há duas ideias em oposição.','A frase nem chega a terminar.'],
  fbRule:'ga-preamble',
  w:'が abre a fala e prepara o pedido, sem opor nada. É o が de preâmbulo.',
- wr:{'opor duas ideias contrárias':'が pode opor ideias, mas aqui não há uma segunda ideia: a frase fica em aberto. Esse が apresenta o assunto e prepara o pedido.','marcar o sujeito da frase':'Esse é o が partícula, que vem depois de substantivo.','indicar o motivo':'O motivo seria indicado por から ou ので. Aqui が apresenta o assunto e prepara o pedido.'},
+ wr:{'opor duas ideias contrárias':'が pode opor ideias, mas aqui não há uma segunda ideia: a frase fica em aberto. Esse が apresenta o assunto e prepara o pedido.','marcar o sujeito da frase':'が marca o sujeito quando vem depois de um substantivo. Aqui ele vem no fim de ききたいんです e prepara o pedido.','indicar o motivo':'O motivo seria indicado por から ou ので. Aqui が apresenta o assunto e prepara o pedido.'},
  ne:['ちょっと おねがいが あるんですが……','Eu teria um pedido a fazer…']});
 X('ga-contraste','mc','dif',{p:'<span class="muted">Contexto: você reservou um quarto achando que seria espaçoso. Ao chegar, viu que a realidade era outra.</span><br>Complete a frase:<br><span class="jpq">ひろい へやだと おもいましたが、（　）。</span>',
  o:['せまかったです','ひろかったです','あたらしかったです','たかかったです'],a:0,
@@ -6057,7 +6057,7 @@ X('sufixos','mc','dif',{p:'<span class="jpq">かいぎは ３じ（　）はじ�
  h:['3 horas aqui é um HORÁRIO, um ponto no tempo.','ぐらい mede quantidade.'],
  fbRule:'suffix-time-approx',
  w:'３じごろ はじまります。 Ponto no tempo → ごろ.',
- wr:{'ぐらい':'ぐらい mediria a duração da reunião, não a hora de começar.','ずつ':'ずつ significa “cada um”, como ひとつずつ. Para um horário aproximado, “por volta das 3”, usa-se ごろ.','じゅう':'じゅう indica “durante todo” um período, como いちにちじゅう. Para um horário aproximado, usa-se ごろ.'},
+ wr:{'ぐらい':'ぐらい aproxima sobretudo quantidades e durações. Com horário, ele aparece com に (３じぐらいに); sem に, o horário aproximado é ３じごろ.','ずつ':'ずつ significa “cada um”, como ひとつずつ. Para um horário aproximado, “por volta das 3”, usa-se ごろ.','じゅう':'じゅう indica “durante todo” um período, como いちにちじゅう. Para um horário aproximado, usa-se ごろ.'},
  ne:['８じごろ うちを でます。','Saio de casa por volta das 8h.']});
 X('sufixos','mc','dif',{p:'<span class="qctx">とけいを みます。</span><span class="jpq">いま ７じ（　）です。</span><span class="muted">passou pouco das 7</span>',
  o:['すぎ','ずつ','ふん','かい'],a:0,
@@ -7022,7 +7022,7 @@ X('dou-deshita','mc','dif',{p:'A: きのうの パーティーは どうでし�
  w:'Impressão de algo passado com I-adjetivo: たのしかったです.',
  wr:{'たのしいでした':'でした não forma o passado do adjetivo い. Ele troca o い final por かった: たのしかったです.',
      'たのしいです':'A festa já aconteceu; a avaliação vai para o passado.',
-     'たのしくなかったです':'とても não combina com negativa; para “não muito” seria あまり.'},
+     'たのしくなかったです':'No N5, とても acompanha frases afirmativas, e a negativa suavizada usa あまり: あまり たのしくなかったです.'},
  ne:['テストは どうでしたか。— かんたんでした。','Como foi a prova? — Foi fácil.']});
 X('dou-deshita','mc','dif',{p:'A: りょこうは どうでしたか。<br>B: （　）。',
  o:['とても よかったです','ホテルに とまりました','きょうとへ いきました','３まんえんでした'],a:0,h:['どうでしたか pede uma avaliação.'],
@@ -7252,7 +7252,7 @@ X('hou-ga-yori','mc','dif',{p:'きょうは きのう（　）さむいです。
  o:['より','の ほうが','から','まで'],a:0,h:['きのう é o termo com que hoje é comparado.'],
  okfb:{tr:'きょうは きのうより さむいです。\n“Hoje está mais frio que ontem.”',pt:'きょう (o assunto, com は) é quem tem mais frio; きのうより é a referência: より = “do que”. さむい sozinho é só “frio”; o “mais” vem de より.',fm:'A は B より ＋ adjetivo — aqui não é preciso の ほうが'},
  w:'きょうは きのうより さむいです = “Hoje está mais frio que ontem.” きょう (o assunto, com は) é quem tem mais frio; きのうより é a referência: より = “do que”. さむい sozinho é só “frio”; o “mais” vem de より. Não é preciso の ほうが: A は B より ＋ adjetivo já compara.',
- wr:{'の ほうが':'の ほうが marcaria きのう como o “mais frio”, o contrário do que se quer dizer.',
+ wr:{'の ほうが':'の ほうが marca o lado que se destaca na comparação. Como a frase começa com きょうは, ontem é o termo comparado, e ele leva より: きのうより.',
      'から':'から marca o ponto de partida ou o motivo. Numa comparação, o termo de referência leva より: きのうより.',
      'まで':'まで marca o limite, “até”. Numa comparação, o termo de referência leva より.'},
  ne:['この みせは あの みせより やすいです。','Esta loja é mais barata que aquela.']});
@@ -7991,7 +7991,7 @@ X('de-transporte','mc','rec',{su:7,exam:'2018',qno:'問題1(1)',
  p:'Escolha a opção que completa corretamente a frase:<br><span class="jpq">私は あしたの ひこうき（　）国へ 帰ります。</span>',
  o:['を','か','で','に'],a:2,h:['Como a pessoa volta?'],
  w:'ひこうきで 帰ります = “volto de avião”. で marca o meio de transporte.',
- wr:{'を':'を marcaria o objeto; o avião não é algo que se “volta”.','か':'か daria “ou”, ligando a outro item que não existe na frase.','に':'に marcaria destino; o destino já é 国へ. Com のります se diz ひこうきに のります, mas com 帰ります o meio leva で.'}});
+ wr:{'を':'を marca o objeto de uma ação, e 帰ります não tem objeto. O meio de transporte leva で: ひこうきで 帰ります.','か':'か daria “ou”, ligando a outro item que não existe na frase.','に':'に marcaria destino; o destino já é 国へ. Com のります se diz ひこうきに のります, mas com 帰ります o meio leva で.'}});
 X('ya-nado','mc','rec',{su:7,exam:'2018',qno:'問題1(2)',
  p:'Escolha a opção que completa corretamente a frase:<br><span class="jpq">先週 デパートで かばん（　）くつなどを 買いました。</span>',
  o:['や','は','も','へ'],a:0,h:['など no fim: a lista é só de exemplos.'],
@@ -8406,7 +8406,7 @@ const WR_CLARITY={
  x50:{'を したいです':'コンピューターを したい seria “quero fazer computador”, não “quero ter um computador”.','が したいです':'したい precisa nomear uma ação que se quer fazer; コンピューター sozinho é a coisa desejada, por isso combina com ほしい.'},
  x53:{'さむくでした':'さむく é a forma usada antes de verbos, como さむく なります. Ela não recebe でした; o passado é さむかったです.','さむいだったです':'だった é o passado de substantivos e adjetivos な. さむい é adjetivo い e faz o passado em かった: さむかったです.'},
  x54:{'たいへんくないです':'くない forma a negativa do adjetivo い. たいへん é adjetivo な, e a frase pede passado afirmativo: たいへんでした.','たいへんいでした':'たいへん não tem い no fim. Como adjetivo な, recebe でした diretamente: たいへんでした.'},
- x58:{'いきます':'いきます é afirmativo e não combina com どこにも no sentido de “lugar nenhum”; além disso, きのう pede passado.','いっています':'いっています significa “está indo/dizendo” conforme o verbo e continua afirmativo; não expressa “não fui a lugar nenhum”.'},
+ x58:{'いきます':'いきます é afirmativo e não combina com どこにも no sentido de “lugar nenhum”; além disso, きのう pede passado.','いっています':'いっています é afirmativo. Com どこにも, que significa “a lugar nenhum”, o verbo precisa ser negativo, e きのう pede o passado: いきませんでした.'},
  x60:{'しました':'しました significa “fez”. Não expressa que o irmão deu chocolate para mim.'},
  x62:{'まつを':'を ください pede uma coisa, e esperar é uma ação. Para pedir uma ação, o verbo vai para a forma て: まって ください.'},
  x64:{'それ':'それ fica sozinho no lugar de uma coisa e não pode vir diretamente antes de ほん.','あれ':'あれ fica sozinho, no lugar do substantivo, e indica algo longe. Antes de ほん, e para algo perto de quem fala, usa-se この.'},
@@ -8417,7 +8417,7 @@ const WR_CLARITY={
  x76:{'すみました':'すみました apresenta “morar” como fato passado; a pergunta pede a residência que continua agora.','すんでです':'A forma て não se liga a です aqui; a situação contínua é すんでいます.'},
  x77:{'ふりました':'ふりました diz que nevou no passado; いま pede a ação ocorrendo neste instante.','ふって':'ふって é a forma て e precisa continuar. Para dizer que está nevando agora, ela se completa com います: ふっています.'},
  x78:{'あけます':'あけます é transitivo: alguém abre alguma coisa. Com ドアが, o verbo é あく, e o estado atual pede あいています.','あきました':'あきました relata que a porta abriu; não declara diretamente que ela continua aberta agora.'},
- x81:{'かきました':'かきました relata que alguém escreveu; não descreve o texto que permanece escrito na carta.','かきます':'かきます significa “escreve/escreverá”; não apresenta o resultado deixado por alguém.'},
+ x81:{'かきました':'かきました relata a ação de escrever, e o que se escreve levaria を: かんじを かきました. Com かんじが, para descrever o texto que ficou na carta, usa-se かいてあります.','かきます':'かきます diz que alguém escreve ou vai escrever, e o que se escreve levaria を. Com かんじが, para descrever o texto que ficou na carta, usa-se かいてあります.'},
  x82:{'こども':'こども é substantivo, e um substantivo se liga a とき com の: こどもの とき.','こどもだ':'だ fecha uma afirmação simples; diante de とき, o substantivo se liga com の.'},
  x83:{'ひま':'ひま é adjetivo な e precisa de な antes de とき, que funciona como substantivo: ひまな とき.','ひまに':'に liga adjetivos な a verbos, como しずかに はなします. Antes de とき, que funciona como substantivo, usa-se な.','ひまだ':'だ fecha uma frase na forma simples. Para ligar o adjetivo な a とき, usa-se な: ひまな とき.'},
  x84:{'だ':'だ fecha substantivos e adjetivos な na forma simples. わかい é adjetivo い e se liga a とき diretamente.'},
@@ -8428,7 +8428,7 @@ const WR_CLARITY={
  x96:{'やすいで':'で liga adjetivos な e substantivos. O adjetivo い se liga a outra qualidade com くて: やすくて.','やすいくて':'Antes de くて, o い final sai: やすい fica やすくて.','やすで':'やす não é uma forma de ligação. O adjetivo い troca o い final por くて: やすくて.'},
  x97:{'にぎやかくて':'くて é a forma de ligação do adjetivo い. にぎやか é adjetivo な e se liga com で: にぎやかで.','にぎやかな':'な liga にぎやか a um substantivo, mas aqui a frase continua com outra qualidade.'},
  x100:{'くて':'くて somaria duas qualidades na mesma direção; a frase contrapõe “antigo” a “limpo” e pede o conector formal が.'},
- x103:{'たべた':'たべた é passado simples e não liga sozinho a segunda ação na mesma frase.','たべに':'たべに marca finalidade antes de um verbo de deslocamento; aqui apenas se encadeiam comer e ir.'},
+ x103:{'たべた':'たべた é passado simples e não liga sozinho a segunda ação na mesma frase.','たべに':'たべに indica a finalidade de ir: あさごはんを たべに がっこうに いきます seria “ir à escola para tomar café da manhã”. Para contar a rotina, comer e depois ir, as ações se encadeiam com a forma て: たべて.'},
  x105:{'よみます':'よみますから formaria uma oração de motivo (“porque leio”); não marca que a leitura terminou antes de dormir.','よむ':'よむから também expressaria motivo; a sequência “depois de ler” exige よんでから.'},
  x106:{'じゃない':'じゃない é uma negativa que pode encerrar a fala; para continuar com “e sim direita”, precisa virar じゃなくて.','くなくて':'くなくて é a forma de ligação negativa do adjetivo い. ひだり é substantivo, e sua forma de ligação negativa é じゃなくて.'},
  x108:{'まよいます':'まよいます fecha uma oração polida e não se conecta diretamente à consequência nesta frase.','まよった':'まよった marca passado simples; não funciona como ligação causal antes de おくれます.'},
@@ -8458,9 +8458,9 @@ const WR_CLARITY={
  x143:{'はなします':'Isso apenas diz “vou falar”; não contém a ideia de experimentar para ver como é.','はなしたいです':'Isso expressa vontade de falar, não a tentativa de fazê-lo.','はなしましょう':'Isso propõe “vamos falar”; não significa “vou tentar falar”.'},
  x144:{'つくりました':'Isso diz apenas que preparou o sushi; não informa que o trouxe para onde está agora.','つくっています':'Isso diz que está preparando agora; não expressa a ação concluída de preparar e trazer.'},
  x145:{'なにも':'なにも significa “nada” quando vem com negativa; aqui いいです é afirmativo e a ideia é “qualquer dia”.'},
- x146:{'なにか':'なにか significa “alguma coisa”; com していません, seria uma pergunta/negação sobre alguma ação, não “não faço nada”.','なにが':'なにが pergunta ou marca “o que” como sujeito; não forma a negação total “nada”.'},
+ x146:{'なにか':'なにか significa “alguma coisa” e costuma aparecer em perguntas e frases afirmativas. Para dizer “nada”, com verbo negativo, usa-se なにも: なにも していません.','なにが':'なにが pergunta ou marca “o que” como sujeito; não forma a negação total “nada”.'},
  x148:{'おいししそう':'Ao retirar o い de おいしい, a base é おいし; acrescentar outro し duplica o som.'},
- x149:{'べんりそうです':'です fecha a avaliação; não pode ficar no meio antes de ナイフ.','べんりそう':'〜そう se comporta como adjetivo な. Antes de um substantivo, precisa de な: べんりそうな ナイフ.','べんりな':'べんりな ナイフ afirma que a faca é prática; o enunciado pede apenas a impressão pela aparência.'}
+ x149:{'べんりそうです':'です fecha a avaliação; não pode ficar no meio antes de ナイフ.','べんりそう':'〜そう se comporta como adjetivo な. Antes de um substantivo, precisa de な: べんりそうな ナイフ.','べんりな':'べんりな ナイフ também é uma frase correta, mas afirma que a faca é prática. べんりそうな expressa só a impressão pela aparência, de quem ainda não usou a faca.'}
 };
 Object.assign(WR_CLARITY,{
  x150:{'が':'９じが いいですか pergunta se 9h é a opção preferida; でも apresenta 9h especificamente como alternativa depois de 8h não servir.','に':'９じに marca um horário de ação, mas não pode ligar-se diretamente a いいですか neste padrão.','は':'は faria de ９じ o tema e perguntaria só se esse horário serve. でも apresenta ９じ como alternativa ao horário recusado, de modo mais gentil: ９じでも いいですか.'},
@@ -8493,16 +8493,16 @@ Object.assign(WR_CLARITY,{
  x195:{'まだ':'まだ たべました seria “ainda comeu”, incompatível com a ação já concluída indicada no diálogo.','まだです':'まだです responderia “ainda não”, mas B está respondendo はい e confirma que já comeu.','ぜんぜん':'ぜんぜん costuma acompanhar negativa e significa “de jeito nenhum/nada”; não marca conclusão.'},
  x196:{'たべては いけません':'Isso proíbe comer o bolo, o oposto de autorizar.','たべないで ください':'Isso pede que a pessoa não coma, também o oposto da permissão.','たべましょうか':'たべましょうか oferece ou propõe comer, “vamos comer?” ou “quer que eu coma?”. Para dar permissão, usa-se 〜ても いいです.'},
  x198:{'ので':'じこ é substantivo; antes de ので precisaria de な (じこなので). Para causa nominal direta, use じこで.'},
- x200:{'と いっていました':'Isso atribui a frase a algo que outra pessoa disse; o enunciado pede a opinião do próprio falante.','でしょう':'でしょう apresenta uma suposição (“provavelmente seria bom”), não a opinião explícita “acho que…”.','そうです':'いいそうです pode indicar informação ou impressão, mas não expressa diretamente “eu acho que a festa é melhor”.'},
+ x200:{'と いっていました':'Isso atribui a frase a algo que outra pessoa disse; o enunciado pede a opinião do próprio falante.','でしょう':'でしょう apresenta uma suposição (“provavelmente seria bom”), não a opinião explícita “acho que…”.','そうです':'いいそうです relata algo que se ouviu de outra pessoa, “dizem que é bom”. Para dar a própria opinião, usa-se と おもいます.'},
  x201:{'なにも':'なにも pede uma frase negativa e significa “nada”; すきです é afirmativo.','なにが':'なにが pergunta “o quê?” como sujeito; não significa que qualquer fruta serve.','なにか':'なにか significa “alguma coisa”, não “qualquer coisa sem preferência”.'},
  x202:{'じゃないます':'A negativa não troca です por います; o bloco correto é じゃないです.','ないです':'ないです sozinho não se liga diretamente a um substantivo; がくせい usa じゃないです.'},
  x206:{'よ':'よ informa ou enfatiza algo para o ouvinte; não transforma a afirmação em pergunta.','の':'の no fim da frase forma perguntas casuais, como いくの？, e não vem depois de です. Para fazer uma pergunta polida, acrescenta-se か: がくせいですか.'},
- x212:{'あいました':'あいました põe o encontro no passado, enquanto あした indica futuro.','あっています':'あっています descreve encontro em andamento/estado e não o encontro futuro de amanhã.','あいません':'あいません nega o encontro; o enunciado afirma que ele acontecerá.'},
+ x212:{'あいました':'あいました põe o encontro no passado, enquanto あした indica futuro.','あっています':'あっています descreve encontro em andamento/estado e não o encontro futuro de amanhã.','あいません':'あいません também é uma frase correta, mas diz que o encontro não vai acontecer. A forma afirmativa あいます conta que você vai encontrar o amigo amanhã.'},
  x214:{'わたしは':'は transformaria “eu” em tópico, mas não ligaria a pessoa à bolsa como posse.','わたしが':'が marcaria “eu” como sujeito de uma oração; aqui é preciso dizer “minha bolsa”.','わたしな':'な liga adjetivos な a substantivos. わたし é pronome e se liga a かばん com の, que indica posse: わたしの かばん.'},
  x218:{'ごぜん':'ごぜん indica as horas da manhã: ごぜん ８じ é 8h. Para 20h, usa-se ごご ８じ.','あさ':'あさ significa “manhã”, mas o par fixo usado antes da hora é ごぜん／ごご.','ばん':'ばん significa “noite”, porém não é o marcador AM/PM que se coloca diretamente antes de ８じ neste padrão.'},
  x224:{'いくつ':'いくつ pergunta quantos objetos, não o preço em dinheiro.','どれ':'どれ pergunta “qual deles” entre objetos visíveis; não pergunta quanto custa.','なに':'なに pergunta “o quê”: これは なんですか é “o que é isto?”. Para perguntar o preço, usa-se いくら.'},
  x226:{'どれ':'どれ fica sozinho e escolhe um item; não pode qualificar おんがく nem perguntar o tipo.','なに':'なに おんがく não é o padrão para “que tipo de música”; use どんな antes do substantivo.'},
- x228:{'よく':'よく significa “com frequência/bem”; não suaviza a negativa como “não muito”.','いつも':'いつも significa “sempre”; com すきじゃない diria “nunca gosto/sempre não gosto”, não “não gosto muito”.'},
+ x228:{'よく':'よく significa “com frequência/bem”; não suaviza a negativa como “não muito”.','いつも':'いつも significa “sempre”: いつも すきじゃない não suaviza a negativa, diz que nunca se gosta. Para “não muito”, usa-se あまり.'},
  x232:{'に … まで':'に faria da empresa um destino, mas まで é que deve marcar “até”; no segundo espaço, まで não marca o meio trem.','で … まで':'で faria da empresa um local de ação e まで não pode marcar o trem como meio de transporte.','まで … に':'まで marca corretamente o limite, mas o meio でんしゃ precisa de で, não に.'},
  x234:{'ので':'ので introduziria uma causa (“porque é antigo”), mas a segunda qualidade contrasta com a primeira: apesar de antigo, é limpo.'},
  x240:{'かいたいです':'Isso declara diretamente “quero comprar”, mas não deixa o desvio como pedido indireto para o acompanhante decidir.','かいましょう':'かいましょう propõe “vamos comprar”; não apresenta delicadamente o desejo pessoal de fazer um desvio.'},
@@ -8522,7 +8522,7 @@ Object.assign(WR_CLARITY,{
  x355:{'おいしそうです':'です fecha a frase; como おべんとう vem depois, é preciso ligar com な.','おいしいそうな':'Antes de そう, o い final sai: おいしそうな.','おいしそう':'Antes do substantivo, falta な para ligar a impressão: おいしそうな おべんとう.'},
  x356:{'しずかなすぎます':'な liga adjetivos な a substantivos e não entra antes de すぎます: しずかすぎます.','しずかにすぎます':'に é usado antes de verbos como なります; すぎます liga-se diretamente à base しずか.','しずかいすぎます':'しずか é adjetivo な e não tem い. Ele se liga direto a すぎます: しずかすぎます.'},
  x364:{'だから':'よんだから significa “porque leu”; é causa, não “depois de terminar a leitura”.','たから':'よみます vira よんだ na forma た, e não よんた. E から depois da forma た indicaria motivo; para “depois de ler”, usa-se よんでから.','てから':'よみます forma よんで, não よんて; depois de よん, a lacuna precisa completar でから.'},
- x365:{'やすむ':'やすむ é forma do dicionário; este conselho usa a forma た やすんだ antes de ほうが いい.','やすんで':'やすんで é a forma て e não entra antes de ほうが いい. Para aconselhar, usa-se a forma た: やすんだ ほうが いい.','やすみます':'A forma polida ます não aparece antes de ほう; use a forma simples passada.'},
+ x365:{'やすむ':'やすむ ほうが いい também existe, mas para aconselhar alguém numa situação concreta o mais comum é a forma た: やすんだ ほうが いい.','やすんで':'やすんで é a forma て e não entra antes de ほうが いい. Para aconselhar, usa-se a forma た: やすんだ ほうが いい.','やすみます':'A forma polida ます não aparece antes de ほう; use a forma simples passada.'},
  x366:{'おわりなくちゃ':'A obrigação parte da negativa おわらない, e não da raiz おわり. Sem o い final, ela fica おわらなくちゃ.','おわるなくちゃ':'Não se acrescenta なくちゃ à forma do dicionário; parta de おわらない e retire ない.','おわってなくちゃ':'A forma て não é a base deste padrão; use おわら＋なくちゃ.'},
  x368:{'かきます':'A forma polida ます não aparece antes de つもり; use a forma simples かく.','かいて':'かいて é forma de ligação e não indica a intenção futura antes de つもり.','かいた':'かいた põe “escrever” no passado; o plano ainda será realizado e usa かく.'},
  x369:{'たち':'たち pluraliza pessoas já nomeadas, como わたしたち; não transforma o nome de um país em nacionalidade.'}
