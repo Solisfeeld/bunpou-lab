@@ -1162,17 +1162,32 @@ html[data-theme="dark"] .ftab .fk{color:var(--sakura-deep);}
   border-radius:12px;padding:0 12px;font-size:16px;font-family:inherit;}
 .qa-tako .tako-pop input:focus{outline:none;border-color:var(--sakura);background:var(--card);box-shadow:0 0 0 3px var(--sakura-wash);}
 .qa-tako .tako-pop input::placeholder{color:var(--ink-faint);}
+/* “×” para limpar: dentro do campo, à direita, só com texto digitado
+   (:placeholder-shown). Substitui o × nativo do type=search, que nem todo
+   navegador mostra; o campo reserva o espaço dele (padding-right). */
+.qa-tako .tako-pop .tp-field{position:relative;flex:1;min-width:0;display:flex;}
+.qa-tako .tako-pop .tp-field input{width:100%;padding-right:38px;}
+.qa-tako .tako-pop input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none;}
+.qa-tako .tako-pop .tp-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0;
+  display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ai-2);cursor:pointer;
+  transition:background .13s;}
+.qa-tako .tako-pop .tp-clear svg{width:12px;height:12px;}
+.qa-tako .tako-pop .tp-clear:hover{background:var(--btn-sec-hover);}
+.qa-tako .tako-pop .tp-clear:focus-visible{outline:2px solid var(--ai);outline-offset:0;}
+.qa-tako .tako-pop .tp-field input:placeholder-shown + .tp-clear{display:none;}
 .qa-tako .tako-pop .tp-go{height:42px;min-height:42px;padding:0 16px;font-size:14px;border-radius:12px;flex:none;}
 /* Dicionários dentro do balão: cada logo é um botão retangular (mesma
    altura, borda e raio do campo), com fundo visível em repouso (--card-2,
-   que se destaca do balão nos dois temas); hover e foco como os botões
-   secundários do site. Mesmo espaço (gap da linha) entre os três. */
+   que se destaca do balão nos dois temas). A INTERAÇÃO é a dos botões do
+   site (.btn: Responder, Não sei, Continuar): mesma transição, mesmo hover
+   (--btn-sec-hover / --btn-sec-line), mesmo foco de teclado (--focus-ring)
+   e, como neles, nenhum efeito próprio ao pressionar. Mesmo espaço (gap da
+   linha) entre os três. */
 .qa-tako .tako-pop .tp-dict{flex:none;display:grid;place-items:center;width:50px;height:42px;padding:0;border-radius:12px;
   border:1.5px solid var(--btn-sec-line);background:var(--card-2);cursor:pointer;
-  transition:border-color .13s,background .13s,transform .12s;}
+  transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),box-shadow .15s;}
 .qa-tako .tako-pop .tp-dict svg{width:26px;height:26px;}
 .qa-tako .tako-pop .tp-dict:hover{background:var(--btn-sec-hover);border-color:var(--btn-sec-line);}
-.qa-tako .tako-pop .tp-dict:active{transform:scale(.95);}
 .qa-tako .tako-pop .tp-dict:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--ai-2);}
 .jisho-ic .jg{fill:#3EDD00;} .jisho-ic .jd{fill:#5A5A5B;}
 html[data-theme="dark"] .jisho-ic .jg{fill:#28CB28;} html[data-theme="dark"] .jisho-ic .jd{fill:#CDCDCC;}
@@ -13283,6 +13298,7 @@ const DICTS={
   jisho:{name:'Jisho',icon:JISHO_ICON,url:q=>JISHO_URL+encodeURIComponent(q)}
 };
 let dictLast='tako';
+const TP_CLEAR_ICON='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
 function takoToolHtml(){
   const op=takoOpen();
   return `<div class="qa-tako">
@@ -13290,9 +13306,11 @@ function takoToolHtml(){
         aria-haspopup="dialog" title="Pesquisar nos dicionários" aria-label="Pesquisar nos dicionários">${DICT_ICON}</button>
       <div class="tako-pop${op?' open':''}${op&&V.tako.below?' below':''}" id="takobox" role="dialog" aria-label="Pesquisar nos dicionários" onclick="event.stopPropagation()">
         <div class="tp-row">
-          <input id="takoq" type="search" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+          <span class="tp-field"><input id="takoq" type="search" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
             placeholder="Pesquisar" aria-label="Termo para pesquisar nos dicionários" tabindex="${op?0:-1}"
-            value="${esc(op?V.tako.q:'')}" oninput="if(V.tako)V.tako.q=this.value" onkeydown="takoKey(event)">
+            value="${esc(op?V.tako.q:'')}" oninput="if(V.tako)V.tako.q=this.value" onkeydown="takoKey(event)"><button type="button"
+            class="tp-clear" tabindex="${op?0:-1}" onmousedown="event.preventDefault()" onclick="takoClear()"
+            title="Limpar" aria-label="Limpar pesquisa">${TP_CLEAR_ICON}</button></span>
           ${Object.keys(DICTS).map(k=>`<button type="button" class="tp-dict" data-dict="${k}" tabindex="${op?0:-1}" onclick="takoGo('${k}')"
             title="Pesquisar no ${DICTS[k].name}" aria-label="Pesquisar no ${DICTS[k].name}">${DICTS[k].icon}</button>`).join('')}</div>
       </div></div>`;
@@ -13334,6 +13352,12 @@ function takoKey(ev){
   if(ev.isComposing||ev.keyCode===229) return;
   if(ev.key==='Enter'){ ev.preventDefault(); takoGo(); }
   else if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); toggleTako(); }
+}
+/* “×” do campo: limpa tudo e devolve o foco ao campo; não fecha nem pesquisa */
+function takoClear(){
+  const el=document.getElementById('takoq');
+  if(V.tako) V.tako.q='';
+  if(el){ el.value=''; el.focus({preventScroll:true}); }
 }
 /* k = dicionário clicado; sem k (Enter), o último usado */
 function takoGo(k){
