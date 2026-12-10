@@ -1300,15 +1300,15 @@ const UNITS = {
    “2017/07”, mas o gabarito (21/21) e as páginas conferem com o JLPT Official
    Practice Workbook de 2012 — por isso agora leva esse nome. */
 provas:[
- {n:1, jp:'2013/07',   pt:'Prática JLPT · 2013/07',   tag:'Prática JLPT · 2013/07',   orig:'Prova JLPT N5 — julho de 2013',               kind:'g'},
+ {n:1, jp:'2013/07',   pt:'Prática JLPT · 2013/07',   tag:'Prática JLPT · 2013/07',   orig:'Prática JLPT N5 — julho de 2013',               kind:'g'},
  {n:2, jp:'2012',      pt:'Prática JLPT · 2012',      tag:'Prática JLPT · 2012',      orig:'JLPT Official Practice Workbook — N5 (2012)', kind:'g'},
- {n:3, jp:'2025/07',   pt:'Prática JLPT · 2025/07',   tag:'Prática JLPT · 2025/07',   orig:'Prova JLPT N5 — julho de 2025',               kind:'g'},
- {n:4, jp:'2025/12',   pt:'Prática JLPT · 2025/12',   tag:'Prática JLPT · 2025/12',   orig:'Prova JLPT N5 — dezembro de 2025',            kind:'g'},
- {n:5, jp:'2023/07',   pt:'Prática JLPT · 2023/07',   tag:'Prática JLPT · 2023/07',   orig:'Prova JLPT N5 — julho de 2023',               kind:'g'},
- {n:6, jp:'2021/12',   pt:'Prática JLPT · 2021/12',   tag:'Prática JLPT · 2021/12',   orig:'Prova JLPT N5 — dezembro de 2021',            kind:'g'},
+ {n:3, jp:'2025/07',   pt:'Prática JLPT · 2025/07',   tag:'Prática JLPT · 2025/07',   orig:'Prática JLPT N5 — julho de 2025',               kind:'g'},
+ {n:4, jp:'2025/12',   pt:'Prática JLPT · 2025/12',   tag:'Prática JLPT · 2025/12',   orig:'Prática JLPT N5 — dezembro de 2025',            kind:'g'},
+ {n:5, jp:'2023/07',   pt:'Prática JLPT · 2023/07',   tag:'Prática JLPT · 2023/07',   orig:'Prática JLPT N5 — julho de 2023',               kind:'g'},
+ {n:6, jp:'2021/12',   pt:'Prática JLPT · 2021/12',   tag:'Prática JLPT · 2021/12',   orig:'Prática JLPT N5 — dezembro de 2021',            kind:'g'},
  /* 2018: o PDF diz só “2018年新日语能力考试”; o mês não consta, e não se inventa. */
- {n:7, jp:'2018',      pt:'Prática JLPT · 2018',      tag:'Prática JLPT · 2018',      orig:'Prova N5 — 2018 (edição não especificada)',   kind:'g'},
- {n:8, jp:'2024/07',   pt:'Prática JLPT · 2024/07',   tag:'Prática JLPT · 2024/07',   orig:'Prova JLPT N5 — julho de 2024',               kind:'g'}
+ {n:7, jp:'2018',      pt:'Prática JLPT · 2018',      tag:'Prática JLPT · 2018',      orig:'Prática JLPT N5 — 2018 (edição não especificada)',   kind:'g'},
+ {n:8, jp:'2024/07',   pt:'Prática JLPT · 2024/07',   tag:'Prática JLPT · 2024/07',   orig:'Prática JLPT N5 — julho de 2024',               kind:'g'}
 ],
 /* Simulados do Bunpro: cada “unidade” é um simulado de REFERÊNCIA. `tag` é o
    rótulo curto da atividade; `name` vai no popover de origem e deixa claro que
@@ -9162,15 +9162,16 @@ function exOriginInfo(x){
        estudado, como nas atividades autorais (bloco abaixo). */
     const u=unitInfo('bunpro',x.su);
     if(u.tag) out.label=u.tag; if(u.name) out.name=u.name;
-    out.loc=x.ref||''; out.locK='Questão de referência';
+    /* x.ref (questão de referência no simulado) fica só nos dados: o usuário
+       não vê o simulado, então o número não aparece no popover. */
   }
   if(o==='provas'){
     /* origem pelo CONJUNTO real (Practice Workbook 2012 ou a prova), com o
        número da questão; reaparições noutro conjunto vêm junto */
     const u=unitInfo(SRC_PROVAS,x.su);
     if(u.tag) out.label=u.tag; if(u.orig||u.pt) out.name=u.orig||u.pt;
-    const alt=(x.alt||[]).map(a=>'também em '+(unitInfo(SRC_PROVAS,a.su).tag||a.exam)+' · '+a.qno);
-    out.loc=[x.qno].concat(alt).filter(Boolean).join(' · ');
+    /* x.qno (問題1(2)…) e x.alt continuam nos dados para importação e
+       conferência, mas não aparecem: o usuário não tem a prova em mãos. */
     return out;
   }
   if(o==='lab'||o==='bunpro'){
@@ -11541,7 +11542,7 @@ function renderRun(){
               aria-haspopup="dialog" onclick="toggleOrigin(event,this)">${esc(oi.label)}</button>
               <span class="ori-pop" role="dialog" hidden>
                 <span class="ori-k">Origem da atividade</span>${jx(oi.name,true)}
-                ${oi.loc?`<span class="ori-k">${esc(oi.locK||'Localização')}</span>${jx(oi.loc,true)}`:''}
+                ${oi.loc?`<span class="ori-k">Onde estudar este conteúdo</span>${jx(oi.loc,true)}`:''}
                 ${oi.cov&&oi.cov.length?`<span class="ori-k">Onde estudar este conteúdo</span>${
                   oi.cov.map(c=>jx(c,true)).join('<br>')}`:''}
               </span></span>`;})()}
