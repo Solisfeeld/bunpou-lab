@@ -330,9 +330,15 @@ h1,h2,h3,h4{line-height:1.28;margin:0;}
 .ori-k{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
   color:var(--ink-faint);font-weight:700;margin-top:9px;}
 .ori-k:first-child{margin-top:0;}
-.ori-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:210px;max-width:min(320px,80vw);
+/* Largura = conteúdo (max-content), limitada à tela. Quebra só em pontos
+   naturais: espaços no português e no japonês (keep-all não parte palavras
+   nem kana seguidos), com kinsoku (strict); nunca no meio da palavra. */
+.ori-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:max-content;
+  max-width:min(460px,calc(100vw - 24px));
   background:var(--card);border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;
-  box-shadow:var(--shadow-lg);font-size:12.5px;line-height:1.5;color:var(--ink);text-align:left;white-space:normal;}
+  box-shadow:var(--shadow-lg);font-size:12.5px;line-height:1.5;color:var(--ink);text-align:left;white-space:normal;
+  word-break:keep-all;overflow-wrap:normal;line-break:strict;hyphens:manual;}
+.ori-l{display:block;}
 @media (max-width:520px){.ori-pop{left:auto;right:0;}}
 .chip.skill{background:var(--gold-wash);border-color:transparent;color:var(--gold);}
 
@@ -9186,7 +9192,7 @@ function exOriginInfo(x){
     out.cov=[];
     SRC_ORDER.forEach(sc=>vis.filter(c=>c.split('|')[0]===sc).forEach(c=>{
       const u=+c.split('|')[1], S0=SOURCES[sc], ui=unitInfo(sc,u);
-      out.cov.push((ORIGIN[sc]?ORIGIN[sc].label:sc)+' · '+(S0?S0.unitWord:'Lição')+' '+u+(ui&&ui.jp?' — '+ui.jp:''));
+      out.cov.push((ORIGIN[sc]?ORIGIN[sc].label:sc)+' · '+(S0?S0.unitWord:'Lição')+'\u00a0'+u+(ui&&ui.jp?'\u00a0— '+ui.jp:''));
     }));
     return out;
   }
@@ -9198,7 +9204,8 @@ function exOriginInfo(x){
   us.sort((a,b)=>a-b);
   if(us.length){
     const S0=SOURCES[o], w=S0?S0.unitWord:'Lição';
-    out.loc=us.map(u=>{ const ui=unitInfo(o,u); return w+' '+u+(ui&&ui.jp?' — '+ui.jp:''); }).join(' · ');
+    /* uma entrada por lição: o popover mostra cada uma na sua linha */
+    out.loc=us.map(u=>{ const ui=unitInfo(o,u); return w+'\u00a0'+u+(ui&&ui.jp?'\u00a0— '+ui.jp:''); });
   }
   return out;
 }
@@ -11542,9 +11549,10 @@ function renderRun(){
               aria-haspopup="dialog" onclick="toggleOrigin(event,this)">${esc(oi.label)}</button>
               <span class="ori-pop" role="dialog" hidden>
                 <span class="ori-k">Origem da atividade</span>${jx(oi.name,true)}
-                ${oi.loc?`<span class="ori-k">Onde estudar este conteúdo</span>${jx(oi.loc,true)}`:''}
+                ${oi.loc&&oi.loc.length?`<span class="ori-k">Onde estudar este conteúdo</span>${
+                  oi.loc.map(l=>`<span class="ori-l">${jx(l,true)}</span>`).join('')}`:''}
                 ${oi.cov&&oi.cov.length?`<span class="ori-k">Onde estudar este conteúdo</span>${
-                  oi.cov.map(c=>jx(c,true)).join('<br>')}`:''}
+                  oi.cov.map(c=>`<span class="ori-l">${jx(c,true)}</span>`).join('')}`:''}
               </span></span>`;})()}
           ${V.graded&&exIsContrast(x)?`<span class="chip jp">${jx(CMAP[x.g].t,true)}</span>`:''}
           ${V.graded?`<span class="chip src-${(g&&g.src[0][0])||'intro'}">${jx(g?g.t:'',true)}</span>`:''}
@@ -13204,7 +13212,9 @@ function toggleOrigin(ev,btn){
   ev.preventDefault(); ev.stopPropagation();
   const pop=btn.parentNode.querySelector('.ori-pop'), aberto=!pop.hidden;
   closeOrigin();
-  if(!aberto){ pop.hidden=false; btn.setAttribute('aria-expanded','true'); }
+  if(!aberto){ pop.hidden=false; btn.setAttribute('aria-expanded','true');
+    pop.style.left=''; const r=pop.getBoundingClientRect(), lim=document.documentElement.clientWidth-12;
+    if(r.right>lim) pop.style.left=(pop.offsetLeft-Math.min(r.right-lim,r.left-12))+'px'; }
 }
 document.addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('.ori-wrap')) closeOrigin(); });
 document.addEventListener('keydown',e=>{
