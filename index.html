@@ -601,12 +601,12 @@ rt{font-size:.52em;font-weight:400;letter-spacing:0;line-height:1;color:var(--in
   .sh-txt{max-width:none;padding-top:0;}
   .sh-tool{position:absolute;top:0;right:0;}
 }
-:is(.tako-btn,.jisho-btn){display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;
+.tako-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;
   border:1px solid var(--line-strong);background:var(--card);box-shadow:var(--shadow);transition:border-color .13s,background .13s;}
-:is(.tako-btn,.jisho-btn):hover{border-color:var(--ai);}
-:is(.tako-btn,.jisho-btn)[aria-expanded="true"]{border-color:var(--ai);background:var(--ai-wash);}
-:is(.tako-btn,.jisho-btn):focus-visible{outline:2px solid var(--ai);outline-offset:2px;}
-:is(.tako-btn,.jisho-btn) svg{width:22px;height:22px;}
+.tako-btn:hover{border-color:var(--ai);}
+.tako-btn[aria-expanded="true"]{border-color:var(--ai);background:var(--ai-wash);}
+.tako-btn:focus-visible{outline:2px solid var(--ai);outline-offset:2px;}
+.tako-btn svg{width:22px;height:22px;}
 /* ações da questão, sempre dentro do cartão: Responder/Não sei antes da
    correção; Continuar/Chutei depois do feedback */
 .qactions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;}
@@ -841,7 +841,7 @@ html[data-theme="dark"] .btn-primary:hover{color:#121319;}
 .sessbar .pbar{height:6px;background:color-mix(in srgb,var(--line) 85%,transparent);}
 .sessbar .pbar i{background:linear-gradient(90deg,var(--ai),var(--ai-2));}
 .clock{border-radius:999px;}
-:is(.tako-btn,.jisho-btn){box-shadow:var(--shadow-sm);}
+.tako-btn{box-shadow:var(--shadow-sm);}
 
 /* ---------- feedback: texto em tinta, cor só no veredito e nos marcadores ---------- */
 .fb{border-radius:var(--radius-lg);padding:16px 18px 14px;border-width:1px;border-left-width:4px;color:var(--ink);}
@@ -1132,61 +1132,57 @@ html[data-theme="dark"] .ftab .fk{color:var(--sakura-deep);}
    ao focar. */
 .sh-txt{max-width:none;}
 @media (max-width:720px){ .stagehead{padding-top:0;} }
-/* quebra só quando não cabe: os botões ficam juntos na 1ª linha e o par de
-   ícones (Jisho + Takoboto) desce inteiro, alinhado à direita */
-.qactions{flex-wrap:wrap;justify-content:space-between;gap:10px;--qa-gap:10px;}
+.qactions{flex-wrap:nowrap;justify-content:space-between;gap:10px;}
 .qa-main{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-width:0;}
-:is(.qa-tako,.qa-jisho){position:relative;flex:none;width:40px;height:40px;display:grid;place-items:center;margin-left:auto;}
-:is(.qa-tako,.qa-jisho) :is(.tako-btn,.jisho-btn){width:40px;height:40px;box-shadow:none;transition:border-color .13s,background .13s,transform .18s var(--ease);}
-:is(.qa-tako,.qa-jisho) :is(.tako-btn,.jisho-btn) svg{width:24px;height:24px;}
-:is(.qa-tako,.qa-jisho) :is(.tako-btn,.jisho-btn):hover{border-color:var(--sakura);background:var(--btn-sec-hover);}
-:is(.qa-tako,.qa-jisho) :is(.tako-btn,.jisho-btn)[aria-expanded="true"]{border-color:var(--sakura);background:var(--sel-bg);transform:scale(.94);}
-:is(.qa-tako,.qa-jisho) .tako-pop{position:absolute;top:auto;left:auto;right:-10px;bottom:calc(100% + 14px);z-index:40;
-  width:min(300px,calc(100vw - 40px));height:auto;display:block;padding:10px;overflow:visible;
+.qa-tako{position:relative;flex:none;width:40px;height:40px;display:grid;place-items:center;margin-left:auto;}
+.qa-tako .tako-btn{width:40px;height:40px;box-shadow:none;transition:border-color .13s,background .13s,transform .18s var(--ease);}
+.qa-tako .tako-btn svg{width:22px;height:22px;}
+.qa-tako .tako-btn{color:var(--ink-soft);}
+.qa-tako .tako-btn:hover,.qa-tako .tako-btn[aria-expanded="true"]{color:var(--ink);}
+.qa-tako .tako-btn:hover{border-color:var(--sakura);background:var(--btn-sec-hover);}
+.qa-tako .tako-btn[aria-expanded="true"]{border-color:var(--sakura);background:var(--sel-bg);transform:scale(.94);}
+.qa-tako .tako-pop{position:absolute;top:auto;left:auto;right:-10px;bottom:calc(100% + 14px);z-index:40;
+  width:min(320px,calc(100vw - 40px));height:auto;display:block;padding:10px;overflow:visible;
   background:var(--card);border:1px solid var(--line-strong);border-radius:18px;
   box-shadow:0 18px 40px -12px rgba(38,34,30,.35),0 4px 12px -4px rgba(38,34,30,.18);
   clip-path:none;opacity:0;visibility:hidden;pointer-events:none;
   transform:translateY(10px) scale(.86);transform-origin:calc(100% - 30px) calc(100% + 14px);
   transition:opacity .15s ease,transform .2s cubic-bezier(.3,.7,.35,1.25),visibility 0s linear .2s;}
-:is(.qa-tako,.qa-jisho) .tako-pop.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;
+.qa-tako .tako-pop.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;
   transition:opacity .16s ease,transform .26s cubic-bezier(.3,.7,.35,1.25),visibility 0s;}
 /* seta do balão, apontando para o centro do ícone */
-:is(.qa-tako,.qa-jisho) .tako-pop::after{content:'';position:absolute;right:23px;bottom:-7px;width:13px;height:13px;
+.qa-tako .tako-pop::after{content:'';position:absolute;right:23px;bottom:-7px;width:13px;height:13px;
   background:var(--card);border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);
   transform:rotate(45deg);border-bottom-right-radius:3px;}
-:is(.qa-tako,.qa-jisho) .tako-pop.below{bottom:auto;top:calc(100% + 14px);transform-origin:calc(100% - 30px) -14px;transform:translateY(-10px) scale(.86);}
-:is(.qa-tako,.qa-jisho) .tako-pop.below.open{transform:none;}
-:is(.qa-tako,.qa-jisho) .tako-pop.below::after{bottom:auto;top:-7px;transform:rotate(225deg);}
+.qa-tako .tako-pop.below{bottom:auto;top:calc(100% + 14px);transform-origin:calc(100% - 30px) -14px;transform:translateY(-10px) scale(.86);}
+.qa-tako .tako-pop.below.open{transform:none;}
+.qa-tako .tako-pop.below::after{bottom:auto;top:-7px;transform:rotate(225deg);}
 .tp-row{display:flex;gap:8px;align-items:center;}
-:is(.qa-tako,.qa-jisho) .tako-pop input{flex:1;min-width:0;height:42px;border:1.5px solid var(--line-strong);background:var(--card-2);color:var(--ink);
+.qa-tako .tako-pop input{flex:1;min-width:0;height:42px;border:1.5px solid var(--line-strong);background:var(--card-2);color:var(--ink);
   border-radius:12px;padding:0 12px;font-size:16px;font-family:inherit;}
-:is(.qa-tako,.qa-jisho) .tako-pop input:focus{outline:none;border-color:var(--sakura);background:var(--card);box-shadow:0 0 0 3px var(--sakura-wash);}
-:is(.qa-tako,.qa-jisho) .tako-pop input::placeholder{color:var(--ink-faint);}
-:is(.qa-tako,.qa-jisho) .tako-pop .tp-go{height:42px;min-height:42px;padding:0 16px;font-size:14px;border-radius:12px;flex:none;}
-html[data-theme="dark"] :is(.qa-tako,.qa-jisho) .tako-pop{box-shadow:0 18px 44px -10px rgba(0,0,0,.7),0 4px 12px -4px rgba(0,0,0,.5);}
-/* 320–360 px: Responder + Não sei + ícone cabem numa linha só */
-@media (max-width:360px){ .qactions{gap:8px;--qa-gap:8px;} .qa-main{gap:8px;} .qa-main .btn{padding-left:14px;padding-right:14px;} }
-@media (max-width:340px){ .qa-main .btn{padding-left:12px;padding-right:12px;} }
-@media (prefers-reduced-motion:reduce){
-  :is(.qa-tako,.qa-jisho) .tako-pop,:is(.qa-tako,.qa-jisho) .tako-pop.open{transform:none;transition:opacity .01s,visibility 0s;}
-  :is(.qa-tako,.qa-jisho) :is(.tako-btn,.jisho-btn){transition:none;}
-}
-/* ---- Jisho: mesmo ícone/balão do Takoboto, logo à esquerda dele ----
-   Os dois ícones formam um grupo (.qa-dicts) à direita da linha das ações,
-   separados pelo mesmo gap da linha; nunca se separam. O balão do Jisho ocupa o
-   MESMO lugar do balão do Takoboto (mesma borda direita: nunca sai da tela) e
-   só a seta e a origem da animação se deslocam para apontar o ícone do Jisho.
-   Logo oficial (livro aberto do jisho.org) nas cores do site: claro #3EDD00
-   e #5A5A5B; escuro #28CB28 e #CDCDCC, como o logo escuro do próprio Jisho. */
-.qa-dicts{display:flex;align-items:center;gap:var(--qa-gap,10px);margin-left:auto;flex:none;}
-.qa-dicts :is(.qa-tako,.qa-jisho){margin-left:0;}
-.qa-jisho{--jx:calc(40px + var(--qa-gap,10px));}
-.qa-jisho .tako-pop{right:calc(-10px - var(--jx));transform-origin:calc(100% - 30px - var(--jx)) calc(100% + 14px);}
-.qa-jisho .tako-pop::after{right:calc(23px + var(--jx));}
-.qa-jisho .tako-pop.below{transform-origin:calc(100% - 30px - var(--jx)) -14px;}
+.qa-tako .tako-pop input:focus{outline:none;border-color:var(--sakura);background:var(--card);box-shadow:0 0 0 3px var(--sakura-wash);}
+.qa-tako .tako-pop input::placeholder{color:var(--ink-faint);}
+.qa-tako .tako-pop .tp-go{height:42px;min-height:42px;padding:0 16px;font-size:14px;border-radius:12px;flex:none;}
+/* Dicionários dentro do balão: o próprio logo é o botão de pesquisa (sem
+   fundo próprio); área de toque de 42 px, a altura do campo. Hover/foco
+   seguem os estados do ícone principal. */
+.qa-tako .tako-pop .tp-dict{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;
+  border:1.5px solid transparent;background:transparent;cursor:pointer;transition:border-color .13s,background .13s,transform .12s;}
+.qa-tako .tako-pop .tp-dict svg{width:28px;height:28px;}
+.qa-tako .tako-pop .tp-dict:hover{border-color:var(--sakura);background:var(--btn-sec-hover);}
+.qa-tako .tako-pop .tp-dict:active{transform:scale(.94);}
+.qa-tako .tako-pop .tp-dict:focus-visible{outline:2px solid var(--ai);outline-offset:2px;}
+.qa-tako .tako-pop .tp-row{gap:6px;}
 .jisho-ic .jg{fill:#3EDD00;} .jisho-ic .jd{fill:#5A5A5B;}
 html[data-theme="dark"] .jisho-ic .jg{fill:#28CB28;} html[data-theme="dark"] .jisho-ic .jd{fill:#CDCDCC;}
-
+html[data-theme="dark"] .qa-tako .tako-pop{box-shadow:0 18px 44px -10px rgba(0,0,0,.7),0 4px 12px -4px rgba(0,0,0,.5);}
+/* 320–360 px: Responder + Não sei + ícone cabem numa linha só */
+@media (max-width:360px){ .qactions{gap:8px;} .qa-main{gap:8px;} .qa-main .btn{padding-left:14px;padding-right:14px;} }
+@media (max-width:340px){ .qa-main .btn{padding-left:12px;padding-right:12px;} }
+@media (prefers-reduced-motion:reduce){
+  .qa-tako .tako-pop,.qa-tako .tako-pop.open{transform:none;transition:opacity .01s,visibility 0s;}
+  .qa-tako .tako-btn{transition:none;}
+}
 
 /* ---- alternativas e quebra de linha do japonês (nov/2026) ----
    1) Letra e frase na MESMA linha, também no celular. Abaixo de 520 px o
@@ -10147,7 +10143,7 @@ function restoreRun(r){
   V.starView=r.starView||null; V.starViewFor=r.starViewFor||null;
   V.ordView=r.ordView||null; V.ordViewFor=r.ordViewFor||null;
   V.cut=Array.isArray(r.cut)?{run:V.run,i:V.i,set:new Set(r.cut)}:null;
-  V.tako=null; V.jisho=null; V.acctOpen=false; V.settingsReturn=null;
+  V.tako=null; V.acctOpen=false; V.settingsReturn=null;
   return true;
 }
 function resumeSavedRun(){
@@ -11554,10 +11550,10 @@ function renderRun(){
   /* Takoboto: ícone na linha das ações; o clique abre um BALÃO que nasce do
      próprio ícone (campo + GO). O balão flutua por cima do conteúdo, então a
      linha das ações nunca muda de tamanho. Tab segue ícone → campo → GO. */
-  const takoTool=`<div class="qa-dicts">${dictToolHtml('jisho')}${takoToolHtml()}</div>`;   /* Jisho à esquerda do Takoboto */
+  const takoTool=takoToolHtml();
   return `<div class="wrap"><div style="padding:20px 0 0">${sessBar('')}
     <div class="qcard">
-      <!-- Cabeçalho do cartão: etiquetas à esquerda. O Takoboto fica no
+      <!-- Cabeçalho do cartão: etiquetas à esquerda. Os dicionários ficam no
            canto inferior direito do cartão, na linha das ações (takoTool). -->
       <div class="qtop">
         <div class="qtags">
@@ -13259,97 +13255,94 @@ document.addEventListener('keydown',e=>{
   if(!cur()) return;
   e.preventDefault();
   /* a busca segue aberta depois de responder, com o foco fora do campo */
-  { const d=openDict(); if(d){ toggleDict(d); return; } }
+  if(takoOpen()){ toggleTako(); return; }
   confirmQuit();
 });
-/* ---------- Dicionários: Takoboto e Jisho ----------
-   Busca auxiliar: abre o dicionário numa NOVA aba com o que foi digitado.
-   Não toca em V.graded, V.ans, V.i nem no SRS. Cada painel pertence à tela
-   atual (mesmo run e mesma questão): ao avançar, some sozinho. Teclas dentro
-   do campo não chegam aos atalhos da questão — 1–4, Enter e Esc globais
-   ignoram INPUT —, e aqui Enter vale como GO e Esc fecha o painel. Só um
-   balão fica aberto: abrir um fecha o outro. Cada um guarda o próprio texto
-   (V.tako.q / V.jisho.q). */
+/* ---------- Dicionários (Takoboto e Jisho) ----------
+   Um único ícone (livro aberto) abre um balão com UM campo e os logos dos
+   dois dicionários, que são os botões de pesquisa: digita-se uma vez e
+   escolhe-se onde buscar, numa NOVA aba. O campo não é limpo depois da
+   busca (dá para consultar o mesmo termo nos dois). Enter pesquisa no último
+   dicionário usado nesta página (Takoboto, se nenhum ainda). Não toca em
+   V.graded, V.ans, V.i nem no SRS. O painel pertence à tela atual (mesmo run
+   e mesma questão): ao avançar, some sozinho. Teclas dentro do campo não
+   chegam aos atalhos da questão — 1–4, Enter e Esc globais ignoram INPUT —,
+   e aqui Enter pesquisa e Esc fecha o painel; durante a composição do IME
+   nada é pesquisado. */
 const TAKO_URL='https://takoboto.jp/';
 const JISHO_URL='https://jisho.org/search/';
 const TAKO_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#E8312B"><circle cx="12" cy="12.4" r="7.9"/><circle cx="16.89" cy="6.58" r="2.35"/><circle cx="19.23" cy="10.05" r="2.35"/><circle cx="19.37" cy="14.24" r="2.35"/><circle cx="17.28" cy="17.87" r="2.35"/><circle cx="13.58" cy="19.83" r="2.35"/><circle cx="9.40" cy="19.54" r="2.35"/><circle cx="6.01" cy="17.08" r="2.35"/><circle cx="4.44" cy="13.19" r="2.35"/><circle cx="5.17" cy="9.07" r="2.35"/><circle cx="7.97" cy="5.95" r="2.35"/></g><path d="M9.2 11.5a3.9 3.9 0 0 0 7.8 0z" fill="#fff"/><path d="M11.75 11.5a1.6 1.6 0 0 0 3.2 0z" fill="#1C1B18"/></svg>';
 /* logo oficial do jisho.org (livro aberto), redesenhado em SVG a partir do
    ícone do site; as cores vêm do CSS (.jg/.jd), claras ou escuras pelo tema */
 const JISHO_ICON='<svg class="jisho-ic" viewBox="50.5 122.5 410 410" aria-hidden="true"><path class="jg" d="M59 143H215A32 32 0 0 1 247 175V393A37 25 0 0 0 210 368H59Z"/><path class="jg" d="M452 143H296A32 32 0 0 0 264 175V393A37 25 0 0 1 301 368H452Z"/><path class="jd" d="M59 461H215A32 32 0 0 1 247 493V512H59Z"/><path class="jd" d="M452 461H296A32 32 0 0 0 264 493V512H452Z"/></svg>';
+/* ícone do botão principal: livro aberto, traço simples na cor do texto */
+const DICT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.8 4.7 3.8 4.8v12.9c4-.1 6.4.5 8.2 1.8 1.8-1.3 4.2-1.9 8.2-1.8V4.8c-4-.1-6.4.5-8.2 1.8z"/><path d="M12 6.6v12.9"/></svg>';
 const DICTS={
-  tako:{wrap:'qa-tako',btn:'tako-btn',box:'takobox',inp:'takoq',name:'Takoboto',icon:TAKO_ICON,
-        ph:'Palavra em japonês',lang:' lang="ja"',url:q=>TAKO_URL+'?q='+encodeURIComponent(q)+'&lang=por'},
-  jisho:{wrap:'qa-jisho',btn:'jisho-btn',box:'jishobox',inp:'jishoq',name:'Jisho',icon:JISHO_ICON,
-        ph:'Japonês ou inglês',lang:'',url:q=>JISHO_URL+encodeURIComponent(q)}
+  tako:{name:'Takoboto',icon:TAKO_ICON,url:q=>TAKO_URL+'?q='+encodeURIComponent(q)+'&lang=por'},
+  jisho:{name:'Jisho',icon:JISHO_ICON,url:q=>JISHO_URL+encodeURIComponent(q)}
 };
-function dictToolHtml(k){
-  const D=DICTS[k], op=dictOpen(k);
-  return `<div class="${D.wrap}">
-      <button type="button" class="${D.btn}" onclick="toggleDict('${k}',event)" aria-expanded="${op}" aria-controls="${D.box}"
-        aria-haspopup="dialog" title="Pesquisar palavra no ${D.name}" aria-label="Pesquisar palavra no ${D.name}">${D.icon}</button>
-      <div class="tako-pop${op?' open':''}${op&&V[k].below?' below':''}" id="${D.box}" role="dialog" aria-label="Buscar no ${D.name}" onclick="event.stopPropagation()">
+let dictLast='tako';
+function takoToolHtml(){
+  const op=takoOpen();
+  return `<div class="qa-tako">
+      <button type="button" class="tako-btn" onclick="toggleTako(event)" aria-expanded="${op}" aria-controls="takobox"
+        aria-haspopup="dialog" title="Pesquisar nos dicionários" aria-label="Pesquisar nos dicionários">${DICT_ICON}</button>
+      <div class="tako-pop${op?' open':''}${op&&V.tako.below?' below':''}" id="takobox" role="dialog" aria-label="Pesquisar nos dicionários" onclick="event.stopPropagation()">
         <div class="tp-row">
-          <input id="${D.inp}" type="search"${D.lang} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
-            placeholder="${D.ph}" aria-label="Palavra para buscar no ${D.name}" tabindex="${op?0:-1}"
-            value="${esc(op?V[k].q:'')}" oninput="if(V.${k})V.${k}.q=this.value" onkeydown="dictKey('${k}',event)">
-          <button type="button" class="btn btn-primary tp-go" tabindex="${op?0:-1}" onclick="dictGo('${k}')">GO</button></div>
+          <input id="takoq" type="search" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+            placeholder="Pesquisar" aria-label="Termo para pesquisar nos dicionários" tabindex="${op?0:-1}"
+            value="${esc(op?V.tako.q:'')}" oninput="if(V.tako)V.tako.q=this.value" onkeydown="takoKey(event)">
+          ${Object.keys(DICTS).map(k=>`<button type="button" class="tp-dict" data-dict="${k}" tabindex="${op?0:-1}" onclick="takoGo('${k}')"
+            title="Pesquisar no ${DICTS[k].name}" aria-label="Pesquisar no ${DICTS[k].name}">${DICTS[k].icon}</button>`).join('')}</div>
       </div></div>`;
 }
 /* Clique fora do balão fecha (o clique segue normalmente para o alvo). */
 document.addEventListener('click',e=>{
-  Object.keys(DICTS).forEach(k=>{
-    if(!dictOpen(k)) return;
-    if(e.target&&e.target.closest&&e.target.closest('.'+DICTS[k].wrap)) return;
-    toggleDict(k);
-  });
+  if(!takoOpen()) return;
+  if(e.target&&e.target.closest&&e.target.closest('.qa-tako')) return;
+  toggleTako();
 });
-function dictOpen(k){ const t=V[k]; return !!(t&&t.run===V.run&&t.i===V.i); }
-function openDict(){ return Object.keys(DICTS).find(dictOpen)||null; }
+function takoOpen(){ return !!(V.tako&&V.tako.run===V.run&&V.tako.i===V.i); }
 /* Abre/fecha mexendo só nas classes do que já está na tela (sem render()),
    para que a transição aconteça; um render() posterior redesenha o mesmo
    estado já aberto, sem animar de novo. */
-function toggleDict(k,ev){
+function toggleTako(ev){
   if(ev) ev.stopPropagation();
-  const D=DICTS[k], pop=document.getElementById(D.box), btn=document.querySelector('.'+D.wrap+' .'+D.btn);
+  const pop=document.getElementById('takobox'), btn=document.querySelector('.tako-btn');
   const tabs=on=>{ if(pop&&pop.querySelectorAll) pop.querySelectorAll('input,button').forEach(e=>e.setAttribute('tabindex',on?'0':'-1')); };
-  if(dictOpen(k)){
-    V[k]=null;
+  if(takoOpen()){
+    V.tako=null;
     if(pop&&pop.classList) pop.classList.remove('open');
     tabs(false);
     if(btn){ btn.setAttribute('aria-expanded','false'); if(pop&&pop.contains&&pop.contains(document.activeElement)) btn.focus(); }
     return;
   }
-  /* só um balão por vez: abrir este fecha o outro */
-  Object.keys(DICTS).forEach(o=>{ if(o!==k&&dictOpen(o)) toggleDict(o); });
   /* Abre para CIMA (sobre as alternativas, com o enunciado à vista); só
      abre para baixo se não houver espaço acima do ícone na tela. */
   const below=!!(btn&&btn.getBoundingClientRect&&btn.getBoundingClientRect().top<200);
-  V[k]={run:V.run,i:V.i,q:'',below};
+  V.tako={run:V.run,i:V.i,q:'',below};
   if(!pop||!pop.classList){ render(); return; }
   pop.classList.toggle('below',below);
-  const inp=document.getElementById(D.inp); if(inp) inp.value='';
+  const inp=document.getElementById('takoq'); if(inp) inp.value='';
   pop.classList.add('open');
   tabs(true);
   if(btn) btn.setAttribute('aria-expanded','true');
   if(inp) inp.focus({preventScroll:true});
 }
-function dictKey(k,ev){
+function takoKey(ev){
   if(ev.isComposing||ev.keyCode===229) return;
-  if(ev.key==='Enter'){ ev.preventDefault(); dictGo(k); }
-  else if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); toggleDict(k); }
+  if(ev.key==='Enter'){ ev.preventDefault(); takoGo(); }
+  else if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); toggleTako(); }
 }
-function dictGo(k){
-  const D=DICTS[k], el=document.getElementById(D.inp);
-  const q=String((el?el.value:(V[k]&&V[k].q))||'').trim();
+/* k = dicionário clicado; sem k (Enter), o último usado */
+function takoGo(k){
+  if(!DICTS[k]) k=dictLast;
+  const el=document.getElementById('takoq');
+  const q=String((el?el.value:(V.tako&&V.tako.q))||'').trim();
   if(!q){ if(el) el.focus(); return; }
-  window.open(D.url(q),'_blank','noopener');
+  dictLast=k;
+  window.open(DICTS[k].url(q),'_blank','noopener');
 }
-/* nomes do Takoboto, mantidos */
-function takoToolHtml(){ return dictToolHtml('tako'); }
-function takoOpen(){ return dictOpen('tako'); }
-function toggleTako(ev){ toggleDict('tako',ev); }
-function takoKey(ev){ dictKey('tako',ev); }
-function takoGo(){ dictGo('tako'); }
 
 /* ---------- Perguntar ao ChatGPT ----------
    chatgpt.com/?prompt=… abre uma conversa nova com o texto JÁ no campo de

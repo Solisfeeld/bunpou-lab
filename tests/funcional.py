@@ -146,9 +146,9 @@ with sync_playwright() as p:
           and opened['op']=='1' and opened['vis']=='visible' and opened['tf']=='none', f'{closed} {opened}')
     pg.evaluate("()=>{ window.__opened=[]; window.open=(u,t,f)=>{window.__opened.push([u,t,f]); return null;}; }")
     pg.fill('#takoq', '食べる'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
-    pg.fill('#takoq', 'a&b?c #d'); pg.click('#takobox .tp-go'); pg.wait_for_timeout(100)
+    pg.fill('#takoq', 'a&b?c #d'); pg.click('#takobox [data-dict="tako"]'); pg.wait_for_timeout(100)
     op = pg.evaluate("window.__opened")
-    check('Enter e GO abrem o Takoboto (lang=por) em nova aba, com a busca codificada',
+    check('Enter e o logo do Takoboto abrem o Takoboto (lang=por) em nova aba, com a busca codificada',
           len(op)==2 and op[0][0]=='https://takoboto.jp/?q=%E9%A3%9F%E3%81%B9%E3%82%8B&lang=por'
           and op[1][0]=='https://takoboto.jp/?q=a%26b%3Fc%20%23d&lang=por' and all(o[1]=='_blank' and 'noopener' in (o[2] or '') for o in op), str(op))
     pg.focus('#takoq'); pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
